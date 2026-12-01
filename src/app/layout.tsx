@@ -3,8 +3,10 @@ import "./globals.css";
 import "./agency.css";
 import ContentProvider from "@/components/ContentProvider";
 import SitePreloader from "@/components/SitePreloader";
+import { SITE_URL } from "@/lib/site-config";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "EduVision | Big dreams. Wider horizons.",
   description:
     "Personal guidance for studying abroad, building an international career, learning in India, and growing your brand.",

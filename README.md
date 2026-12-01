@@ -17,6 +17,16 @@ npm run dev
 
 Open http://localhost:3000. The website runs with default content before Firebase is connected. `/admin` includes an explicitly labelled, unsaved editor demo in this mode; public enquiry submission is disabled and the configured contact email is shown instead.
 
+## Production domain
+
+The intended public address is `https://eduvision.co.in`, configured in `src/lib/site-config.ts`. The homepage canonical URL and sitemap use this domain. Public navigation does not show an admin link; `/admin` remains available directly and has `noindex, nofollow` metadata.
+
+For Vercel hosting, import the latest revision of `Tarun0009/eduvision` with the Next.js framework preset, the repository root as the root directory, and the default build settings. Configure the six Firebase variables from `.env.example` before deploying if the enquiry form and CMS need to work. Deploy the matching Firestore rules and notification function as described below.
+
+After verifying the production deployment, add `eduvision.co.in` and `www.eduvision.co.in` in the Vercel project's domain settings, with `www` redirecting to the apex domain. Use the exact DNS values returned for that project at the domain's authoritative DNS provider. Registration is with GoDaddy; the DNS lookup on 1 December 2026 returned `nebula.dns-parking.com` and `aurora.dns-parking.com`, so confirm DNS management before editing records. Keep any existing email records when connecting the website. Neither DNS nor a hosting account is configured by changing these source files.
+
+Vercel Hobby is limited to personal, non-commercial projects; choose an appropriate commercial plan for this client site. References: [Vercel custom domains](https://vercel.com/docs/domains/working-with-domains/add-a-domain) and [Vercel Hobby usage](https://vercel.com/docs/plans/hobby).
+
 ## Client handover: everyday content changes
 
 After the one-time setup below, the client can use `/admin` without editing code or deploying the website:

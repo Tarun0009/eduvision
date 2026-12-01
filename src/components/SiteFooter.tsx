@@ -29,6 +29,6 @@ export default function SiteFooter() {
       </address></div>
       <div className="footer-office"><h3>Visit our office</h3>{brand.address && <><address className="prose">{brand.address}</address><a className="footer-directions" href={directions} aria-label="Get directions (opens in a new tab)" target="_blank" rel="noopener noreferrer"><SiteIcon name="pin" />Get directions</a></>}{about.openingHours && <p className="footer-hours prose">{about.openingHours}</p>}</div>
     </div>
-    <div className="footer-bottom container"><span>{brand.copyright}</span><nav aria-label="Footer utility links"><Link href="/privacy">Privacy notice</Link><Link href="/admin">Admin sign in</Link><a className="footer-back-top" href="#main-content">Back to top</a></nav></div>
+    <div className="footer-bottom container"><span>{brand.copyright}</span><nav aria-label="Footer utility links"><Link href="/privacy">Privacy notice</Link><a className="footer-back-top" href="#main-content">Back to top</a></nav></div>
   </footer>;
 }
