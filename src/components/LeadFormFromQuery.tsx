@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import LeadForm, { type LeadContext } from "@/components/LeadForm";
 import { useSiteContent } from "./ContentProvider";
 
-const allowedSections = ["general", "study-abroad", "work-abroad", "study-in-india", "digital-marketing"];
+const allowedSections = ["general", "study-abroad", "work-abroad", "domestic-study", "digital-marketing"];
 
 export default function LeadFormFromQuery() {
   const pathways = useSiteContent();
@@ -15,8 +15,10 @@ export default function LeadFormFromQuery() {
     ...pathways.study.countries,
     ...pathways.work.countries,
   ].map((destination) => destination.country);
-  const requestedGoal = searchParams.get("goal") ?? "";
-  const requestedSection = searchParams.get("section") ?? "";
+  const goalParam = searchParams.get("goal") ?? "";
+  const requestedGoal = goalParam === "Study in India" ? "Domestic Study" : goalParam;
+  const sectionParam = searchParams.get("section") ?? "";
+  const requestedSection = sectionParam === "study-in-india" ? "domestic-study" : sectionParam;
   const context: LeadContext = {
     goal: allowedGoals.includes(requestedGoal) ? requestedGoal : "",
     country: validCountries.includes(requestedCountry) ? requestedCountry : "",

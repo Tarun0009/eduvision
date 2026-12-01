@@ -6,7 +6,8 @@ const reservedAddress = (email) => /@(?:[^@]*\.)?(?:example\.(?:com|net|org)|loc
 export function notificationPayload(id, lead, { inbox, sender }) {
   if (!emailPattern.test(inbox) || !emailPattern.test(sender) || reservedAddress(inbox) || reservedAddress(sender)) throw new Error("Configure real recipient and verified sender addresses before enabling notifications.");
   const fields = [["Reference", id], ["Name", lead.name], ["Email", lead.email], ["Phone", lead.phone], ["Service", lead.goal], ["Country", lead.country], ["Interest", lead.interest], ["Source", lead.sourcePath || lead.section]];
-  return { from: sender, to: [inbox], subject: "New EduVision website enquiry", text: "A new enquiry was saved on your website.\n\n" + fields.map(([label, value]) => `${label}: ${String(value ?? "").replace(/[\r\n]/g, " ").slice(0, 500) || "Not specified"}`).join("\n") + "\n\nSign in to your website’s admin panel to assign an advisor and record the follow-up." };
+  const message = typeof lead.message === "string" ? lead.message.trim().slice(0, 2000) : "";
+  return { from: sender, to: [inbox], subject: "New EduVision website enquiry", text: "A new enquiry was saved on your website.\n\n" + fields.map(([label, value]) => `${label}: ${String(value ?? "").replace(/[\r\n]/g, " ").slice(0, 500) || "Not specified"}`).join("\n") + (message ? `\n\nMessage:\n${message}` : "") + "\n\nSign in to your website’s admin panel to assign an advisor and record the follow-up." };
 }
 
 export async function processNotification({ id, lead, createdAt, previousStatus, config, writeStatus, fetchImpl = fetch, now = Date.now() }) {

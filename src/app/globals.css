@@ -39,7 +39,7 @@ img { max-width: 100%; }
 .text-link { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
 .eyebrow { font-size: .8125rem; font-weight: 600; color: var(--accent); letter-spacing: .065em; margin-bottom: 22px; }
 .skip-link { position: fixed; top: -100px; left: 16px; z-index: 100; background: white; padding: 12px 20px; border: 2px solid var(--ink); }
-.skip-link:focus { top: 12px; }
+.skip-link:focus-visible { top: 12px; }
 .top-bar { background: var(--ink); color: #edf5ff; font-size: .75rem; }
 .top-bar-inner { width: min(1280px, calc(100% - 48px)); min-height: 34px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
@@ -159,8 +159,6 @@ input::placeholder, textarea::placeholder { color: #62758d; }
 .guide-examples { padding-block: 24px; border-top: 1px solid var(--line); }
 .guide-examples p { margin-bottom: 8px; }
 .guide-examples small { color: var(--muted); }
-.context-card { display: flex; flex-direction: column; padding: 20px; border: 1px solid #45658c; border-radius: 8px; gap: 6px; }
-.context-card span { font-size: .9375rem; }
 .admin-page { min-height: 100vh; background: #f3f7fc; }
 .admin-header { padding: 22px 4vw; background: white; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
 .admin-header > button { padding: 10px 18px; border: 1px solid var(--line); background: white; border-radius: 6px; }

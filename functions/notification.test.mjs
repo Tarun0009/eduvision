@@ -19,6 +19,18 @@ test("delivery retries reuse the same idempotency key and record provider succes
   assert.equal(requests[0].headers["Idempotency-Key"], requests[1].headers["Idempotency-Key"]);
   assert.equal(requests[0].body, requests[1].body); assert.equal(states[0].notificationStatus, "sent");
 });
+test("visitor messages retain paragraphs and the full allowed length in plain-text alerts", () => {
+  const message = "My study plans\n<script>not HTML</script>\n" + "a".repeat(1900);
+  const payload = notificationPayload("message-test", { ...lead, message }, config);
+  assert.ok(payload.text.includes("Message:\n" + message));
+  assert.equal(payload.html, undefined);
+  assert.equal(payload.subject, "New EduVision website enquiry");
+  assert.deepEqual(payload.to, [config.inbox]);
+  const oversized = notificationPayload("message-test", { ...lead, message: "z".repeat(2001) }, config);
+  assert.ok(oversized.text.includes("z".repeat(2000)));
+  assert.ok(!oversized.text.includes("z".repeat(2001)));
+  assert.ok(!notificationPayload("old-enquiry", lead, config).text.includes("Message:"));
+});
 test("saved success, demos, placeholders and expired events never send mail", async () => {
   let calls = 0; const states = [];
   for (const overrides of [{ previousStatus: "sent" }, { config: { demo: true } }, { config: { ...config, inbox: "enquiries@example.com" } }, { now: 24 * 60 * 60 * 1000 }]) {

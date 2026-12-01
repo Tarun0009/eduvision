@@ -2,7 +2,11 @@
 
 A Next.js website for education and career guidance, with a Firebase-backed content manager at `/admin`.
 
-The blue-and-white layout uses a viewport-height photographic hero, compact floating navigation, country dropdowns, and image cards. Study/work menus use CMS destinations and courses/roles. Dedicated About, Study in India, and Digital Marketing pages explain the agency and its services. The hero has no search bar or repeated shortcut strip. Styles use Next.js's native global CSS pipeline.
+The blue-and-white layout uses a viewport-height photographic hero, compact floating navigation, country dropdowns, and image cards. Study/work menus use CMS destinations and courses/roles. Dedicated About, Domestic Study, and Digital Marketing pages explain the agency and its services. The hero has no search bar or repeated shortcut strip. Styles use Next.js's native global CSS pipeline.
+
+The agency refresh preserves the home hero and first service-card section, and adds a digital marketing spotlight, a Domestic Study feature, an illustrated process, expanded FAQs, and a shared responsive contact section and footer. The header links to four services. The Domestic Study dropdown groups courses under six subject areas, using editable `india.focusAreas[].courses` data. Course links open `/domestic-study?area=...&course=...#find-your-fit`, select the relevant subject and course, and prefill the enquiry. The old `/study-in-india` address redirects permanently to `/domestic-study` while retaining query parameters. `/digital-marketing` has its own service breakdown, interactive focus areas, preparation guidance, and FAQs. `/privacy` explains the implemented enquiry data flow.
+
+Design and content-structure references: [WebFX](https://www.webfx.com/digital-marketing/agency/usa/) for service breakdowns, [Shiksha](https://www.shiksha.com/) and [CollegeDekho](https://www.collegedekho.com/) for subject-and-course navigation. Copy and layouts were written for EduVision; no client logos, testimonials, results, or affiliations were borrowed. Image sources are recorded in `public/images/SOURCES.txt`.
 
 ## Run locally
 
@@ -30,7 +34,7 @@ Editable content includes:
 - Home headline, image, alternative text, buttons, service cards, destination introduction, approach steps, extra sections, and FAQs.
 - Study/work page copy, destinations, courses or roles, universities or example roles, and steps.
 - **About & team**: agency story, values, opening hours, office map, and advisor profiles. Profiles start hidden with blank details. Add a real name, role, biography, and optional photo/credentials before enabling **Show on website**. The address and phone come from **Brand & navigation**.
-- **Study in India** and **Digital marketing**: dedicated page copy, audience, support cards, process, first-call checklist, fees/scope explanation, images, and enquiry button. Home service cards link directly to these pages; their forms preselect the matching service.
+- **Domestic Study** and **Digital marketing**: dedicated page copy, audience, support cards, interactive focus areas (including editable courses for the Domestic Study dropdown), process, first-call checklist, fees/scope explanation, FAQs, images, and enquiry button. Their forms preselect the matching service. Home-page **Growth** and **India feature** settings control the new featured sections and their visibility.
 - **Testimonials**: real quotes, names, course/destination/year or other context, optional photos, and original review links. Confirm permission and enable visibility to publish. Blank/unapproved examples are hidden, and publishing validation blocks incomplete visible entries. This checkbox records the administrator's confirmation; it does not independently verify a review.
 - Enquiry heading, button, privacy note, success message, and enquiry options for new services.
 - Additional pages with text, image, and button sections. Each page has a unique lowercase address, for example `scholarships`, available at `/page?slug=scholarships`. Turn on **Show on website** and publish it. Visible pages automatically appear in the footer; add their link to **Brand & navigation** to include them in the header or a service card.
@@ -75,6 +79,8 @@ The editor manages content within the supplied layouts. New application features
 
 The site is not connected to a live Firebase project in this workspace. The initial setup and deployment above must be completed before persistent content management is available to the client.
 
+Before launching this refresh, confirm the client's service scope and actual contact details in the content editor, review the privacy notice, and deploy the updated Firestore rules (which allow the `domestic-study` enquiry source). Older published documents gain course lists, rename the domestic service, and remove the retired trade marketing service from navigation and enquiry options while retaining edited copy. The next publication stores the migrated content. Existing enquiry records remain available to administrators.
+
 ## Access and storage
 
 - `siteContent/published`: public document reads; admin writes only.
@@ -86,6 +92,8 @@ The site is not connected to a live Firebase project in this workspace. The init
 Published content loads in the browser after the bundled default HTML. This keeps publishing independent of builds; search engines that only read the initial HTML may see default content. Drafts and enquiries are never included in the public content document.
 
 ## Enquiry email notifications (site manager)
+
+The consultation form includes an optional message of up to 2,000 characters. Messages are saved with the enquiry, shown separately from internal advisor notes, included in CSV exports, and retained in plain-text email alerts. Publish the updated Firestore rules and notification function with the matching website build; older enquiries without a message remain supported.
 
 The function in `functions/` sends one business-inbox alert after a new Firestore enquiry is created. It does not send marketing email or automatically email the visitor. The website confirms the saved enquiry and shows its reference even if email delivery later fails. The live admin list is independent of email delivery.
 
@@ -136,4 +144,5 @@ If child process spawning is restricted, use `node tests/firestore.test.mjs`. Th
 - `src/app/admin/page.tsx`: authenticated CMS and enquiry workspace.
 - `src/components/LeadForm.tsx`: contextual enquiry submission.
 - `src/app/globals.css`: responsive typography, colours, spacing, focus states, and reduced-motion support.
+- `src/app/agency.css`: service pages, marketing/admissions features, shared contact form, and footer refinements.
 - `firestore.rules`, `storage.rules`: database and media access rules.

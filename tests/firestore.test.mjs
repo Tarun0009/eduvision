@@ -42,6 +42,13 @@ test("content and enquiry access rules", { skip: !emulator, timeout: 60_000 }, a
     await t.test("visitors submit custom enquiry options but cannot read or change leads", async () => {
       const lead = { name: "Test Visitor", email: "visitor@example.com", phone: "+919876543210", goal: "Scholarship support", country: "Japan", interest: "Design", section: "general", status: "new", createdAt: serverTimestamp() };
       await setDoc(doc(visitor, "leads", "valid-enquiry"), lead);
+      await setDoc(doc(visitor, "leads", "message-enquiry"), { ...lead, message: "Study plans\n" + "a".repeat(1988) });
+      assert.equal((await getDoc(doc(admin, "leads", "message-enquiry"))).data().message.length, 2000);
+      await setDoc(doc(visitor, "leads", "empty-message"), { ...lead, message: "" });
+      await denied(setDoc(doc(visitor, "leads", "long-message"), { ...lead, message: "a".repeat(2001) }));
+      await denied(setDoc(doc(visitor, "leads", "invalid-message"), { ...lead, message: 123 }));
+      await denied(getDoc(doc(visitor, "leads", "message-enquiry")));
+      await denied(updateDoc(doc(admin, "leads", "message-enquiry"), { message: "Changed", updatedBy: "admin", updatedAt: serverTimestamp() }));
       await denied(setDoc(doc(visitor, "leads", "invalid-enquiry"), { ...lead, status: "qualified" }));
       await denied(getDocs(collection(visitor, "leads")));
       await denied(getDocs(collection(member, "leads")));
@@ -59,6 +66,11 @@ test("content and enquiry access rules", { skip: !emulator, timeout: 60_000 }, a
       await denied(updateDoc(doc(admin, "leads", "valid-enquiry"), { notificationStatus: "sent", ...audit }));
       await denied(updateDoc(doc(admin, "leads", "valid-enquiry"), { notes: "Spoofed", ...audit, updatedBy: "other" }));
       await setDoc(doc(visitor, "leads", "source-enquiry"), { ...lead, sourcePath: "/study-in-india" });
+      await setDoc(doc(visitor, "leads", "domestic-enquiry"), { ...lead, goal: "Domestic Study", section: "domestic-study", country: "", interest: "BCA", sourcePath: "/domestic-study" });
+      assert.equal((await getDoc(doc(admin, "leads", "domestic-enquiry"))).data().goal, "Domestic Study");
+      await denied(getDoc(doc(visitor, "leads", "domestic-enquiry")));
+      await denied(setDoc(doc(visitor, "leads", "retired-service"), { ...lead, section: "trade-marketing" }));
+      await denied(setDoc(doc(visitor, "leads", "unknown-section"), { ...lead, section: "unrecognised-section" }));
       await denied(setDoc(doc(visitor, "leads", "private-fields"), { ...lead, notes: "Injected" }));
       await denied(setDoc(doc(visitor, "leads", "email-fields"), { ...lead, notificationStatus: "sent" }));
       await denied(setDoc(doc(visitor, "leads", "invalid-source"), { ...lead, sourcePath: "https://other.example" }));

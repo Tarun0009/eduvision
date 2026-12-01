@@ -6,22 +6,24 @@ export const defaultContent = {
   brand: {
     name: "EduVision",
     logoUrl: "",
-    email: "hello@eduvision.in",
-    phone: "",
+    email: "hpscontact@eduvision.co.in",
+    phone: "+91 8796532223",
     whatsappNumber: "",
     socialLinks: [
-      { label: "Instagram", href: "", visible: true },
-      { label: "Facebook", href: "", visible: true },
-      { label: "LinkedIn", href: "", visible: true },
+      { label: "Instagram", href: "https://www.instagram.com/uniselecteduvisionpvtltd/", visible: true },
+      { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61590549114652", visible: true },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/uniselect-eduvision/", visible: true },
       { label: "YouTube", href: "", visible: true },
     ],
-    address: "",
-    footerText: "Clear guidance. Confident next steps.",
-    copyright: "© 2026 EduVision. All rights reserved.",
+    address: "D-182, 2nd Floor, Pratap Nagar, Mayur Vihar Ph-1\nNear Mayur Vihar-1 Metro Station, Opp. Pillar No. 7\nDelhi – 110091, India",
+    footerText: "New horizons for people. New possibilities for brands. Personal guidance and practical support for what comes next.",
+    copyright: "© 2026 Uniselect Eduvision Pvt Ltd. All rights reserved.",
     announcement: "Personal guidance for your next chapter.",
     navigation: [
       { label: "Study abroad", href: "/study-abroad" },
       { label: "Work abroad", href: "/work-abroad" },
+      { label: "Domestic Study", href: "/domestic-study" },
+      { label: "Digital marketing", href: "/digital-marketing" },
       { label: "About us", href: "/about" },
     ],
     contactLabel: "Book a free call",
@@ -42,9 +44,24 @@ export const defaultContent = {
     services: [
       { title: "Study abroad", description: "Find the right country, course, and university. Get support from shortlisting to applications.", href: "/study-abroad", linkLabel: "Explore study options", imageUrl: "/images/study-abroad.jpg", imageAlt: "Graduates celebrating together with their caps in the air", visible: true },
       { title: "Work abroad", description: "Build a focused international job search with practical CV and interview support.", href: "/work-abroad", linkLabel: "Explore career support", imageUrl: "/images/work-abroad.jpg", imageAlt: "Professionals collaborating around a table with laptops", visible: true },
-      { title: "Study in India", description: "Choose a course and college that fit your interests, goals, and budget.", href: "/study-in-india", linkLabel: "Find your direction", imageUrl: "/images/study-india.jpg", imageAlt: "A group of students spending time together outdoors", visible: true },
+      { title: "Domestic Study", description: "Choose a course and college that fit your interests, goals, and budget.", href: "/domestic-study", linkLabel: "Find your direction", imageUrl: "/images/study-india.jpg", imageAlt: "A group of students spending time together outdoors", visible: true },
       { title: "Digital marketing", description: "Grow your business with thoughtful strategy, creative work, and campaign support.", href: "/digital-marketing", linkLabel: "Talk about your business", imageUrl: "/images/digital-marketing.jpg", imageAlt: "Website analytics and campaign charts on a laptop", visible: true },
     ],
+    growth: {
+      visible: true,
+      eyebrow: "For ambitious businesses",
+      title: "Your next chapter could be your brand’s.",
+      description: "Connect your strategy, search, content, and campaigns with a focused digital presence built around the people you want to reach.",
+      digitalTitle: "Make your mark online.",
+      digitalDescription: "A thoughtful blend of strategy, search, social, and creative. Built around your business and the people you want to reach.",
+    },
+    indiaFeature: {
+      visible: true,
+      eyebrow: "Domestic Study",
+      title: "A world of possibility. Closer to home.",
+      description: "Your next big step doesn’t have to cross a border. Explore undergraduate and postgraduate options in India, with support to choose a course, compare colleges, and prepare your application.",
+      buttonLabel: "Explore Domestic Study",
+    },
     destinationsVisible: true,
     destinationsTitle: "Find a place that fits you.",
     destinationsDescription: "Compare destinations for your education or international career, and find the right fit for your goals.",
@@ -62,16 +79,19 @@ export const defaultContent = {
       { question: "Where do I start?", answer: "Book a free first conversation. Tell us a little about your goals and we’ll help you identify the next steps." },
       { question: "Can I speak to someone before choosing a country?", answer: "Yes. You don’t need a destination or course in mind. We can help you compare your options." },
       { question: "Do you help with applications?", answer: "We can help you prepare and organise your applications. Speak with an advisor about the support available for your chosen path." },
+      { question: "Do you help with college admissions in India?", answer: "Yes. We help you explore undergraduate and postgraduate courses, compare colleges, and prepare your applications. Final admission decisions remain with each institution." },
+      { question: "Can you help my business with marketing?", answer: "Yes. Our digital marketing services cover strategy, search, social, content, and campaigns. We’ll agree the right scope for your business." },
+      { question: "What does the first consultation cost?", answer: "The first conversation is free. Any ongoing service fees, third-party costs, and deliverables will be discussed before you commit to further work." },
     ],
   },
   contact: {
     title: "Let’s plan your next step.",
-    description: "Share a few details and an advisor will get in touch to talk through your options.",
+    description: "A new course, a new country, or a new direction for your brand. Tell us what you have in mind. We’ll help you find a starting point.",
     formTitle: "Book a free consultation",
     submitLabel: "Send enquiry",
     privacyText: "We’ll only use your details to follow up about your enquiry.",
     successMessage: "Thank you. We’ve received your enquiry and will be in touch soon.",
-    goals: ["Study abroad", "Work abroad", "Study in India", "Digital marketing", "Not sure yet"],
+    goals: ["Study abroad", "Work abroad", "Domestic Study", "Digital marketing", "Not sure yet"],
   },
   study: {
     ...pathways.study,
@@ -105,25 +125,52 @@ export const defaultContent = {
 export type SiteContent = typeof defaultContent;
 export type ContentSection = SiteContent["home"]["sections"][number];
 
-// Older saved content uses the supplied logo until a replacement is chosen.
+// Keep previously published content compatible with the current service offering.
 export function withContentDefaults(content: SiteContent): SiteContent {
+  const current = { ...content };
+  Reflect.deleteProperty(current, "trade");
+  const domesticLabel = (label: string) => /^(study in india|domestic admissions in india)$/i.test(label) ? "Domestic Study" : label;
+  const domesticHref = (href: string) => href.replace(/^\/study-in-india(?=[?#]|$)/, "/domestic-study");
+  const retiredLink = (href: string) => /^\/trade-marketing(?:[?#]|$)/.test(href);
+  const legacyNavigation = !content.india?.focusAreas || content.india.focusAreas.some((area) => area.courses === undefined);
+  const navigation = content.brand.navigation.filter((link) => !retiredLink(link.href)).map((link) => ({ ...link, label: domesticLabel(link.label), href: domesticHref(link.href) }));
+  if (legacyNavigation) for (const link of defaultContent.brand.navigation) {
+    if (!navigation.some((item) => item.href === link.href)) navigation.push({ ...link });
+  }
+  const india = { ...structuredClone(agencyContent.india), ...content.india };
+  india.eyebrow = /^(Study in India|Domestic admissions.*)$/i.test(india.eyebrow) ? agencyContent.india.eyebrow : india.eyebrow;
+  india.focusAreas = india.focusAreas.map((area, index) => ({
+    ...area,
+    courses: area.courses ?? structuredClone(agencyContent.india.focusAreas.find((item) => item.title === area.title)?.courses ?? agencyContent.india.focusAreas[index]?.courses ?? []),
+  }));
+  const growth = { ...structuredClone(defaultContent.home.growth), ...content.home.growth };
+  Reflect.deleteProperty(growth, "tradeTitle");
+  Reflect.deleteProperty(growth, "tradeDescription");
+  if (growth.description.includes("on-ground marketing")) growth.description = defaultContent.home.growth.description;
+  const indiaFeature = { ...structuredClone(defaultContent.home.indiaFeature), ...content.home.indiaFeature };
+  indiaFeature.eyebrow = domesticLabel(indiaFeature.eyebrow);
+  if (indiaFeature.buttonLabel === "Explore admissions in India") indiaFeature.buttonLabel = defaultContent.home.indiaFeature.buttonLabel;
   return {
-    ...content,
+    ...current,
     about: content.about ?? structuredClone(agencyContent.about),
-    india: content.india ?? structuredClone(agencyContent.india),
-    marketing: content.marketing ?? structuredClone(agencyContent.marketing),
+    india,
+    marketing: { ...structuredClone(agencyContent.marketing), ...content.marketing },
     testimonials: content.testimonials ?? structuredClone(agencyContent.testimonials),
-    brand: { ...content.brand, logoUrl: content.brand.logoUrl ?? "", whatsappNumber: content.brand.whatsappNumber ?? "", socialLinks: content.brand.socialLinks ?? structuredClone(defaultContent.brand.socialLinks) },
+    brand: { ...content.brand, logoUrl: content.brand.logoUrl ?? "", whatsappNumber: content.brand.whatsappNumber ?? "", socialLinks: content.brand.socialLinks ?? structuredClone(defaultContent.brand.socialLinks), navigation },
+    contact: { ...content.contact, goals: [...new Set(content.contact.goals.filter((goal) => goal !== "Trade marketing").map(domesticLabel))] },
     home: {
       ...content.home,
+      growth,
+      indiaFeature,
       hero: {
         ...content.home.hero,
         imageUrl: content.home.hero.imageUrl === "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85" ? defaultContent.home.hero.imageUrl : content.home.hero.imageUrl,
       },
-      services: content.home.services.map((service) => {
-        const href = service.href === "/?section=study-in-india#book" ? "/study-in-india" : service.href === "/?section=digital-marketing#book" ? "/digital-marketing" : service.href;
+      faqs: content.home.faqs.map((faq) => ({ ...faq, answer: faq.answer.replace(" Trade marketing focuses on retail visibility, channel support, and on-ground activations.", "") })),
+      services: content.home.services.filter((service) => !retiredLink(service.href)).map((service) => {
+        const href = service.href === "/?section=study-in-india#book" ? "/domestic-study" : service.href === "/?section=digital-marketing#book" ? "/digital-marketing" : domesticHref(service.href);
         const original = defaultContent.home.services.find((item) => item.href === href);
-        return { ...service, href, imageUrl: service.imageUrl ?? original?.imageUrl ?? "", imageAlt: service.imageAlt ?? original?.imageAlt ?? "" };
+        return { ...service, title: domesticLabel(service.title), href, imageUrl: service.imageUrl ?? original?.imageUrl ?? "", imageAlt: service.imageAlt ?? original?.imageAlt ?? "" };
       }),
     },
     study: { ...content.study, imageUrl: content.study.imageUrl ?? defaultContent.study.imageUrl, imageAlt: content.study.imageAlt ?? defaultContent.study.imageAlt },
@@ -159,6 +206,9 @@ export function validateContent(value: unknown): string[] {
   const errors: string[] = [];
   function walk(current: unknown, template: unknown, path: string) {
     if (current === undefined && /^Website\.(about|india|marketing|testimonials)$/.test(path)) return;
+    if (current === undefined && /^Website\.home\.(growth|indiaFeature)$/.test(path)) return;
+    if (current === undefined && /^Website\.(india|marketing)\.(focusTitle|focusDescription|focusAreas|faqsTitle|faqs)$/.test(path)) return;
+    if (current === undefined && /^Website\.india\.focusAreas \d+\.courses$/.test(path)) return;
     if (path === "Website.brand.logoUrl" && current === undefined) return;
     if (/^Website\.brand\.(whatsappNumber|socialLinks)$/.test(path) && current === undefined) return;
     if (current === undefined && /^Website\.(home\.services \d+|study|work)\.(imageUrl|imageAlt)$/.test(path)) return;
@@ -209,6 +259,13 @@ export function validateContent(value: unknown): string[] {
   if (slugs.some((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) errors.push("Page addresses: use lowercase letters, numbers, and hyphens.");
   for (const section of [content.home.hero, ...content.home.services, content.study, content.work, content.about, content.india, content.marketing, ...content.about.team, ...content.testimonials.items, ...content.home.sections, ...content.pages.flatMap((page) => page.sections)]) {
     if (section.imageUrl && !section.imageAlt?.trim()) errors.push("Images: add alternative text describing each image.");
+  }
+  for (const kind of ["india", "marketing"] as const) {
+    if (content[kind].focusAreas.some((item) => item.title.length > 120)) errors.push(`${kind}: keep focus area titles under 120 characters for enquiries.`);
+  }
+  for (const area of content.india.focusAreas) {
+    if (area.courses.some((course) => !course.trim() || course.length > 120)) errors.push("Domestic courses: use 1–120 characters.");
+    if (new Set(area.courses).size !== area.courses.length) errors.push("Domestic courses must be unique within each subject area.");
   }
   if (new TextEncoder().encode(JSON.stringify(value)).length > 700_000) errors.push("Content is too large. Shorten text or remove unused items.");
   return errors;

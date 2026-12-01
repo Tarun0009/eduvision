@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./agency.css";
 import ContentProvider from "@/components/ContentProvider";
+import SitePreloader from "@/components/SitePreloader";
 
 export const metadata: Metadata = {
   title: "EduVision | Big dreams. Wider horizons.",
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body><ContentProvider>{children}</ContentProvider></body>
+      <body><ContentProvider><SitePreloader />{children}</ContentProvider></body>
     </html>
   );
 }
