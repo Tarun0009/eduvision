@@ -1,4 +1,5 @@
 {
+  "functions": [{ "source": "functions", "runtime": "nodejs22", "codebase": "enquiry-notifications", "ignore": ["node_modules", ".git", "*-debug.log", "*.test.mjs", ".env.example"] }],
   "firestore": {
     "rules": "firestore.rules"
   },

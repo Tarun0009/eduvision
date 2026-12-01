@@ -57,7 +57,7 @@ export default function LeadForm({ context }: { context?: LeadContext }) {
 
     setSubmitting(true);
     try {
-      await addDoc(collection(db, "leads"), {
+      const enquiry = await addDoc(collection(db, "leads"), {
         name,
         email,
         phone,
@@ -65,6 +65,7 @@ export default function LeadForm({ context }: { context?: LeadContext }) {
         country: selectedCountry,
         interest: selectedInterest,
         section: selectedSection,
+        sourcePath: window.location.pathname.slice(0, 200),
         status: "new",
         createdAt: serverTimestamp(),
       });
@@ -73,7 +74,7 @@ export default function LeadForm({ context }: { context?: LeadContext }) {
       setCountry("");
       setInterest("");
       setSection("");
-      setFeedback({ type: "success", text: content.contact.successMessage });
+      setFeedback({ type: "success", text: `${content.contact.successMessage} Your reference: ${enquiry.id}.` });
     } catch (error) {
       console.error("Unable to submit the enquiry.", error);
       setFeedback({

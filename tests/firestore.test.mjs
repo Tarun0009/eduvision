@@ -47,9 +47,21 @@ test("content and enquiry access rules", { skip: !emulator, timeout: 60_000 }, a
       await denied(getDocs(collection(member, "leads")));
       await denied(updateDoc(doc(visitor, "leads", "valid-enquiry"), { status: "closed" }));
       await denied(deleteDoc(doc(visitor, "leads", "valid-enquiry")));
-      await updateDoc(doc(admin, "leads", "valid-enquiry"), { status: "contacted" });
+      const audit = { updatedBy: "admin", updatedAt: serverTimestamp() };
+      await updateDoc(doc(admin, "leads", "valid-enquiry"), { status: "contacted", ...audit });
       assert.equal((await getDoc(doc(admin, "leads", "valid-enquiry"))).data().status, "contacted");
       await denied(updateDoc(doc(admin, "leads", "valid-enquiry"), { email: "changed@example.com" }));
+      await updateDoc(doc(admin, "leads", "valid-enquiry"), { assignedTo: "Advisor", followUpDate: "2026-12-05", notes: "Discuss course shortlist", ...audit });
+      assert.equal((await getDoc(doc(admin, "leads", "valid-enquiry"))).data().notes, "Discuss course shortlist");
+      await denied(updateDoc(doc(visitor, "leads", "valid-enquiry"), { notes: "Public edit", ...audit }));
+      await denied(updateDoc(doc(admin, "leads", "valid-enquiry"), { notes: "x".repeat(5001), ...audit }));
+      await denied(updateDoc(doc(admin, "leads", "valid-enquiry"), { followUpDate: "tomorrow", ...audit }));
+      await denied(updateDoc(doc(admin, "leads", "valid-enquiry"), { notificationStatus: "sent", ...audit }));
+      await denied(updateDoc(doc(admin, "leads", "valid-enquiry"), { notes: "Spoofed", ...audit, updatedBy: "other" }));
+      await setDoc(doc(visitor, "leads", "source-enquiry"), { ...lead, sourcePath: "/study-in-india" });
+      await denied(setDoc(doc(visitor, "leads", "private-fields"), { ...lead, notes: "Injected" }));
+      await denied(setDoc(doc(visitor, "leads", "email-fields"), { ...lead, notificationStatus: "sent" }));
+      await denied(setDoc(doc(visitor, "leads", "invalid-source"), { ...lead, sourcePath: "https://other.example" }));
       await deleteDoc(doc(admin, "leads", "valid-enquiry"));
     });
   } finally {

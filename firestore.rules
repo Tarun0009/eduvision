@@ -14,7 +14,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['content', 'updatedAt', 'updatedBy', 'schemaVersion', 'revision'])
         && request.resource.data.keys().hasAll(['content', 'updatedAt', 'updatedBy', 'schemaVersion', 'revision'])
         && request.resource.data.content is map
-        && request.resource.data.content.keys().hasOnly(['brand', 'home', 'contact', 'study', 'work', 'pages'])
+        && request.resource.data.content.keys().hasOnly(['brand', 'home', 'contact', 'study', 'work', 'pages', 'about', 'india', 'marketing', 'testimonials'])
         && request.resource.data.content.keys().hasAll(['brand', 'home', 'contact', 'study', 'work', 'pages'])
         && request.resource.data.content.brand is map
         && request.resource.data.content.home is map
@@ -22,6 +22,10 @@ service cloud.firestore {
         && request.resource.data.content.study is map
         && request.resource.data.content.work is map
         && request.resource.data.content.pages is list
+        && (!('about' in request.resource.data.content) || request.resource.data.content.about is map)
+        && (!('india' in request.resource.data.content) || request.resource.data.content.india is map)
+        && (!('marketing' in request.resource.data.content) || request.resource.data.content.marketing is map)
+        && (!('testimonials' in request.resource.data.content) || request.resource.data.content.testimonials is map)
         && request.resource.data.schemaVersion == 1
         && request.resource.data.revision is int
         && request.resource.data.revision > 0
@@ -33,7 +37,7 @@ service cloud.firestore {
     match /leads/{leadId} {
       allow create: if request.resource.data.keys().hasOnly([
           'name', 'email', 'phone', 'goal', 'country', 'interest',
-          'section', 'status', 'createdAt'
+          'section', 'status', 'createdAt', 'sourcePath'
         ])
         && request.resource.data.keys().hasAll([
           'name', 'email', 'phone', 'goal', 'country', 'interest',
@@ -60,12 +64,18 @@ service cloud.firestore {
           'study-in-india', 'digital-marketing'
         ]
         && request.resource.data.status == 'new'
+        && (!('sourcePath' in request.resource.data) || (request.resource.data.sourcePath is string && request.resource.data.sourcePath.size() <= 200 && request.resource.data.sourcePath.matches('^/[^?#]*$')))
         && request.resource.data.createdAt == request.time;
 
       allow read: if isAdmin();
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
-        && request.resource.data.status in ['new', 'contacted', 'qualified', 'closed'];
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'assignedTo', 'followUpDate', 'notes', 'updatedAt', 'updatedBy'])
+        && request.resource.data.status in ['new', 'contacted', 'qualified', 'closed']
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time
+        && (!('assignedTo' in request.resource.data) || (request.resource.data.assignedTo is string && request.resource.data.assignedTo.size() <= 100))
+        && (!('notes' in request.resource.data) || (request.resource.data.notes is string && request.resource.data.notes.size() <= 5000))
+        && (!('followUpDate' in request.resource.data) || (request.resource.data.followUpDate is string && (request.resource.data.followUpDate == '' || request.resource.data.followUpDate.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'))));
       allow delete: if isAdmin();
     }
   }

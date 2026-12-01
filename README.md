@@ -2,7 +2,7 @@
 
 A Next.js website for education and career guidance, with a Firebase-backed content manager at `/admin`.
 
-The blue-and-white layout uses a full-width photographic hero, floating navigation, service shortcuts, and image cards, with upGrad's website as a layout reference. Search and the Explore menu use the current CMS services, destinations, and courses/roles. The destination section switches between study and work options. Styles use Next.js's native global CSS pipeline, avoiding the custom CSS loader that served stale styles in development.
+The blue-and-white layout uses a viewport-height photographic hero, compact floating navigation, country dropdowns, and image cards. Study/work menus use CMS destinations and courses/roles. Dedicated About, Study in India, and Digital Marketing pages explain the agency and its services. The hero has no search bar or repeated shortcut strip. Styles use Next.js's native global CSS pipeline.
 
 ## Run locally
 
@@ -26,8 +26,12 @@ After the one-time setup below, the client can use `/admin` without editing code
 Editable content includes:
 
 - Brand name, logo, announcement, navigation links, contact details, footer, and copyright. Leave the optional logo URL blank to use the supplied EduVision logo. The browser favicon uses the symbol from that supplied logo.
+- In **Brand & navigation**, enter **WhatsApp number (include country code)** to enable the small floating chat button. Add HTTPS profile URLs under **Social profile links** for the top bar. Instagram, Facebook, LinkedIn, and YouTube have matching icons; other labels use a website icon. Links can be added, reordered, hidden, or removed. Blank numbers and profile URLs stay hidden; no placeholder accounts are linked.
 - Home headline, image, alternative text, buttons, service cards, destination introduction, approach steps, extra sections, and FAQs.
 - Study/work page copy, destinations, courses or roles, universities or example roles, and steps.
+- **About & team**: agency story, values, opening hours, office map, and advisor profiles. Profiles start hidden with blank details. Add a real name, role, biography, and optional photo/credentials before enabling **Show on website**. The address and phone come from **Brand & navigation**.
+- **Study in India** and **Digital marketing**: dedicated page copy, audience, support cards, process, first-call checklist, fees/scope explanation, images, and enquiry button. Home service cards link directly to these pages; their forms preselect the matching service.
+- **Testimonials**: real quotes, names, course/destination/year or other context, optional photos, and original review links. Confirm permission and enable visibility to publish. Blank/unapproved examples are hidden, and publishing validation blocks incomplete visible entries. This checkbox records the administrator's confirmation; it does not independently verify a review.
 - Enquiry heading, button, privacy note, success message, and enquiry options for new services.
 - Additional pages with text, image, and button sections. Each page has a unique lowercase address, for example `scholarships`, available at `/page?slug=scholarships`. Turn on **Show on website** and publish it. Visible pages automatically appear in the footer; add their link to **Brand & navigation** to include them in the header or a service card.
 
@@ -37,7 +41,7 @@ Images accept secure HTTPS links, bundled `/images/` paths, or JPG/PNG/WebP uplo
 
 **Restore live content** replaces the current editor fields with the published version. It does not change the website or saved draft until you save/publish. Leaving with unsaved edits shows a warning. Concurrent saves from another administrator are detected rather than silently overwritten. Each list supports up to 50 items; the editor reports validation errors before saving.
 
-**Enquiries** supports search, status filtering, status updates, CSV export of the filtered results, refresh, and confirmed permanent deletion. CSV values are escaped to prevent spreadsheet formulas from running.
+**Enquiries** updates automatically and displays a banner when a new enquiry arrives while the manager is open. Search/filter enquiries, change status, assign an advisor, set a follow-up date (India), and save private notes through **Manage**. Follow-ups due and new enquiries are counted above the table. The enquiry reference, original source path, and email alert state appear in its detail panel. CSV export includes the current filtered results and escapes spreadsheet formulas. Deletion requires confirmation. Unsaved notes and content are retained when switching tabs, with a warning before leaving. The disconnected demo uses an explicitly fictional sample and never saves or sends messages.
 
 The editor manages content within the supplied layouts. New application features, new layout types, initial account provisioning, and hosting settings still require the site manager. Page metadata is defined by Next.js route files; this is not an SEO metadata editor.
 
@@ -76,10 +80,26 @@ The site is not connected to a live Firebase project in this workspace. The init
 - `siteContent/published`: public document reads; admin writes only.
 - `siteContent/draft`: admin reads/writes only. Drafts never appear on the public website.
 - Content writes include an author UID, server timestamp, revision, and schema version. The editor validates the complete shape, text limits, links, images, duplicate destinations, and page addresses. Public rendering also validates stored content.
-- `leads`: public users can create validated `new` enquiries. Only admins can read/delete them or update the status. Custom enquiry goals are bounded strings so clients can add services without editing rules.
+- `leads`: public users can create validated `new` enquiries and an optional source path. Only admins can read/delete them or update status, assignment, follow-up date, and private notes. Updates require author UID and server timestamp; visitor-supplied contact fields cannot be overwritten by those updates. Notification delivery fields are written only by the trusted server function. Custom enquiry goals are bounded strings so clients can add services without editing rules.
 - `site-media/*`: publicly readable images, created by admins only, with size/type restrictions. Overwrites and deletion are denied to preserve existing content references.
 
 Published content loads in the browser after the bundled default HTML. This keeps publishing independent of builds; search engines that only read the initial HTML may see default content. Drafts and enquiries are never included in the public content document.
+
+## Enquiry email notifications (site manager)
+
+The function in `functions/` sends one business-inbox alert after a new Firestore enquiry is created. It does not send marketing email or automatically email the visitor. The website confirms the saved enquiry and shows its reference even if email delivery later fails. The live admin list is independent of email delivery.
+
+1. Complete the Firebase setup above, enable Cloud Functions deployment for the actual project, and verify a sender domain with Resend.
+2. Run `npm --prefix functions install`. The deployment runtime is Node.js 22; local development supports Node.js 22 or later.
+3. Copy `functions/.env.example` to `functions/.env.PROJECT_ID`. Replace `ENQUIRY_INBOX` with the actual business inbox and `ENQUIRY_SENDER` with a verified sender email address. The reserved example addresses are intentionally rejected by the function. Never use an arbitrary third-party address.
+4. Store the provider key securely using `firebase functions:secrets:set RESEND_API_KEY --project PROJECT_ID`. Do not place the secret in public Firebase content or `NEXT_PUBLIC_*` variables.
+5. Deploy `firebase deploy --only firestore:rules,functions:notifyNewEnquiry --project PROJECT_ID` after reviewing the project and recipients. Deploy the matching website build, then verify one authorised test enquiry end to end.
+
+The function uses a stable idempotency key per enquiry, retries transient failures, records permanent failures, and stops automatic attempts after 23 hours to stay within Resend's 24-hour idempotency window. A recorded `sent` status means the email provider accepted the message, not proof that it reached the inbox. Provider status is visible to administrators. Deleted enquiries are not recreated by delivery updates.
+
+`FUNCTIONS_EMULATOR=true` records `demo` without calling the email API. Notification unit tests mock every provider request. No real Firebase project, provider key, business inbox, or verified sender has been configured in this workspace; placeholder mode is not a live notification service.
+
+Implementation references: [Firebase Firestore triggers](https://firebase.google.com/docs/functions/firestore-events), [Firebase secret configuration](https://firebase.google.com/docs/functions/config-env), and [Resend idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys).
 
 ## Checks
 
@@ -87,6 +107,7 @@ Published content loads in the browser after the bundled default HTML. This keep
 npm run lint
 npm run build
 npm test
+node functions/notification.test.mjs
 ```
 
 The content tests cover newly added content, invalid records, unsafe links, empty destinations, duplicate page addresses, image descriptions, and enquiry field limits. On a restricted runner that blocks child process spawning, run `node tests/content.test.mjs` directly.

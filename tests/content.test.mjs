@@ -1,6 +1,25 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { defaultContent, validateContent, safeHref, safeImage, withContentDefaults } from "./content-fixture.mjs";
+import { defaultContent, validateContent, safeHref, safeImage, socialHref, whatsappHref, withContentDefaults } from "./content-fixture.mjs";
+
+test("social contact settings migrate safely and reject invalid destinations", () => {
+  const legacy = structuredClone(defaultContent);
+  delete legacy.brand.whatsappNumber;
+  delete legacy.brand.socialLinks;
+  assert.deepEqual(validateContent(legacy), []);
+  const content = withContentDefaults(legacy);
+  assert.equal(content.brand.whatsappNumber, "");
+  assert.ok(content.brand.socialLinks.every((item) => item.href === ""));
+  assert.equal(whatsappHref("+1 (202) 555-0123"), "https://wa.me/12025550123");
+  for (const value of ["", "0123456789", "javascript:alert(1)", "123", "1234567890123456"]) assert.equal(whatsappHref(value), "");
+  for (const value of ["javascript:alert(1)", "http://example.com", "https://user:pass@example.com", "/#book"]) assert.equal(socialHref(value), "");
+  content.brand.socialLinks[0].href = "https://www.instagram.com/example/";
+  content.brand.whatsappNumber = "+1 (202) 555-0123";
+  assert.deepEqual(validateContent(content), []);
+  content.brand.socialLinks[0].href = "javascript:alert(1)";
+  content.brand.whatsappNumber = "123";
+  assert.equal(validateContent(content).length, 2);
+});
 
 test("saved content without a logo field keeps its edits and uses the supplied logo", () => {
   const legacy = structuredClone(defaultContent);
@@ -16,6 +35,33 @@ test("saved content without a logo field keeps its edits and uses the supplied l
 
 test("default content is publishable", () => {
   assert.deepEqual(validateContent(defaultContent), []);
+});
+
+test("agency sections migrate without overwriting existing content or publishing sample profiles", () => {
+  const legacy = structuredClone(defaultContent);
+  for (const key of ["about", "india", "marketing", "testimonials"]) delete legacy[key];
+  legacy.home.hero.title = "Client heading";
+  legacy.home.services[2].href = "/?section=study-in-india#book";
+  assert.deepEqual(validateContent(legacy), []);
+  const content = withContentDefaults(legacy);
+  assert.equal(content.home.hero.title, "Client heading");
+  assert.equal(content.home.services[2].href, "/study-in-india");
+  assert.equal(content.about.team[0].visible, false);
+  assert.equal(content.testimonials.items[0].visible, false);
+  assert.deepEqual(validateContent(content), []);
+});
+
+test("published team profiles and testimonials need real content and permission", () => {
+  const content = structuredClone(defaultContent);
+  content.about.team[0].visible = true;
+  content.testimonials.items[0].visible = true;
+  assert.ok(validateContent(content).some((error) => error.startsWith("Team:")));
+  assert.ok(validateContent(content).some((error) => error.startsWith("Testimonials:")));
+  Object.assign(content.about.team[0], { name: "Test advisor", role: "Advisor", bio: "Test biography" });
+  Object.assign(content.testimonials.items[0], { name: "Test student", detail: "Test course, 2026", quote: "Test quote", consentConfirmed: true });
+  assert.deepEqual(validateContent(content), []);
+  content.testimonials.items[0].sourceUrl = "javascript:alert(1)";
+  assert.ok(validateContent(content).some((error) => error.includes("sourceUrl")));
 });
 
 test("older content gains local photos without overwriting client copy or hidden images", () => {

@@ -1,0 +1,6 @@
+export default function SocialIcon({ name }: { name: string }) {
+  const key = name.toLowerCase().replace(/\s/g, "");
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {key === "instagram" ? <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" /></> : key === "facebook" ? <path d="M14 21v-8h3l.5-4H14V7c0-1 .3-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8" /> : key === "linkedin" ? <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7 10v7m4 0v-7m0 3c0-4 6-4 6 0v4" /><circle cx="7" cy="7" r=".7" fill="currentColor" /></> : key === "youtube" ? <><rect x="2" y="5" width="20" height="14" rx="4" /><path d="m10 9 5 3-5 3Z" /></> : key === "whatsapp" ? <><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.5-4.8a8.5 8.5 0 1 1 16-4.2Z" /><path d="M8 7.3c-.8.4-1 1.5-.5 2.8 1 2.8 3.8 5.5 6.5 5.5 1.1 0 1.8-.6 2-1.5l-2.4-1.2-1.1 1c-1.6-.6-2.8-1.8-3.4-3.3l1-1.1L9 7.2Z" /></> : <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z" /></>}
+  </svg>;
+}
