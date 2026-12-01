@@ -1,0 +1,72 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    match /siteContent/{documentId} {
+      allow get: if documentId == 'published' || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && documentId in ['draft', 'published']
+        && request.resource.data.keys().hasOnly(['content', 'updatedAt', 'updatedBy', 'schemaVersion', 'revision'])
+        && request.resource.data.keys().hasAll(['content', 'updatedAt', 'updatedBy', 'schemaVersion', 'revision'])
+        && request.resource.data.content is map
+        && request.resource.data.content.keys().hasOnly(['brand', 'home', 'contact', 'study', 'work', 'pages'])
+        && request.resource.data.content.keys().hasAll(['brand', 'home', 'contact', 'study', 'work', 'pages'])
+        && request.resource.data.content.brand is map
+        && request.resource.data.content.home is map
+        && request.resource.data.content.contact is map
+        && request.resource.data.content.study is map
+        && request.resource.data.content.work is map
+        && request.resource.data.content.pages is list
+        && request.resource.data.schemaVersion == 1
+        && request.resource.data.revision is int
+        && request.resource.data.revision > 0
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.updatedBy == request.auth.uid;
+      allow delete: if false;
+    }
+
+    match /leads/{leadId} {
+      allow create: if request.resource.data.keys().hasOnly([
+          'name', 'email', 'phone', 'goal', 'country', 'interest',
+          'section', 'status', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'name', 'email', 'phone', 'goal', 'country', 'interest',
+          'section', 'status', 'createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+\\.[^@ ]+$')
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 7
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.goal is string
+        && request.resource.data.goal.size() >= 1
+        && request.resource.data.goal.size() <= 100
+        && request.resource.data.country is string
+        && request.resource.data.country.size() <= 80
+        && request.resource.data.interest is string
+        && request.resource.data.interest.size() <= 120
+        && request.resource.data.section in [
+          '', 'general', 'study-abroad', 'work-abroad',
+          'study-in-india', 'digital-marketing'
+        ]
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new', 'contacted', 'qualified', 'closed'];
+      allow delete: if isAdmin();
+    }
+  }
+}

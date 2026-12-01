@@ -1,0 +1,18 @@
+Default website photographs (illustrative stock imagery), downloaded from Unsplash:
+
+students-campus.jpg
+https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85
+
+study-abroad.jpg
+https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=85
+
+work-abroad.jpg
+https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85
+
+study-india.jpg
+https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1200&q=85
+
+digital-marketing.jpg
+https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85
+
+The EduVision logo in ../brand/ was supplied by the website owner.
