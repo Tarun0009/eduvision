@@ -1,25 +1,30 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useSiteContent } from "@/components/providers/ContentProvider";
 import type { LeadContext } from "./types";
+import { enquiryServices, enquirySections, normalizeEnquiryService, requirementPrompts } from "./enquiry-config";
 
 export function useLeadForm(context?: LeadContext) {
   const content = useSiteContent();
-  const pathways = content.contact.goals;
+  const pathways = enquiryServices;
+  const router = useRouter();
   const contextKey = JSON.stringify([context?.goal, context?.country, context?.interest, context?.section]);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "error" | "success"; text: string } | null>(null);
   const [selection, setSelection] = useState<{ contextKey: string; goal?: string; country?: string; interest?: string }>({ contextKey });
   const overrides = selection.contextKey === contextKey ? selection : { contextKey };
   const { goal: goalOverride, country: countryOverride, interest: interestOverride } = overrides;
-  const requestedGoal = goalOverride ?? (context?.goal || ({ "study-in-india": "Domestic Study", "domestic-study": "Domestic Study", "digital-marketing": "Digital marketing" }[context?.section ?? ""] ?? ""));
+  const requestedGoal = normalizeEnquiryService(goalOverride ?? (context?.goal || ({ "study-in-india": "Domestic Admissions", "domestic-study": "Domestic Admissions", "digital-marketing": "Digital Marketing Solutions" }[context?.section ?? ""] ?? "")));
   const goal = pathways.includes(requestedGoal) ? requestedGoal : "";
   const country = countryOverride ?? context?.country ?? "";
   const interest = interestOverride ?? context?.interest ?? "";
-  const section = ({ "Study abroad": "study-abroad", "Work abroad": "work-abroad", "Domestic Study": "domestic-study", "Digital marketing": "digital-marketing" } as Record<string, string>)[goal] ?? (context?.section || "general");
+  const section = goal === "MBBS Admissions" && goalOverride === undefined && ["study-abroad", "domestic-study"].includes(context?.section ?? "")
+    ? context!.section!
+    : enquirySections[goal] ?? (context?.section || "general");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -79,6 +84,12 @@ export function useLeadForm(context?: LeadContext) {
       setSelection({ contextKey, goal: "", country: "", interest: "" });
 
       setFeedback({ type: "success", text: `${content.contact.successMessage} Your reference: ${enquiry.id}.` });
+      try {
+        sessionStorage.setItem("eduvision.enquiry-confirmation", JSON.stringify({ reference: enquiry.id, createdAt: Date.now() }));
+        router.push("/thank-you");
+      } catch {
+        // The inline receipt remains available when browser storage is disabled.
+      }
     } catch (error) {
       console.error("Unable to submit the enquiry.", error);
       setFeedback({
@@ -91,5 +102,6 @@ export function useLeadForm(context?: LeadContext) {
   }
 
   const selectGoal = (value: string) => setSelection({ contextKey, goal: value, country: "", interest: "" });
-  return { content, pathways, goal, country, interest, section, submitting, feedback, handleSubmit, selectGoal };
+  const requirementsPlaceholder = requirementPrompts[goal] ?? "Tell us about your goals and requirements.";
+  return { content, pathways, goal, country, interest, section, submitting, feedback, handleSubmit, selectGoal, requirementsPlaceholder };
 }

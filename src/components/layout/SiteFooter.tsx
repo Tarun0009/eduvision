@@ -8,37 +8,24 @@ import SocialIcon from "@/components/icons/SocialIcon";
 import SiteIcon from "@/components/icons/SiteIcon";
 import FooterNavigation from "./footer/FooterNavigation";
 import styles from "./SiteFooter.module.css";
-
-const serviceLinks = [
-  { label: "Study abroad", href: "/study-abroad" },
-  { label: "Work abroad", href: "/work-abroad" },
-  { label: "Domestic Study", href: "/domestic-study" },
-  { label: "Digital marketing", href: "/digital-marketing" },
-];
+import { footerGroups } from "@/content/navigation";
+import { companyName, footerDescription } from "@/content/homepage";
 
 export default function SiteFooter() {
-  const { brand, pages, about } = useSiteContent();
+  const { brand, about } = useSiteContent();
+  const copyrightYear = brand.copyright.match(/\b20\d{2}\b/)?.[0] ?? "2026";
   const socialLinks = brand.socialLinks.filter((item) => item.visible && socialHref(item.href));
   const directions = socialHref(about.mapUrl) || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(brand.address.replaceAll("\n", ", "))}`;
-  const companyLinks = [
-    ...brand.navigation.filter(item => !serviceLinks.some(service => service.href === item.href)),
-    { label: "About us", href: "/about" },
-    { label: "Get in touch", href: "/#book" },
-    ...pages.filter(page => page.visible).map(page => ({
-      label: page.title,
-      href: "/page?slug=" + encodeURIComponent(page.slug),
-    })),
-  ].filter((item, index, all) => all.findIndex(link => link.href === item.href) === index);
 
   return (
     <footer className={`site-footer ${styles.footer}`}>
       <div className="container">
         <div className={styles.main}>
           <div className={styles.brandColumn}>
-            <Link className={styles.brandLink} href="/" aria-label={`${brand.name} home`}>
+            <Link className={styles.brandLink} href="/" aria-label={`${companyName} home`}>
               <BrandLogo />
             </Link>
-            <p className={styles.description}>{brand.footerText}</p>
+            <p className={styles.description}>{footerDescription}</p>
             {socialLinks.length > 0 && (
               <nav className={styles.socials} aria-label="Footer social media">
                 {socialLinks.map(item => (
@@ -50,11 +37,6 @@ export default function SiteFooter() {
                 ))}
               </nav>
             )}
-          </div>
-
-          <div className={styles.navigationGroup}>
-            <FooterNavigation title="Our services" links={serviceLinks} />
-            <FooterNavigation title="Company" links={companyLinks} />
           </div>
 
           <div className={styles.contact}>
@@ -89,10 +71,20 @@ export default function SiteFooter() {
           </div>
         </div>
 
+        <div className={styles.navigationGroup}>
+          {footerGroups.map(group => <FooterNavigation key={group.title} title={group.title} links={group.links} />)}
+        </div>
+
+        <nav className={styles.legal} aria-label="Legal pages">
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+          <Link href="/disclaimer">Disclaimer</Link>
+          <Link href="/refund-policy">Refund &amp; Cancellation</Link>
+        </nav>
+
         <div className={styles.bottom}>
-          <p>{brand.copyright}</p>
+          <p>© {copyrightYear} {companyName} All rights reserved.</p>
           <nav aria-label="Footer utility links">
-            <Link href="/privacy">Privacy notice</Link>
             <a className={styles.backToTop} href="#main-content">
               Back to top
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

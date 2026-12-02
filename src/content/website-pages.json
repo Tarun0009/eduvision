@@ -1,0 +1,902 @@
+[
+  {
+    "path": "/about-us",
+    "label": "About Us",
+    "vertical": "company",
+    "kind": "about",
+    "metaTitle": "About Eduvision Enterprises Pvt. Ltd.",
+    "title": "About Eduvision Enterprises Pvt. Ltd.",
+    "intro": [
+      "Eduvision Enterprises Pvt. Ltd. is a New Delhi-based international education and career consultancy established in 2023.",
+      "Our mission is to make educational and career opportunities more accessible through personalized counselling, transparent processes and reliable end-to-end support.",
+      "We work with students, parents and young professionals to help them explore the right academic programs, international education destinations and career pathways.",
+      "We also provide digital marketing solutions to help businesses build their online presence, connect with potential customers and achieve their marketing goals."
+    ],
+    "sections": [
+      {
+        "title": "Our Mission",
+        "paragraphs": [
+          "To empower students and young professionals with the right information, guidance and support to pursue their academic and professional ambitions."
+        ],
+        "items": []
+      },
+      {
+        "title": "Our Vision",
+        "paragraphs": [
+          "To become a trusted name in education consultancy, international career guidance and digital marketing by creating meaningful opportunities and delivering transparent services."
+        ],
+        "items": []
+      },
+      {
+        "title": "Our Core Values",
+        "paragraphs": [],
+        "items": [
+          "Integrity and transparency",
+          "Student-first approach",
+          "Personalized guidance",
+          "Professional excellence",
+          "Commitment to growth",
+          "Long-term relationships"
+        ]
+      },
+      {
+        "title": "Our Journey",
+        "paragraphs": [
+          "Founded in 2023, Eduvision Enterprises began with a vision to simplify international education and career planning. Today, our service offerings extend across education admissions, international work opportunities and digital marketing solutions."
+        ],
+        "items": []
+      }
+    ],
+    "cta": "Start Your Journey With Us",
+    "note": "",
+    "subtitle": "Bridging Academic Ambitions with Global Opportunities"
+  },
+  {
+    "path": "/international-admissions",
+    "label": "International Admissions",
+    "vertical": "education",
+    "kind": "service",
+    "metaTitle": "International Admissions & Study Abroad Guidance",
+    "title": "Study Abroad – Turn Your Global Education Dreams into Reality",
+    "intro": [
+      "Explore international education opportunities with personalized counselling and admission assistance from Eduvision Enterprises Pvt. Ltd.",
+      "Studying abroad offers opportunities to experience new cultures, access diverse academic environments and develop global perspectives.",
+      "Our team helps you understand your options, shortlist suitable universities and navigate the admission process with confidence."
+    ],
+    "sections": [
+      {
+        "title": "Our International Admission Services",
+        "paragraphs": [],
+        "items": [
+          "Career and course counselling",
+          "University and college selection",
+          "Academic profile evaluation",
+          "Application preparation and submission",
+          "Documentation guidance",
+          "Admission offer assistance",
+          "Visa application guidance",
+          "Pre-departure support",
+          "Accommodation guidance"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/international-admissions/undergraduate-admissions",
+    "label": "Undergraduate Admissions Abroad",
+    "vertical": "education",
+    "kind": "service",
+    "metaTitle": "Undergraduate Admissions Abroad",
+    "title": "Undergraduate Admissions Abroad – Build Your Future on a Global Platform",
+    "intro": [
+      "Planning to pursue your bachelor's degree overseas?",
+      "Eduvision Enterprises helps students explore undergraduate programs at international universities based on their academic qualifications, interests, career goals and budget."
+    ],
+    "sections": [
+      {
+        "title": "Our Support Includes",
+        "paragraphs": [],
+        "items": [
+          "Course and university selection",
+          "Academic profile assessment",
+          "Application assistance",
+          "Documentation guidance",
+          "Admission application tracking",
+          "Visa guidance",
+          "Pre-departure preparation"
+        ]
+      }
+    ],
+    "cta": "Get Undergraduate Admission Guidance",
+    "note": ""
+  },
+  {
+    "path": "/international-admissions/postgraduate-admissions",
+    "label": "Postgraduate Admissions Abroad",
+    "vertical": "education",
+    "kind": "service",
+    "metaTitle": "Postgraduate Admissions Abroad",
+    "title": "Postgraduate Admissions Abroad – Take Your Career to the Next Level",
+    "intro": [
+      "A postgraduate qualification can help you deepen your knowledge, develop specialized skills and explore new professional opportunities.",
+      "We help graduates identify suitable master's programs and universities based on their previous education, professional interests and future aspirations."
+    ],
+    "sections": [
+      {
+        "title": "Our Services",
+        "paragraphs": [],
+        "items": [
+          "Master's program selection",
+          "University shortlisting",
+          "Profile evaluation",
+          "Application support",
+          "Academic documentation",
+          "Admission assistance",
+          "Visa guidance",
+          "Pre-departure support"
+        ]
+      }
+    ],
+    "cta": "Explore Master's Programs",
+    "note": ""
+  },
+  {
+    "path": "/international-admissions/mbbs-abroad",
+    "label": "MBBS Abroad",
+    "vertical": "education",
+    "kind": "service",
+    "metaTitle": "MBBS Admission Guidance Abroad",
+    "title": "MBBS Abroad – Explore Medical Education Opportunities",
+    "intro": [
+      "Dreaming of becoming a doctor? Explore international medical education opportunities with professional admission guidance.",
+      "Choosing the right medical university requires careful evaluation of academic eligibility, university recognition, course structure, fees and applicable regulatory requirements.",
+      "Eduvision Enterprises supports aspiring medical students and their families throughout the admission journey."
+    ],
+    "sections": [
+      {
+        "title": "Our MBBS Admission Assistance Includes",
+        "paragraphs": [],
+        "items": [
+          "Medical career counselling",
+          "Academic eligibility evaluation",
+          "University selection guidance",
+          "Fee structure information",
+          "Application assistance",
+          "Admission documentation",
+          "Visa application guidance",
+          "Pre-departure support"
+        ]
+      }
+    ],
+    "cta": "Get MBBS Admission Counselling",
+    "note": "Important: Admission eligibility, entrance examination requirements, university recognition and licensing conditions depend on the destination and applicable Indian regulations."
+  },
+  {
+    "path": "/international-admissions/study-abroad-counselling",
+    "label": "Study Abroad Counselling",
+    "vertical": "education",
+    "kind": "service",
+    "metaTitle": "Personalized Study Abroad Counselling",
+    "title": "Personalized Study Abroad Counselling for Your Future",
+    "intro": [
+      "Every student has different academic strengths, interests and career goals. Our counselling approach focuses on understanding your profile before recommending suitable education pathways."
+    ],
+    "sections": [
+      {
+        "title": "Counselling Covers",
+        "paragraphs": [],
+        "items": [
+          "Academic background assessment",
+          "Career interest identification",
+          "Course selection",
+          "University selection",
+          "Country and budget considerations",
+          "Admission planning",
+          "Application timeline guidance"
+        ]
+      }
+    ],
+    "cta": "Book a Counselling Session",
+    "note": ""
+  },
+  {
+    "path": "/domestic-admissions",
+    "label": "Domestic Admissions",
+    "vertical": "education",
+    "kind": "service",
+    "metaTitle": "College Admissions in India",
+    "title": "Domestic Admissions – Find the Right College and Course in India",
+    "intro": [
+      "Choosing the right college and academic program is one of the most important decisions in a student's life.",
+      "Eduvision Enterprises helps students explore undergraduate and postgraduate education opportunities across India through personalized counselling and admission assistance.",
+      "We focus on understanding your academic profile, interests, budget and career aspirations before helping you identify suitable options."
+    ],
+    "sections": [
+      {
+        "title": "Our Domestic Admission Services",
+        "paragraphs": [],
+        "items": [
+          "Career counselling",
+          "College selection guidance",
+          "Course selection",
+          "Academic profile evaluation",
+          "Admission application assistance",
+          "Documentation support",
+          "Admission process guidance",
+          "Counselling for students and parents"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/domestic-admissions/undergraduate-admissions",
+    "label": "Undergraduate Admissions in India",
+    "vertical": "education",
+    "kind": "service",
+    "metaTitle": "Undergraduate Admissions in India",
+    "title": "Undergraduate Admissions in India – Choose Your Path with Confidence",
+    "intro": [
+      "Planning to pursue a bachelor's degree after Class 12?",
+      "We help students explore undergraduate courses and college options in India according to their academic background, interests and career goals."
+    ],
+    "sections": [
+      {
+        "title": "Our Assistance",
+        "paragraphs": [],
+        "items": [
+          "Course selection",
+          "College shortlisting",
+          "Eligibility guidance",
+          "Application assistance",
+          "Documentation support",
+          "Admission counselling"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/domestic-admissions/postgraduate-admissions",
+    "label": "Postgraduate Admissions in India",
+    "vertical": "education",
+    "kind": "service",
+    "metaTitle": "Postgraduate Admissions in India",
+    "title": "Postgraduate Admissions in India – Advance Your Academic Journey",
+    "intro": [
+      "Take your education further with the right postgraduate program.",
+      "Our team helps graduates explore suitable master's degree programs and institutions based on their qualifications, specialization interests and career objectives."
+    ],
+    "sections": [
+      {
+        "title": "Our Assistance",
+        "paragraphs": [],
+        "items": [
+          "Program selection",
+          "College and university shortlisting",
+          "Eligibility assessment",
+          "Admission guidance",
+          "Application assistance",
+          "Documentation support"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/domestic-admissions/mbbs-admissions-india",
+    "label": "MBBS Admissions in India",
+    "vertical": "education",
+    "kind": "service",
+    "metaTitle": "MBBS Admission Guidance in India",
+    "title": "MBBS Admissions in India – Begin Your Journey in Medical Education",
+    "intro": [
+      "Aspiring to pursue MBBS in India?",
+      "We provide guidance to students and parents regarding medical admission pathways, eligibility requirements, counselling procedures and documentation."
+    ],
+    "sections": [
+      {
+        "title": "Our Assistance",
+        "paragraphs": [],
+        "items": [
+          "NEET-related admission guidance",
+          "Eligibility assessment",
+          "Medical college selection guidance",
+          "Counselling process information",
+          "Application and documentation assistance",
+          "Admission procedure guidance"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": "All admissions remain subject to applicable NEET, regulatory, merit and counselling requirements."
+  },
+  {
+    "path": "/work-and-earn-abroad",
+    "label": "Work & Earn Abroad",
+    "vertical": "work",
+    "kind": "service",
+    "metaTitle": "Work & Earn Abroad Opportunities",
+    "title": "Work & Earn Abroad – Explore International Career Opportunities",
+    "intro": [
+      "Looking to gain international work experience and explore career opportunities abroad?",
+      "Eduvision Enterprises helps young professionals and eligible students understand international work pathways, explore suitable opportunities and navigate the application process.",
+      "Our goal is to make international career planning easier through transparent guidance and personalized support."
+    ],
+    "sections": [
+      {
+        "title": "Our Work & Earn Abroad Services",
+        "paragraphs": [],
+        "items": [
+          "Career pathway counselling",
+          "Opportunity exploration",
+          "Profile assessment",
+          "Job and program information",
+          "Application assistance",
+          "Documentation guidance",
+          "Visa process guidance",
+          "Travel preparation support"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/work-and-earn-abroad/work-abroad",
+    "label": "Work Abroad",
+    "vertical": "work",
+    "kind": "service",
+    "metaTitle": "Work Abroad Opportunities",
+    "title": "Explore Work Opportunities Abroad",
+    "intro": [
+      "Take your professional journey beyond borders.",
+      "We help individuals understand international employment pathways based on their qualifications, skills, experience and career interests."
+    ],
+    "sections": [
+      {
+        "title": "Our Support Includes",
+        "paragraphs": [],
+        "items": [
+          "Career profile evaluation",
+          "International job pathway guidance",
+          "Opportunity research",
+          "Application assistance",
+          "Resume and documentation guidance",
+          "Visa process information",
+          "Pre-departure guidance"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/work-and-earn-abroad/study-and-work-abroad",
+    "label": "Study & Work Abroad",
+    "vertical": "work",
+    "kind": "service",
+    "metaTitle": "Study and Work Abroad Guidance",
+    "title": "Study & Work Abroad – Learn, Experience and Grow",
+    "intro": [
+      "Interested in pursuing education while exploring permitted work opportunities abroad?",
+      "We help students understand the relationship between international study programs, student visa conditions and work permissions."
+    ],
+    "sections": [
+      {
+        "title": "Our Guidance Includes",
+        "paragraphs": [],
+        "items": [
+          "Study program selection",
+          "Country and university guidance",
+          "Student visa information",
+          "Permitted work conditions",
+          "Application assistance",
+          "Financial planning guidance",
+          "Pre-departure preparation"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": "Work rights and permitted working hours depend on the destination country's immigration regulations and visa conditions."
+  },
+  {
+    "path": "/work-and-earn-abroad/international-career-counselling",
+    "label": "International Career Counselling",
+    "vertical": "work",
+    "kind": "service",
+    "metaTitle": "International Career Counselling",
+    "title": "Plan Your International Career with Expert Guidance",
+    "intro": [
+      "International career planning requires more than finding a job. It involves evaluating your qualifications, skills, professional goals and destination-specific requirements.",
+      "Our counselling helps you understand available pathways and make informed career decisions."
+    ],
+    "sections": [
+      {
+        "title": "Our Counselling Includes",
+        "paragraphs": [],
+        "items": [
+          "Career profile assessment",
+          "Skills and qualification evaluation",
+          "Destination guidance",
+          "Career pathway identification",
+          "Application planning",
+          "Documentation guidance"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/work-and-earn-abroad/application-and-documentation",
+    "label": "Application & Documentation",
+    "vertical": "work",
+    "kind": "service",
+    "metaTitle": "Work Abroad Application & Documentation",
+    "title": "Simplifying Your International Work Application Process",
+    "intro": [
+      "Preparing an international employment application requires proper documentation and an understanding of the destination country's requirements.",
+      "We guide applicants through relevant documentation and application procedures."
+    ],
+    "sections": [
+      {
+        "title": "Support Includes",
+        "paragraphs": [],
+        "items": [
+          "Resume and profile guidance",
+          "Qualification documents",
+          "Experience documentation",
+          "Application preparation",
+          "Visa documentation guidance",
+          "Travel preparation"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": "Employment placement, job offers and visa approvals are not guaranteed."
+  },
+  {
+    "path": "/digital-marketing-solutions",
+    "label": "Digital Marketing Solutions",
+    "vertical": "marketing",
+    "kind": "service",
+    "metaTitle": "Digital Marketing Services for Businesses",
+    "title": "Digital Marketing Solutions to Grow Your Business Online",
+    "intro": [
+      "Build your brand, reach your target audience and generate meaningful business opportunities with Eduvision Enterprises.",
+      "We provide strategic digital marketing solutions designed to strengthen online visibility, improve audience engagement and support business growth.",
+      "Whether you are a startup, established company, educational institution or healthcare organization, we help you connect with your audience through the right digital channels."
+    ],
+    "sections": [
+      {
+        "title": "Our Digital Marketing Services",
+        "paragraphs": [],
+        "items": [
+          "Search Engine Optimization (SEO)",
+          "Google Ads Management",
+          "Meta Ads Management",
+          "Social Media Marketing",
+          "Website Design & Development",
+          "Content Marketing",
+          "Lead Generation",
+          "YouTube Marketing",
+          "Online Reputation Management",
+          "Graphic Designing & Video Editing"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/digital-marketing-solutions/seo-services",
+    "label": "SEO Services",
+    "vertical": "marketing",
+    "kind": "service",
+    "metaTitle": "Professional SEO Services",
+    "title": "Professional SEO Services to Improve Your Google Rankings",
+    "intro": [
+      "Make your business easier to discover online with strategic search engine optimization.",
+      "Our SEO services focus on improving website visibility, attracting relevant organic traffic and creating a strong search presence."
+    ],
+    "sections": [
+      {
+        "title": "Our SEO Services",
+        "paragraphs": [],
+        "items": [
+          "Technical SEO",
+          "On-Page SEO",
+          "Off-Page SEO",
+          "Local SEO",
+          "Keyword Research",
+          "Competitor Analysis",
+          "Website SEO Audit",
+          "Content Optimization",
+          "Google Business Profile Optimization",
+          "SEO Performance Reporting"
+        ]
+      }
+    ],
+    "cta": "Get a Free SEO Audit",
+    "note": ""
+  },
+  {
+    "path": "/digital-marketing-solutions/google-ads-management",
+    "label": "Google Ads",
+    "vertical": "marketing",
+    "kind": "service",
+    "metaTitle": "Google Ads Management Services",
+    "title": "Generate Quality Leads with Google Ads Management",
+    "intro": [
+      "Reach potential customers when they are actively searching for your products or services.",
+      "We create, manage and optimize Google Ads campaigns to help businesses increase visibility, drive relevant traffic and generate enquiries."
+    ],
+    "sections": [
+      {
+        "title": "Our Services",
+        "paragraphs": [],
+        "items": [
+          "Google Search Ads",
+          "Display Advertising",
+          "YouTube Ads",
+          "Performance Max Campaigns",
+          "Remarketing Campaigns",
+          "Keyword Research",
+          "Negative Keyword Management",
+          "Conversion Tracking",
+          "Budget Optimization",
+          "Campaign Performance Reporting"
+        ]
+      }
+    ],
+    "cta": "Start Your Google Ads Campaign",
+    "note": ""
+  },
+  {
+    "path": "/digital-marketing-solutions/meta-ads-management",
+    "label": "Meta Ads",
+    "vertical": "marketing",
+    "kind": "service",
+    "metaTitle": "Facebook & Instagram Ads Management",
+    "title": "Grow Your Business with Facebook & Instagram Advertising",
+    "intro": [
+      "Reach the right audience and generate business enquiries through strategically planned Meta advertising campaigns.",
+      "We help brands build targeted campaigns based on their marketing objectives, audience profiles and budgets."
+    ],
+    "sections": [
+      {
+        "title": "Our Services",
+        "paragraphs": [],
+        "items": [
+          "Facebook Ads",
+          "Instagram Ads",
+          "Lead Generation Campaigns",
+          "Brand Awareness Campaigns",
+          "Website Traffic Campaigns",
+          "Retargeting Campaigns",
+          "Audience Targeting",
+          "Lead Form Creation",
+          "Creative Testing",
+          "Campaign Optimization"
+        ]
+      }
+    ],
+    "cta": "Generate More Leads",
+    "note": ""
+  },
+  {
+    "path": "/digital-marketing-solutions/social-media-marketing",
+    "label": "Social Media",
+    "vertical": "marketing",
+    "kind": "service",
+    "metaTitle": "Social Media Marketing Services",
+    "title": "Build a Strong Brand Presence with Social Media Marketing",
+    "intro": [
+      "Social media is an important platform for building brand awareness, engaging customers and communicating your business value.",
+      "We help brands develop consistent and engaging social media strategies."
+    ],
+    "sections": [
+      {
+        "title": "Our Services",
+        "paragraphs": [],
+        "items": [
+          "Social Media Strategy",
+          "Instagram Management",
+          "Facebook Management",
+          "LinkedIn Marketing",
+          "YouTube Channel Management",
+          "Monthly Content Calendars",
+          "Post & Carousel Designing",
+          "Reels & Short Video Content",
+          "Caption & Hashtag Strategy",
+          "Community Management",
+          "Social Media Reporting"
+        ]
+      }
+    ],
+    "cta": "Grow Your Social Media Presence",
+    "note": ""
+  },
+  {
+    "path": "/digital-marketing-solutions/website-design-development",
+    "label": "Website Development",
+    "vertical": "marketing",
+    "kind": "service",
+    "metaTitle": "Website Design & Development Services",
+    "title": "Professional Website Design & Development for Your Business",
+    "intro": [
+      "Your website is your digital identity. We create modern, responsive and user-friendly websites that communicate your brand and support your business objectives."
+    ],
+    "sections": [
+      {
+        "title": "Our Services",
+        "paragraphs": [],
+        "items": [
+          "Business Website Development",
+          "Educational Website Development",
+          "Corporate Website Design",
+          "Landing Page Development",
+          "WordPress Development",
+          "E-commerce Website Development",
+          "UI/UX Design",
+          "Mobile Responsive Websites",
+          "Website Maintenance",
+          "Website Speed Optimization"
+        ]
+      }
+    ],
+    "cta": "Get Your Website Developed",
+    "note": ""
+  },
+  {
+    "path": "/digital-marketing-solutions/lead-generation",
+    "label": "Lead Generation",
+    "vertical": "marketing",
+    "kind": "service",
+    "metaTitle": "Lead Generation Services",
+    "title": "Generate Relevant Business Leads with Strategic Digital Marketing",
+    "intro": [
+      "Connect with potential customers through targeted campaigns and conversion-focused marketing strategies.",
+      "We combine advertising, landing pages and lead-generation techniques to help businesses attract and capture relevant enquiries."
+    ],
+    "sections": [
+      {
+        "title": "Our Services",
+        "paragraphs": [],
+        "items": [
+          "Paid Advertising Campaigns",
+          "Lead Generation Landing Pages",
+          "Meta Lead Forms",
+          "Google Search Campaigns",
+          "Audience Targeting",
+          "Conversion Tracking",
+          "Lead Quality Analysis",
+          "Campaign Optimization"
+        ]
+      }
+    ],
+    "cta": "Discuss Your Lead Generation Goals",
+    "note": ""
+  },
+  {
+    "path": "/digital-marketing-solutions/content-marketing",
+    "label": "Content Marketing",
+    "vertical": "marketing",
+    "kind": "service",
+    "metaTitle": "Content Marketing Services",
+    "title": "Build Brand Authority Through Strategic Content Marketing",
+    "intro": [
+      "Create meaningful connections with your audience through valuable, informative and engaging content."
+    ],
+    "sections": [
+      {
+        "title": "Our Services",
+        "paragraphs": [],
+        "items": [
+          "Website Content Writing",
+          "SEO Blog Writing",
+          "Social Media Copywriting",
+          "Marketing Campaign Content",
+          "Email Marketing Content",
+          "Brand Messaging",
+          "Content Strategy"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/digital-marketing-solutions/youtube-marketing",
+    "label": "YouTube Marketing",
+    "vertical": "marketing",
+    "kind": "service",
+    "metaTitle": "YouTube Marketing Services",
+    "title": "Grow Your Brand Through YouTube Marketing",
+    "intro": [
+      "Connect with audiences through informative and engaging video content."
+    ],
+    "sections": [
+      {
+        "title": "Our Services",
+        "paragraphs": [],
+        "items": [
+          "YouTube Channel Optimization",
+          "Video SEO",
+          "YouTube Ads",
+          "Video Titles & Descriptions",
+          "Thumbnail Designing",
+          "Content Strategy",
+          "Performance Analysis"
+        ]
+      }
+    ],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/digital-marketing-solutions/healthcare-digital-marketing",
+    "label": "Healthcare Digital Marketing",
+    "vertical": "marketing",
+    "kind": "service",
+    "metaTitle": "Healthcare Digital Marketing Services",
+    "title": "Healthcare Digital Marketing Solutions for Hospitals, Clinics & Diagnostic Centres",
+    "intro": [
+      "The healthcare industry requires a thoughtful and patient-focused digital marketing approach.",
+      "We help healthcare organizations improve their online visibility, communicate their services and connect with relevant audiences through digital channels."
+    ],
+    "sections": [
+      {
+        "title": "Our Healthcare Marketing Services",
+        "paragraphs": [],
+        "items": [
+          "Hospital Digital Marketing",
+          "IVF Centre Marketing",
+          "Fertility Centre Marketing",
+          "Diagnostic Lab Marketing",
+          "Doctor Personal Branding",
+          "Healthcare SEO",
+          "Google Ads for Hospitals",
+          "Meta Ads for Healthcare",
+          "Medical Social Media Management",
+          "Healthcare Website Development",
+          "Patient Enquiry Campaigns"
+        ]
+      }
+    ],
+    "cta": "Grow Your Healthcare Brand",
+    "note": ""
+  },
+  {
+    "path": "/why-choose-us",
+    "label": "Why Choose Us",
+    "vertical": "company",
+    "kind": "standard",
+    "metaTitle": "Why Choose Eduvision Enterprises?",
+    "title": "Why Choose Eduvision Enterprises?",
+    "intro": [
+      "At Eduvision Enterprises, we believe successful journeys begin with the right guidance.",
+      "Whether you are planning higher education, exploring international work opportunities or growing your business online, we focus on understanding your requirements and offering relevant solutions.",
+      "What Makes Us Different?"
+    ],
+    "sections": [
+      {
+        "title": "Personalized Approach",
+        "paragraphs": [
+          "We understand that every student, professional and business has different goals. Our solutions are tailored to individual requirements."
+        ],
+        "items": []
+      },
+      {
+        "title": "End-to-End Assistance",
+        "paragraphs": [
+          "We provide guidance throughout the process, helping you navigate each important stage."
+        ],
+        "items": []
+      },
+      {
+        "title": "Transparent Communication",
+        "paragraphs": [
+          "We believe in clear information, realistic expectations and transparent processes."
+        ],
+        "items": []
+      },
+      {
+        "title": "Professional Guidance",
+        "paragraphs": [
+          "Our approach focuses on understanding requirements, evaluating options and recommending suitable pathways."
+        ],
+        "items": []
+      },
+      {
+        "title": "Growth-Oriented Solutions",
+        "paragraphs": [
+          "We aim to create meaningful opportunities through education guidance, career planning and digital marketing."
+        ],
+        "items": []
+      }
+    ],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/school-student-outreach",
+    "label": "School & Student Outreach",
+    "vertical": "education",
+    "kind": "standard",
+    "metaTitle": "Career Guidance for School Students",
+    "title": "Career Guidance & Educational Awareness for School Students",
+    "intro": [
+      "Helping students make informed decisions about their future starts with awareness.",
+      "Eduvision Enterprises organizes seminars, webinars and open-house sessions for students in Grades 10, 11 and 12.",
+      "Our sessions introduce students to different academic pathways, higher education opportunities, career choices and international education options."
+    ],
+    "sections": [
+      {
+        "title": "Our Activities",
+        "paragraphs": [],
+        "items": [
+          "Career Guidance Seminars",
+          "International Education Awareness Sessions",
+          "Parent-Student Counselling",
+          "University Admission Awareness",
+          "Webinars for School Students",
+          "Open House Events",
+          "Academic Planning Sessions"
+        ]
+      }
+    ],
+    "cta": "Partner With Us for a School Session",
+    "note": ""
+  },
+  {
+    "path": "/blog",
+    "label": "Blog",
+    "vertical": "resource",
+    "kind": "blog",
+    "metaTitle": "Insights, Guidance & Opportunities",
+    "title": "Explore Insights, Guidance & Opportunities",
+    "intro": [
+      "Stay informed with useful articles, educational resources, career guidance and digital marketing insights from Eduvision Enterprises."
+    ],
+    "sections": [],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/success-stories",
+    "label": "Success Stories",
+    "vertical": "resource",
+    "kind": "stories",
+    "metaTitle": "Success Stories & Testimonials",
+    "title": "Every Journey Has a Story. Every Achievement Matters.",
+    "intro": [
+      "At Eduvision Enterprises, we believe every student's academic journey and every business growth milestone deserves recognition.",
+      "Explore experiences and feedback from students, parents and businesses who have worked with our team."
+    ],
+    "sections": [],
+    "cta": "",
+    "note": ""
+  },
+  {
+    "path": "/contact-us",
+    "label": "Contact Us",
+    "vertical": "conversion",
+    "kind": "contact",
+    "metaTitle": "Contact Eduvision Enterprises",
+    "title": "Let's Start Your Journey Together",
+    "intro": [
+      "Whether you are planning to study in India or abroad, exploring international work opportunities or looking for professional digital marketing services, Eduvision Enterprises is here to help.",
+      "Connect with our team and tell us about your goals."
+    ],
+    "sections": [],
+    "cta": "",
+    "note": ""
+  }
+]

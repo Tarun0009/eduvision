@@ -17,20 +17,23 @@ type PageHeroProps = {
   primary?: HeroLink;
   secondary?: HeroLink;
   dark?: boolean;
+  breadcrumbs?: HeroLink[];
 };
 
-export default function PageHero({ label, eyebrow, title, description, imageUrl = "", imageAlt = "", caption, note, primary, secondary, dark = false }: PageHeroProps) {
+export default function PageHero({ label, eyebrow, title, description, imageUrl = "", imageAlt = "", caption, note, primary, secondary, dark = false, breadcrumbs = [] }: PageHeroProps) {
   const image = safeImage(imageUrl);
   return (
     <section className={`${styles.heroBand}${dark ? ` ${styles.dark}` : ""}`} aria-labelledby="page-title">
       <div className={`container ${styles.hero}${!image ? ` ${styles.textHero}` : ""}`}>
         <div className={styles.heroCopy}>
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-            <Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">{label}</span>
+            <Link href="/">Home</Link><span aria-hidden="true">/</span>
+            {breadcrumbs.map(crumb => <span className={styles.breadcrumbParent} key={crumb.href}><Link href={crumb.href}>{crumb.label}</Link><span aria-hidden="true">/</span></span>)}
+            <span aria-current="page">{label}</span>
           </nav>
           <p className={styles.eyebrow}>{eyebrow}</p>
           <h1 id="page-title">{title}</h1>
-          <p className={styles.introduction}>{description}</p>
+          {description && <p className={styles.introduction}>{description}</p>}
           {(primary || secondary) && <div className={styles.heroActions}>
             {primary && <ButtonLink href={primary.href} variant={dark ? "light" : "primary"}>{primary.label}</ButtonLink>}
             {secondary && <Link href={secondary.href} className={styles.textLink}>{secondary.label}</Link>}

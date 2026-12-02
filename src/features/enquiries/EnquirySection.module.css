@@ -1,0 +1,18 @@
+.section:global(.contact-section) { padding-block: 72px; border: 0; scroll-margin-top: 80px; }
+.section :global(.contact-grid) { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 64px; }
+.section :global(.contact-copy h2) { font-size: clamp(2rem, 3vw, 2.8rem); max-width: 470px; line-height: 1.16; }
+.section :global(.contact-copy) > p { max-width: 410px; line-height: 1.8; margin-bottom: 0; color: #d5e5ed; }
+.section :global(.book-form-wrap) { max-width: 560px; padding: 28px; border-radius: 12px; box-shadow: 0 16px 48px #061d3014; }
+.section :global(.lead-form) { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 16px; }
+.section :global(.book-form-wrap input), .section :global(.book-form-wrap select), .section :global(.book-form-wrap textarea) { background-color: #fff; border-color: #cbd9df; font-size: 1rem; }
+.section :global(.book-form-wrap input):hover, .section :global(.book-form-wrap select):hover, .section :global(.book-form-wrap textarea):hover { border-color: #819fa5; }
+.section :global(.privacy-note) { color: #526b7c; }
+@media (max-width: 1000px) {
+  .section :global(.contact-grid) { max-width: 640px; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .section :global(.book-form-wrap) { max-width: none; }
+}
+@media (max-width: 600px) {
+  .section:global(.contact-section) { padding-block: 48px; }
+  .section :global(.book-form-wrap) { padding: 22px; }
+  .section :global(.lead-form) { grid-template-columns: minmax(0, 1fr); }
+}

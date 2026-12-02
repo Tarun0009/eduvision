@@ -13,15 +13,16 @@
 
 .main {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: start;
-  gap: 44px;
+  gap: 64px;
   padding-block: 48px 36px;
 }
 .main > *, .navigationGroup > * { min-width: 0; }
 .brandLink { display: inline-flex; max-width: 100%; border-radius: 3px; }
 .brandLink :global(.brand-logo) { width: 210px; border-radius: 0; mix-blend-mode: multiply; }
-.description { max-width: 34ch; margin: 16px 0 18px; font-size: .9375rem; line-height: 1.7; color: var(--footer-text); }
+.description { max-width: 48ch; margin: 20px 0; font-size: 1rem; line-height: 1.8; color: var(--footer-text); }
+.contact { justify-self: end; max-width: 440px; }
 
 .socials { display: flex; flex-wrap: wrap; gap: 8px; }
 .socials a {
@@ -36,10 +37,10 @@
 }
 .socials svg { width: 17px; height: 17px; }
 
-.navigationGroup { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 20px; }
+.navigationGroup { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; border-top: 1px solid var(--footer-line); padding-block: 32px; }
 .columnTitle { margin: 8px 0 14px; font-size: .9375rem; line-height: 1.5; font-weight: 650; letter-spacing: 0; text-wrap: initial; }
 .navigation ul { padding: 0; margin: 0; list-style: none; }
-.navigation a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 8px; color: var(--footer-text); font-size: .9375rem; line-height: 1.5; transition: color 180ms; }
+.navigation a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 9px; color: var(--footer-text); font-size: .875rem; line-height: 1.5; transition: color 180ms; }
 
 .contactDetails { display: grid; gap: 0; margin: 0; font-style: normal; font-size: .9375rem; line-height: 1.7; }
 .contactLink { display: flex; align-items: center; gap: 12px; min-height: 44px; width: fit-content; max-width: 100%; color: #123158; }
@@ -58,6 +59,8 @@
 .bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 .backToTop { gap: 8px; }
 .backToTop svg { flex-shrink: 0; }
+.legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding-block: 12px; border-top: 1px solid var(--footer-line); }
+.legal a { display: inline-flex; align-items: center; min-height: 44px; color: var(--footer-text); font-size: .8125rem; }
 
 @media (hover: hover) {
   .navigation a:hover, .contactLink:hover, .bottom a:hover { color: var(--footer-accent); text-decoration: underline; }
@@ -66,23 +69,23 @@
 }
 
 @media (max-width: 1100px) {
-  .main { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; }
-  .navigationGroup { gap: 16px; }
+  .main { gap: 40px; }
+  .navigationGroup { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 }
 
 @media (max-width: 900px) {
   .main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; padding-block: 36px 28px; }
-  .brandColumn { grid-column: 1; }
-  .navigationGroup { grid-column: 1; }
-  .contact { grid-column: 2; grid-row: 1 / 3; padding-left: 28px; border-left: 1px solid var(--footer-line); }
+  .contact { padding-left: 24px; border-left: 1px solid var(--footer-line); }
   .columnTitle { margin-top: 0; }
 }
 
 @media (max-width: 600px) {
   .main { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-block: 32px 24px; }
-  .description { max-width: 40ch; font-size: .875rem; }
+  .description { max-width: 40ch; font-size: 1rem; }
   .navigationGroup { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .contact { grid-column: 1; grid-row: auto; padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--footer-line); }
+  .contact { justify-self: stretch; max-width: none; padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--footer-line); }
+  .navigation:last-child { grid-column: 1 / -1; }
+  .navigation:last-child ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   .bottom { padding-block: 16px max(16px, env(safe-area-inset-bottom)); }
   .bottom nav { justify-content: space-between; width: 100%; }
 }

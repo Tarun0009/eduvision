@@ -4,7 +4,7 @@ import { agencyContent } from "./agency-content";
 export const defaultContent = {
   ...agencyContent,
   brand: {
-    name: "EduVision",
+    name: "Eduvision Enterprises Pvt. Ltd.",
     logoUrl: "",
     email: "hpscontact@eduvision.co.in",
     phone: "+91 8796532223",

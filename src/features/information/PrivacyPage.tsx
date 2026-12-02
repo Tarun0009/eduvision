@@ -27,7 +27,7 @@ export default function PrivacyPage() {
   ];
 
   return <PublicPage>
-    <PageHero label="Privacy notice" eyebrow="Your information" title="Privacy notice" description={`How information shared through the ${brand.name} website is used when you contact us.`} />
+    <PageHero label="Privacy Policy" eyebrow="Your information" title="Privacy Policy" description={`How information shared through the ${brand.name} website is used when you contact us.`} />
     <div className={`container ${styles.document}`}>
       <nav className={styles.contents} aria-label="Privacy notice contents"><p>In this notice</p>{contents.map(item => <a key={item.id} href={`#${item.id}`}>{item.title}</a>)}</nav>
       <div className={styles.body}>{contents.map((item, index) => <section key={item.id} id={item.id} aria-labelledby={`${item.id}-title`}><h2 id={`${item.id}-title`}>{item.title}</h2><p>{paragraphs[index]}</p></section>)}</div>

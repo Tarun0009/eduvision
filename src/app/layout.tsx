@@ -7,9 +7,9 @@ import { SITE_URL } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "EduVision | Big dreams. Wider horizons.",
+  title: "Eduvision Enterprises | Study Abroad & Digital Marketing",
   description:
-    "Personal guidance for studying abroad, building an international career, learning in India, and growing your brand.",
+    "Explore international and domestic admissions, MBBS guidance, work abroad opportunities and professional digital marketing solutions with Eduvision Enterprises Pvt. Ltd., New Delhi.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
