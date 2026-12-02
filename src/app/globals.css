@@ -101,12 +101,6 @@ input::placeholder, textarea::placeholder { color: #62758d; }
 .form-feedback.error, .admin-error { background: #fff0ed; color: #8a3025; border: 1px solid #eac8bf; }
 .form-feedback.success { background: #ecf5e8; color: #21572e; border: 1px solid #c3dbbb; }
 .privacy-note { margin: 12px 0 0; font-size: .75rem; line-height: 1.5; }
-.site-footer { background: white; }
-.footer-main { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 60px; padding-block: 52px; font-size: .875rem; }
-.footer-main p { margin: 14px 0 0; }
-.footer-main nav, .footer-main address { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-style: normal; overflow-wrap: anywhere; }
-.footer-main nav a:hover, .footer-main address a:hover { text-decoration: underline; }
-.footer-bottom { border-top: 1px solid var(--line); padding-block: 22px; display: flex; justify-content: space-between; gap: 16px; font-size: .8125rem; color: var(--muted); }
 .page-hero { padding-block: 80px; max-width: 1184px; }
 .page-hero h1 { max-width: 850px; }
 .page-hero .button { margin-top: 16px; }
@@ -241,7 +235,6 @@ input::placeholder, textarea::placeholder { color: #62758d; }
   .contact-copy { text-align: center; }
   .contact-copy h2, .contact-copy > p:not(.eyebrow) { margin-inline: auto; }
   .book-form-wrap { justify-self: center; }
-  .footer-main { gap: 28px; }
   .editor-layout { grid-template-columns: 1fr; }
   .editor-navigation { flex-direction: row; flex-wrap: wrap; }
   .editor-navigation button:last-child { margin-top: 0; }
@@ -249,7 +242,7 @@ input::placeholder, textarea::placeholder { color: #62758d; }
 }
 @media (max-width: 600px) {
   h1 { font-size: 2.5rem; }
-  .home-hero, .section-heading, .faq-section, .contact-grid, .footer-main { grid-template-columns: 1fr; }
+  .home-hero, .section-heading, .faq-section, .contact-grid { grid-template-columns: 1fr; }
   .home-hero h1 { font-size: 2.7rem; }
   .hero-image { height: 360px; }
   .hero-image-caption { left: 12px; right: 12px; bottom: 16px; padding: 14px; }
@@ -260,7 +253,6 @@ input::placeholder, textarea::placeholder { color: #62758d; }
   .contact-copy { padding-top: 0; }
   .content-section { flex-direction: column; gap: 24px; align-items: stretch; }
   .section-image { width: 100%; }
-  .footer-main { gap: 28px; padding-block: 40px; }
   .page-hero { padding-block: 48px; }
   .admin-wrap > h1 { font-size: 2rem; }
   .admin-card, .editor-panel { padding: 18px; }

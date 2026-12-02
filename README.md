@@ -215,7 +215,9 @@ button or field markup when an existing primitive fits.
 
 Public page layouts and shared UI primitives use CSS Modules. `app/globals.css`
 retains site foundations, admin styles and shared content sections;
-`app/agency.css` holds shared navigation, contact, footer and preloader rules.
+`app/agency.css` holds shared navigation, contact and preloader rules. The footer
+has its own `components/layout/SiteFooter.module.css` and a shared navigation
+component in `components/layout/footer`.
 Retired homepage and public service-page styles were removed.
 
 The existing CMS content model still owns service descriptions, countries,
