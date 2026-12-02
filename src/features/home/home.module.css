@@ -15,27 +15,27 @@
 .services { padding: 46px 0 72px; background: var(--home-navy); scroll-margin-top: 90px; }
 .serviceGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .serviceCard { display: flex; flex-direction: column; overflow: hidden; border-radius: 10px; background: #fff; transition: box-shadow 220ms, transform 220ms; }
-.serviceImage { position: relative; aspect-ratio: 1.5; overflow: hidden; background: #d7e3e7; }
+.serviceImage { position: relative; aspect-ratio: 1.5; overflow: hidden; background: var(--paper); }
 .serviceImage img, .destinationImage img { object-fit: cover; transition: transform 450ms; }
 .serviceBody { padding: 24px 22px; display: flex; flex: 1; flex-direction: column; }
 .serviceBody h3 { font-size: 1.25rem; margin-bottom: 12px; }
 .serviceBody p { margin-bottom: 24px; font-size: 1rem; line-height: 1.65; }
 .cardLink { display: inline-block; width: fit-content; margin-top: auto; padding-block: 8px 4px; color: var(--home-teal); border-bottom: 1px solid #9dc3c4; font-size: .9375rem; font-weight: 600; }
 .destinationToolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
-.destinationSwitch { display: inline-flex; flex-shrink: 0; gap: 4px; background: #eef3f5; padding: 5px; border-radius: 8px; }
+.destinationSwitch { display: inline-flex; flex-shrink: 0; gap: 4px; background: var(--paper); padding: 5px; border-radius: 8px; }
 .destinationSwitch button { min-height: 44px; padding: 10px 20px; background: transparent; border: 0; border-radius: 5px; font-size: .9375rem; font-weight: 600; transition: background-color 180ms, color 180ms; }
 .destinationSwitch button[aria-pressed="true"] { background: #123158; color: #fff; }
 .destinationToolbar > p { margin: 0; font-size: .9375rem; }
 .destinationGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
 .destinationCard { display: flex; flex-direction: column; border-bottom: 1px solid #dbe4e8; padding-bottom: 20px; }
-.destinationImage { position: relative; overflow: hidden; aspect-ratio: 1.85; border-radius: 8px; background: #e5ecef; }
+.destinationImage { position: relative; overflow: hidden; aspect-ratio: 1.85; border-radius: 8px; background: var(--paper); }
 .destinationBody { display: flex; flex: 1; flex-direction: column; padding-top: 20px; }
 .destinationBody h3 { font-size: 1.375rem; margin-bottom: 8px; }
 .destinationBody p { font-size: .9375rem; margin-bottom: 12px; }
 .destinationHelp { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 36px; font-size: .9375rem; }
 .destinationHelp p { margin: 0; }
 .destinationHelp a { color: var(--home-teal); text-decoration: underline; text-underline-offset: 5px; padding-block: 10px; font-weight: 600; }
-.domestic { background: #f1f6f5; }
+.domestic { background: var(--paper); }
 .featureGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 .domesticFigure, .marketingFigure { margin: 0; min-width: 0; }
 .domesticImage { position: relative; height: 440px; overflow: hidden; border-radius: 8px; }
@@ -75,7 +75,7 @@
   .serviceCard:hover img, .destinationCard:hover img { transform: scale(1.035); }
   .destinationCard:hover h3 { color: var(--home-teal); }
   .serviceCard:hover .cardLink, .destinationCard:hover .cardLink { border-color: var(--home-teal); }
-  .destinationSwitch button[aria-pressed="false"]:hover { background: #dce8eb; }
+  .destinationSwitch button[aria-pressed="false"]:hover { background: var(--paper); }
 }
 @media (max-width: 1050px) {
   .serviceGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

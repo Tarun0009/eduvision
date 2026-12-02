@@ -2,6 +2,7 @@ import authoredPages from "./website-pages.json";
 import faqs from "./website-faqs.json";
 import topics from "./blog-topics.json";
 import { homepage } from "./homepage";
+import { marketingAdditions } from "./marketing-additions";
 
 export type Vertical = "education" | "work" | "marketing" | "company" | "resource" | "conversion" | "legal";
 export type PageKind = "service" | "standard" | "about" | "blog" | "stories" | "contact" | "hub" | "team" | "careers" | "events" | "faqs" | "form" | "thank-you" | "policy";
@@ -43,7 +44,7 @@ const supplementary: WebsitePage[] = [
   additional("/refund-policy", "Refund & Cancellation", "legal", "policy", ["Applicable payment and refund terms"], { noindex: true }),
 ];
 
-export const websitePages = [...authored, ...supplementary];
+export const websitePages = [...authored.map(page=>page.path==="/digital-marketing-solutions"?{...page,sections:page.sections.map((section,index)=>index===0?{...section,items:[...section.items,...marketingAdditions]}:section)}:page), ...supplementary];
 export const getWebsitePage = (path: string) => websitePages.find(page => page.path === path);
 export const childPages = (page: WebsitePage) => page.related
   ? page.related.map(path => getWebsitePage(path)).filter((item): item is WebsitePage => Boolean(item))

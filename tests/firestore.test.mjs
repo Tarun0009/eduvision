@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { initializeApp, deleteApp } from "firebase/app";
 import { collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, terminate, updateDoc } from "firebase/firestore";
 import { defaultContent } from "./content-fixture.mjs";
+import { completePost, moduleUrl } from "./blog-fixture.mjs";
 
 const emulator = process.env.FIRESTORE_EMULATOR_HOST;
 test("content and enquiry access rules", { skip: !emulator, timeout: 60_000 }, async (t) => {
@@ -21,6 +22,44 @@ test("content and enquiry access rules", { skip: !emulator, timeout: 60_000 }, a
   const record = (content) => ({ content, schemaVersion: 1, revision: 1, updatedBy: "admin", updatedAt: serverTimestamp() });
   const denied = (promise) => assert.rejects(promise, (error) => error.code === "permission-denied");
   try {
+    await t.test("repository transactions preserve public versions and reject stale or duplicate writes", async () => {
+      globalThis.__eduvisionRuleAdmin=admin;
+      const repository=await import(moduleUrl('../src/lib/cms/repository.ts',{'firebase/firestore':import.meta.resolve('firebase/firestore'),'@/lib/firebase':'data:text/javascript,export const db=globalThis.__eduvisionRuleAdmin;export const auth={currentUser:{uid:"admin"}};','./types':moduleUrl('../src/lib/cms/types.ts'),'./preview-store':moduleUrl('../src/lib/cms/preview-store.ts')}));
+      const content=completePost('transaction-article');
+      const first=await repository.saveManaged('blog',content.slug,content,{draft:0,published:0},true,false);
+      assert.equal(first.draft.revision,1); assert.equal(first.published.revision,1);
+      const second=await repository.saveManaged('blog',content.slug,{...content,title:'Private revision'},{draft:1,published:1},false,false);
+      assert.equal(second.draft.revision,2);assert.equal(second.published.content.title,content.title);
+      await assert.rejects(repository.saveManaged('blog',content.slug,content,{draft:1,published:1},true,false),/changed|updated|elsewhere/i);
+      await assert.rejects(repository.saveManaged('blog',content.slug,content,{draft:0,published:0},true,false),/changed|updated|elsewhere/i);
+      await repository.unpublishBlog(content.slug,{draft:2,published:1},false);
+      assert.equal((await getDoc(doc(visitor,'blogPosts',content.slug))).exists(),false);
+      assert.equal((await getDoc(doc(admin,'blogDrafts',content.slug))).exists(),true);
+      await repository.unpublishBlog(content.slug,{draft:2,published:0},false,true);
+      delete globalThis.__eduvisionRuleAdmin;
+    });
+    await t.test("blog drafts stay private and publication requires administrator access and valid revisions", async () => {
+      const content=completePost(),draft=doc(admin,'blogDrafts',content.slug),published=doc(admin,'blogPosts',content.slug);
+      await setDoc(draft,record(content));
+      await denied(getDoc(doc(visitor,'blogDrafts',content.slug)));
+      await denied(getDocs(collection(member,'blogDrafts')));
+      await denied(setDoc(doc(visitor,'blogPosts',content.slug),record(content)));
+      await denied(setDoc(doc(member,'blogPosts',content.slug),record(content)));
+      await denied(setDoc(published,record({...content,slug:'other-slug'})));
+      await denied(setDoc(published,record({...content,excerpt:''})));
+      await denied(setDoc(published,{...record(content),updatedBy:'forged'}));
+      await setDoc(published,record(content));
+      assert.equal((await getDoc(doc(visitor,'blogPosts',content.slug))).data().content.title,content.title);
+      assert.equal((await getDocs(collection(visitor,'blogPosts'))).size,1);
+      await denied(setDoc(draft,record({...content,title:'Old revision write'})));
+      await setDoc(draft,{...record({...content,title:'Private changed draft'}),revision:2});
+      assert.equal((await getDoc(doc(visitor,'blogPosts',content.slug))).data().content.title,content.title);
+      await denied(deleteDoc(doc(visitor,'blogPosts',content.slug)));
+      await deleteDoc(published);
+      assert.equal((await getDoc(doc(visitor,'blogPosts',content.slug))).exists(),false);
+      assert.equal((await getDoc(draft)).exists(),true);
+      await deleteDoc(draft);
+    });
     await t.test("admin publishes content; visitors can only read the published document", async () => {
       await setDoc(doc(admin, "siteContent", "published"), record(defaultContent));
       const draft = structuredClone(defaultContent);

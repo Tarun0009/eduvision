@@ -7,13 +7,13 @@
 .textLink:hover { color: #123158; }
 .supportGrid .selectedSupport { border-top: 3px solid #08676b; padding-top: 28px; }
 .selectedSupport h3 { color: #08676b; }
-.focusSection { background: #f0f5f5; }
+.focusSection { background: var(--paper); }
 .focusGrid { display: grid; grid-template-columns: .85fr 1.2fr; gap: 64px; }
 .focusGrid > * { min-width: 0; }
 .focusButtons { display: flex; flex-direction: column; gap: 4px; }
 .focusButtons button { min-height: 62px; padding: 16px 20px; background: transparent; border: 1px solid transparent; border-radius: 5px; text-align: left; font-size: 1rem; font-weight: 500; line-height: 1.6; transition: background-color 180ms; }
 .focusButtons button[aria-pressed="true"] { background: #123158; color: white; }
-.focusButtons button[aria-pressed="false"]:hover { background: #e2ecec; }
+.focusButtons button[aria-pressed="false"]:hover { background: var(--paper); }
 .focusSelect { display: none; }
 .focusDetail { padding: 36px; background: white; border-radius: 8px; align-self: start; }
 .eyebrow { margin-bottom: 16px; color: #08676b; font-weight: 600; font-size: .875rem; }

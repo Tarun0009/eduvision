@@ -17,7 +17,7 @@
   inset: 0 0 auto;
   height: var(--photo-height);
   overflow: hidden;
-  background: #dfe8e6;
+  background: var(--paper);
   transition: height 550ms cubic-bezier(.22, 1, .36, 1);
 }
 

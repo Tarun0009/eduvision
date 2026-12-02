@@ -6,7 +6,7 @@
 .countryButtons button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 58px; text-align: left; padding: 14px 16px; border: 1px solid transparent; background: transparent; border-radius: 6px; font-weight: 500; transition: background-color 180ms, color 180ms; }
 .countryButtons button > span:last-child { font-size: .875rem; opacity: .7; }
 .countryButtons button[aria-pressed="true"] { background: #123158; color: white; }
-.countryButtons button[aria-pressed="false"]:hover { background: #edf4f4; color: #08676b; }
+.countryButtons button[aria-pressed="false"]:hover { background: var(--paper); color: #08676b; }
 .countrySelect { display: none; }
 .detail { min-width: 0; border-left: 1px solid #d6e1e4; padding-left: 44px; }
 .countryIntroduction { display: grid; grid-template-columns: 1fr 240px; align-items: center; gap: 28px; margin-bottom: 28px; }

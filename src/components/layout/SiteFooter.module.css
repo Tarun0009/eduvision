@@ -2,7 +2,7 @@
   --footer-text: #4c6170;
   --footer-line: #d6e1e5;
   --footer-accent: #08676b;
-  background: #f4f7f8;
+  background: var(--paper);
   border-top: 1px solid var(--footer-line);
   color: #123158;
   overflow-wrap: anywhere;

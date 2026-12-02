@@ -1,3 +1,4 @@
+import { marketingAdditions } from "./marketing-additions";
 export type NavigationLink = { label: string; href: string };
 export type NavigationGroup = { title: string; links: NavigationLink[] };
 export type NavigationItem = NavigationLink & { groups?: NavigationGroup[] };
@@ -38,6 +39,7 @@ export const workGroups: NavigationGroup[] = [{ title: "Work & Earn", links: [
   { label: "International Career Counselling", href: `${work}/international-career-counselling` },
 ] }];
 export const marketingGroups: NavigationGroup[] = [
+  { title: "Performance & Automation", links: marketingAdditions.map(label=>({label,href:`${marketing}#services`})) },
   { title: "Digital Marketing", links: [
     { label: "SEO Services", href: `${marketing}/seo-services` },
     { label: "Google Ads", href: `${marketing}/google-ads-management` },
@@ -65,6 +67,6 @@ export const footerGroups: NavigationGroup[] = [
   { title: "Company", links: [{ label: "About Us", href: "/about-us" }, { label: "Our Team", href: "/our-team" }, { label: "Why Choose Us", href: "/why-choose-us" }, { label: "Careers", href: "/careers" }] },
   { title: "Education", links: [{ label: "International Admissions", href: international }, { label: "Domestic Admissions", href: domestic }, { label: "MBBS Admissions", href: "/mbbs-admissions" }] },
   { title: "Work Abroad", links: [{ label: "Work Opportunities", href: `${work}/work-abroad` }, { label: "Study & Work Abroad", href: `${work}/study-and-work-abroad` }, { label: "Career Counselling", href: `${work}/international-career-counselling` }] },
-  { title: "Digital Marketing", links: marketingGroups[0].links.slice(0, 5) },
+  { title: "Digital Marketing", links: marketingGroups[1].links.slice(0, 5) },
   { title: "Resources", links: [{ label: "Blog", href: "/blog" }, { label: "FAQs", href: "/faqs" }, { label: "Events", href: "/events" }, { label: "Contact Us", href: "/contact-us" }, { label: "Success Stories", href: "/success-stories" }, { label: "Student Resources", href: "/student-resources" }] },
 ];

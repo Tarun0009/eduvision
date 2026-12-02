@@ -35,7 +35,7 @@ The existing Firebase write, validation, honeypot, rules and notification integr
 
 There is no Firebase configuration in this workspace. The interface therefore displays an email fallback and disables submission. Configuring the project and verifying a real authorised enquiry remains a release prerequisite; browser checks alone cannot verify live delivery.
 
-The public copy and sitemap are code-managed under `src/content`. The existing CMS continues to supply contact information and approved profiles/testimonials. Adapting the admin editor to the new catalogue is intentionally deferred to the requested admin phase.
+The homepage and service-page copy remain code-managed under `src/content`. The admin phase now provides enquiry management, article publishing and business settings. Contact information and approved profiles/testimonials continue to use the existing CMS schema. See [admin setup](admin-setup.md) and the [feature map](admin-architecture.md). The client-supplied marketing additions are maintained separately from the original brief.
 
 No DNS changes, live deployment or external messages are part of this implementation.
 

@@ -8,7 +8,7 @@
 .process li::before { content: "Step " counter(process); display: block; color: #08676b; font-size: .875rem; font-weight: 600; margin-bottom: 20px; }
 .process h3 { font-size: 1.25rem; }
 .process p { margin: 0; line-height: 1.8; }
-.preparation { background: #f0f5f5; padding-block: 64px; }
+.preparation { background: var(--paper); padding-block: 64px; }
 .preparationGrid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; }
 .preparationGrid > * { min-width: 0; }
 .preparation h2 { font-size: clamp(1.75rem, 2.5vw, 2.5rem); max-width: 520px; }

@@ -5,7 +5,7 @@
 .breadcrumbs a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: underline; text-decoration-color: #aabbbf; text-underline-offset: 5px; }
 .breadcrumbs a:hover { color: #08676b; text-decoration-color: currentColor; }
 .breadcrumbs [aria-current] { color: #173d4c; }
-.heroFrame { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: 480px; border-radius: 28px; background: #edf3f0; }
+.heroFrame { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: 480px; border-radius: 28px; background: var(--paper); }
 .heroCopy { min-width: 0; align-self: center; padding: 44px; }
 .eyebrow { margin: 0 0 22px; color: #08676b; font-size: .875rem; font-weight: 600; line-height: 1.5; }
 .hero h1 { max-width: 21ch; margin-bottom: 24px; font-size: clamp(2.25rem, 3.65vw, 3.375rem); line-height: 1.12; letter-spacing: -.045em; text-wrap: pretty; }
@@ -16,7 +16,7 @@
 .textLink:hover { text-decoration-color: currentColor; }
 .heroNote { margin: 20px 0 0; color: #4f6874; font-size: .875rem; line-height: 1.7; }
 .heroFigure { display: flex; flex-direction: column; min-width: 0; margin: 12px 12px 12px 0; }
-.heroImage { flex: 1; position: relative; min-height: 400px; overflow: hidden; border-radius: 20px; background: #d8e5e2; }
+.heroImage { flex: 1; position: relative; min-height: 400px; overflow: hidden; border-radius: 20px; background: var(--paper); }
 .heroImage img { object-fit: cover; }
 .heroFigure figcaption { margin-top: 16px; padding: 0 10px 10px; color: #4f6874; font-size: .875rem; line-height: 1.6; }
 .dark { background: #102e42; color: #fff; }

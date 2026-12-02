@@ -24,7 +24,7 @@
 .textLink { display: inline-flex; align-items: center; min-height: 44px; color: #08676b; font-size: .9375rem; font-weight: 600; text-decoration: underline; text-decoration-color: #94bfbc; text-underline-offset: 6px; transition: color 180ms, text-decoration-color 180ms; }
 .textLink:hover { color: #075a60; text-decoration-color: currentColor; }
 
-.services { background: #f3f6f4; }
+.services { background: var(--paper); }
 .services h2 { margin-bottom: 0; }
 .serviceGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
 
@@ -49,12 +49,12 @@
 .steps p { color: #d1e0e7; font-size: .9375rem; line-height: 1.75; margin: 0; }
 
 .outreach { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 80px; }
-.outreachImage { position: relative; min-height: 460px; align-self: stretch; overflow: hidden; border-radius: 20px; background: #e4ece8; }
+.outreachImage { position: relative; min-height: 460px; align-self: stretch; overflow: hidden; border-radius: 20px; background: var(--paper); }
 .outreachImage img { object-fit: cover; object-position: 50% 72%; }
 .outreach h2 { max-width: 480px; margin-bottom: 24px; }
 .outreach a { margin-top: 8px; border-radius: 8px; }
 
-.final { padding-block: 72px; background: #eaf1ed; scroll-margin-top: 112px; }
+.final { padding-block: 72px; background: var(--paper); scroll-margin-top: 112px; }
 .final > :global(.container) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 72px; align-items: center; }
 .final h2 { max-width: 700px; margin: 0; }
 .final p { max-width: 700px; margin: 20px 0 0; color: #405e63; line-height: 1.8; }

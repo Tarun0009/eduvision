@@ -21,7 +21,7 @@
 .button:disabled { opacity: .55; cursor: not-allowed; }
 @media (hover: hover) {
   .primary:hover:not(:disabled) { background: #08676b; box-shadow: 0 4px 14px #12315814; }
-  .secondary:hover { background: #edf5f5; border-color: #147c80; }
+  .secondary:hover { background: var(--paper); border-color: #147c80; }
   .light:hover { background: #dff3f1; }
   .outlineLight:hover { background: #ffffff18; border-color: white; }
 }

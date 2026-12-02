@@ -5,7 +5,7 @@
 .story p { margin-bottom: 22px; line-height: 1.9; font-size: 1.0625rem; }
 .story p:last-child { margin-bottom: 0; }
 .eyebrow { color: #08676b; font-size: .875rem; font-weight: 600; margin-bottom: 18px; }
-.valuesSection { background: #f0f5f5; }
+.valuesSection { background: var(--paper); }
 .values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
 .values article { border-top: 1px solid #bdd2d4; padding-top: 26px; }
 .values h3 { font-size: 1.375rem; }

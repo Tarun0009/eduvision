@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useSiteContent } from "@/components/providers/ContentProvider";
 
 export default function SitePreloader() {
+  const pathname = usePathname();
   const { brand } = useSiteContent();
   const [phase, setPhase] = useState<"loading" | "leaving" | "done">("loading");
 
@@ -33,7 +35,7 @@ export default function SitePreloader() {
     };
   }, []);
 
-  if (phase === "done") return null;
+  if (phase === "done" || pathname.startsWith("/admin")) return null;
   return <div className={`site-preloader${phase === "leaving" ? " is-leaving" : ""}`} aria-hidden="true">
     <div className="preloader-content">
       <div className="preloader-wordmark"><span>{brand.name}</span></div>

@@ -22,9 +22,9 @@ Open http://localhost:3000. Firebase is not configured in this workspace: enquir
 - src/content/website-faqs.json and blog-topics.json contain the supplied FAQs and proposed article topics.
 - Contact details, social links, logo, opening hours, approved team profiles and consented testimonials continue to use the existing validated CMS data.
 
-The new page copy, public navigation and service choices are code-managed. The existing admin editor has not been redesigned to edit this new catalogue. Its legacy homepage, service and pathway preview controls do not represent the new public layouts. Admin work is a separate follow-up, as requested.
+Homepage and service-page text, public navigation and service choices remain code-managed. The client-requested marketing additions live in `src/content/marketing-additions.ts`, keeping the original supplied brief intact.
 
-The existing admin still supports draft/publish operations for its content model, image uploads, and enquiry management. It validates stored content and protects concurrent edits. Uploads use unique filenames; deleting an image reference does not delete its stored object. Use genuine profile and testimonial records only, with the existing consent and visibility controls.
+The admin workspace now contains Overview, Enquiries, Blog posts and Website settings. It manages articles and business information, without page-building controls. Blog drafts are private; publication updates the public listing, article route and sitemap. Settings cover contact details, social links, logo, team and consented testimonials. Shared controls, feature modules and transaction repositories keep the code separate by responsibility. Read [the setup guide](docs/admin-setup.md) and [feature map](docs/admin-architecture.md).
 
 ## Domain and deployment
 
@@ -57,7 +57,7 @@ This implementation changes repository files only; it does not change DNS or pub
    ```
 
    Keep Admin SDK credentials out of the browser and this repository. Sign out and back in after assigning access. Add the deployed website domain to Firebase Authentication's authorised domains if needed.
-6. Build/deploy the Next.js application with the Firebase settings. Sign in at `/admin`, review the default content and contact email, then **Publish changes** to initialise the published content document. A missing document uses the bundled defaults; unreadable or invalid stored content is not overwritten automatically by the editor.
+6. Build/deploy the Next.js application with the Firebase settings. Sign in at `/admin`, review Website settings and contact details, then **Publish settings** to initialise the published content document. A missing document uses the bundled defaults; unreadable or invalid stored content is not overwritten automatically by the editor.
 7. Check one enquiry, one image upload, a saved draft, and a publication on the deployed site before client handover.
 
 The site is not connected to a live Firebase project in this workspace. The initial setup and deployment above must be completed before persistent content management is available to the client.
@@ -126,7 +126,9 @@ src/
     page.tsx                     Homepage route and canonical metadata
     [...slug]/page.tsx            Catalogue routes, metadata, static params, 404
     sitemap.ts                   Public indexable pages
-    admin/                       Existing editor, unchanged in scope
+    admin/                       Overview, enquiries, article editor and settings routes
+    blog/                        Public article listing and dynamic article routes
+    api/blog/                    Paginated published article feed
   content/                       Supplied copy, page catalogue and navigation
   components/
     ui/                          Shared Button, ButtonLink, FormField, headings
@@ -149,8 +151,11 @@ src/
       useLeadForm.ts             Draft state, validation and Firestore submission
       ThankYou.tsx               Receipt after a successful saved enquiry
     information/                 Existing privacy notice and custom pages
-    about/, services/, pathways/ Legacy components retained for admin previews
+    admin/                       Access, dashboard, business settings, shared admin controls
+    blog/                        Article model, validation, editors and reading components
+    about/, services/, pathways/ Legacy reusable components
   lib/                           Existing CMS schema, Firebase and site config
+    cms/                         Transaction repository, public article reads, preview storage
 docs/
   website-content-brief.txt       Original supplied text
   website-implementation.md      Coverage and handover notes
