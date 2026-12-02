@@ -6,12 +6,12 @@ import { doc, getDoc, runTransaction, serverTimestamp } from "firebase/firestore
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { auth, db, storage } from "@/lib/firebase";
 import { defaultContent, safeImage, validateContent, withContentDefaults, type SiteContent } from "@/lib/site-content";
-import ContentProvider from "./ContentProvider";
-import HomePage from "./HomePage";
-import PathwayPage from "./PathwayPage";
-import ContentSections from "./ContentSections";
-import AboutPage from "./AboutPage";
-import ServicePage from "./ServicePage";
+import ContentProvider from "@/components/providers/ContentProvider";
+import HomePage from "@/features/home/HomePage";
+import PathwayPage from "@/features/pathways/PathwayPage";
+import ContentSections from "@/components/sections/ContentSections";
+import AboutPage from "@/features/about/AboutPage";
+import ServicePage from "@/features/services/ServicePage";
 
 type FieldValue = string | boolean | FieldValue[] | { [key: string]: FieldValue };
 const UploadContext = createContext<(uploading: boolean) => void>(() => {});

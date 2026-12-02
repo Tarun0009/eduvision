@@ -147,12 +147,135 @@ If child process spawning is restricted, use `node tests/firestore.test.mjs`. Th
 
 ## Main files
 
-- `src/lib/site-content.ts`: content model, defaults, validation, URL safeguards.
-- `src/components/ContentProvider.tsx`: published content subscription and preview isolation.
-- `src/components/ContentEditor.tsx`: form-based CMS, uploads, drafts, publishing, conflict checks, and previews.
-- `src/components/HomePage.tsx`, `PathwayPage.tsx`, `CustomPage.tsx`: public layouts.
-- `src/app/admin/page.tsx`: authenticated CMS and enquiry workspace.
-- `src/components/LeadForm.tsx`: contextual enquiry submission.
-- `src/app/globals.css`: responsive typography, colours, spacing, focus states, and reduced-motion support.
-- `src/app/agency.css`: service pages, marketing/admissions features, shared contact form, and footer refinements.
-- `firestore.rules`, `storage.rules`: database and media access rules.
+```text
+src/
+  app/                         Routes, metadata, global foundations
+  components/
+    ui/                        Button, ButtonLink, FormField, SectionHeading
+    layout/                    PublicPage shell, header, footer, logo, preloader
+    navigation/                Shared dropdown behaviour and service menus
+    media/                     SiteImage: responsive local images and fallbacks
+    icons/                     Functional interface and social icons
+    providers/                 Published content subscription and preview isolation
+    sections/                  PageHero, PageNavigation, ProcessSection,
+                               PreparationSection, contact, FAQ, testimonials
+    ...                        Existing admin components
+  features/
+    home/
+      HomePage.tsx             Homepage composition and section order
+      components/              Hero, services, destinations, domestic study,
+                               marketing, consultation approach
+      home.module.css          Homepage layout and responsive states
+      useHeaderMetrics.ts      Header/hero alignment
+    pathways/
+      PathwayPage.tsx          Study/work page composition
+      PathwayPageFromQuery.tsx URL context for destinations and interests
+      components/              Destination explorer and mobile selector
+      usePathwaySelection.ts  Destination and subject/role selection
+      pathway-copy.ts          Supporting preparation, FAQ and enquiry copy
+      pathways.module.css     Scoped destination layouts
+    services/
+      ServicePage.tsx          Domestic study/marketing composition
+      components/              SupportSection and FocusExplorer
+      useServiceSelection.ts  Subject, course and business-priority selection
+      service-config.ts       Labels, enquiry introductions and page settings
+      services.module.css     Scoped service layouts
+    about/
+      AboutPage.tsx            Agency story and service navigation
+      components/              Values, approved team profiles and office details
+      about.module.css        Scoped agency layouts
+    information/
+      PrivacyPage.tsx          Privacy notice with contents navigation
+      CustomPage.tsx           Published custom pages and unavailable state
+      information.module.css  Readable document layouts
+    enquiries/
+      LeadForm.tsx             Shared form presentation
+      useLeadForm.ts           Selection state, validation, Firestore submission
+      LeadFormFromQuery.tsx    Validated URL context
+      types.ts                 Shared enquiry context type
+  lib/
+    site-content.ts            Editable content, defaults and validation
+    agency-content.ts         Service and agency content
+    pathway-data.ts           Country and course information
+    destination-images.ts    Country-to-photograph mapping and alt text
+    image-assets.ts           Compatibility mapping for older JPEG URLs
+    firebase.ts               Firebase connection
+public/
+  brand/                       Owner-supplied logo and WebP version
+  images/                      Local WebP photography and source JPEGs
+    destinations/              Country photography
+    SOURCES.txt                Photography provenance
+```
+
+Routes should compose a feature rather than contain its UI logic. Add reusable
+controls to `components/ui`, page-specific sections to the relevant feature,
+and editable copy to the existing content model. Import shared components using
+`@/components/...`; use relative imports within a feature. Avoid duplicating
+button or field markup when an existing primitive fits.
+
+Public page layouts and shared UI primitives use CSS Modules. `app/globals.css`
+retains site foundations, admin styles and shared content sections;
+`app/agency.css` holds shared navigation, contact, footer and preloader rules.
+Retired homepage and public service-page styles were removed.
+
+The existing CMS content model still owns service descriptions, countries,
+courses, agency copy and contact details. `pathways/pathway-copy.ts` and
+`services/service-config.ts` hold the new supporting editorial copy and UI
+labels. Published CMS content continues to take precedence over defaults;
+changing a default does not overwrite an existing published edit.
+
+Page selectors validate URL context against the available content. Updating a
+country, course or service does not remount the enquiry form, so a visitor keeps
+their typed name and message while comparing options. Mobile explorers use
+labelled native selects; desktop options expose their selected state.
+
+The admin UI remains in `ContentEditor.tsx`, `EnquiryManager.tsx`, and
+`app/admin/page.tsx`; the public-page work changes only their shared import paths.
+`firestore.rules` and `storage.rules` continue to enforce access permissions.
+
+## Public website design and content
+
+The homepage follows this sequence: purpose and consultation CTA, four service
+choices, study/work destinations, domestic admissions, digital marketing,
+consultation process, FAQs and the compact enquiry form. Education content is
+grouped together; marketing has a distinct section for business visitors.
+
+Study and work pages continue into destination exploration, preparation,
+process and FAQs. Domestic study connects subjects and courses with admission
+support. Marketing explains six services and lets visitors start from a business
+priority. About introduces the approach, available services and office details;
+the privacy notice uses a short contents menu and a comfortable reading width.
+
+Reference research informed the structure, with original copy and layouts:
+
+- [IDP counselling](https://www.idp.com/india/about-idp/study-abroad-counselling/): start with the visitor's goals and explain the support process.
+- [AECC India](https://www.aeccglobal.com/in): organise exploration around destinations and courses.
+- [Impression services](https://www.impressiondigital.com/digital-marketing/): make marketing capabilities easy to find and understand.
+- [Hays career advice](https://www.hays.com.au/career-advice): organise career support around preparation and practical next steps.
+- [Shiksha](https://www.shiksha.com/): connect subject exploration with courses, colleges and admission questions.
+- [Study abroad design reference](https://dribbble.com/shots/26779391-Study-Abroad-Website-UI-UX-Design): clear hierarchy, photography and generous spacing. Pinterest was attempted but inaccessible during this review.
+
+Navy retains the established identity; teal marks supporting links and section
+labels. Buttons have clear hover/focus states; card movement is restrained and
+disabled for reduced-motion preferences. Native inputs and FAQ disclosures
+preserve keyboard behaviour. Switching enquiry services never adds fields.
+
+The stock photographs illustrate students, work, and destinations; they are not
+presented as client projects, partner campuses or actual customers. Replace them
+with approved team, office and student photographs when available. Publish
+testimonials, outcomes or partner logos only after receiving verified material
+and permission; the existing consent checks remain in place.
+
+All default photographs and the logo have WebP versions. The five original
+photographs total 1,153,554 bytes; their WebP equivalents total 478,566 bytes
+(58.5% smaller). Local images use Next.js responsive optimisation and explicit
+`sizes`; the hero is eager/high-priority and below-fold photographs are lazy.
+External CMS URLs retain direct loading, with no unrestricted optimisation
+allowlist. Existing published JPEG paths resolve to their WebP equivalents.
+
+Public-page review checklist: desktop/tablet/mobile layout and enlarged text,
+destination switching, course/service links retaining selection, keyboard menus
+and Escape, FAQ disclosures, section anchors, canonical URLs, form height and
+input preservation, reduced motion, and image loading. Enquiry delivery requires
+the Firebase configuration described above;
+the unconfigured state offers an honest email fallback.

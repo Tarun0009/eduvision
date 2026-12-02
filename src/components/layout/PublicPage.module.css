@@ -1,0 +1,6 @@
+.page { overflow-wrap: anywhere; }
+.page :global(.contact-section) { background: #0f2e4c; }
+.page :global(.contact-section)::before { display: none; }
+.page :global(.contact-copy > p:not(.eyebrow)) { font-size: 1rem; font-weight: 400; }
+.page :global(.contact-copy h2) { font-size: clamp(2.25rem, 3.8vw, 3.5rem); }
+.page :global(.eyebrow) { font-size: .875rem; }

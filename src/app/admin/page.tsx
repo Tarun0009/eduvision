@@ -6,7 +6,7 @@ import { getIdTokenResult, onAuthStateChanged, signInWithEmailAndPassword, signO
 import { auth, firebaseConfigured } from "@/lib/firebase";
 import ContentEditor from "@/components/ContentEditor";
 import EnquiryManager from "@/components/EnquiryManager";
-import BrandLogo from "@/components/BrandLogo";
+import BrandLogo from "@/components/layout/BrandLogo";
 
 export default function AdminPage() {
   const [user, setUser] = useState<User | null>(null);

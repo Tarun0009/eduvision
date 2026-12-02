@@ -16,3 +16,31 @@ digital-marketing.jpg
 https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85
 
 The EduVision logo in ../brand/ was supplied by the website owner.
+
+Optimised versions: the five photographs above are also stored as .webp at
+quality 80. The original JPEGs are retained for existing external links.
+The owner-supplied logo has a 720px-wide WebP version at quality 90.
+
+Destination photography (illustrative locations, not partner institutions):
+All downloaded from Unsplash and converted to 800 x 540 WebP at quality 78.
+
+destinations/united-kingdom.webp — London, River Thames
+https://images.unsplash.com/photo-1513635269975-59663e0ac1ad
+
+destinations/united-states.webp — New York City
+https://images.unsplash.com/photo-1485871981521-5b1fd3805eee
+
+destinations/canada.webp — Toronto
+https://images.unsplash.com/photo-1517935706615-2717063c2225
+
+destinations/australia.webp — Sydney Harbour
+https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9
+
+destinations/germany.webp — Historic German town architecture
+https://images.unsplash.com/photo-1467269204594-9661b134dd2b
+
+destinations/ireland.webp — Cobh, St Colman's Cathedral
+https://images.unsplash.com/photo-1590089415225-401ed6f9db8e
+
+destinations/united-arab-emirates.webp — Dubai
+https://images.unsplash.com/photo-1512453979798-5ea266f8880c

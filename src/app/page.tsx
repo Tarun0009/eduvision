@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import HomePage from "@/components/HomePage";
+import HomePage from "@/features/home/HomePage";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 

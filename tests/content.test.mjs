@@ -133,8 +133,8 @@ test("older content gains local photos without overwriting client copy or hidden
   legacy.study.title = "My study advice";
   assert.deepEqual(validateContent(legacy), []);
   const migrated = withContentDefaults(legacy);
-  assert.equal(migrated.home.services[0].imageUrl, "/images/study-abroad.jpg");
-  assert.equal(migrated.study.imageUrl, "/images/study-abroad.jpg");
+  assert.equal(migrated.home.services[0].imageUrl, "/images/study-abroad.webp");
+  assert.equal(migrated.study.imageUrl, "/images/study-abroad.webp");
   assert.equal(migrated.study.title, "My study advice");
   assert.equal(migrated.home.services[1].imageUrl, "");
   assert.deepEqual(validateContent(migrated), []);

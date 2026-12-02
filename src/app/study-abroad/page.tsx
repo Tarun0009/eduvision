@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import PathwayPageFromQuery from "@/components/PathwayPageFromQuery";
+import PathwayPageFromQuery from "@/features/pathways/PathwayPageFromQuery";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/study-abroad" },
   title: "Study Abroad Guidance | EduVision",
   description:
     "Explore study destinations, courses, and universities with personalised study-abroad guidance from EduVision.",

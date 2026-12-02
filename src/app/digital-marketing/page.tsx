@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import MarketingFromQuery from "@/components/MarketingFromQuery";
-import ServicePage from "@/components/ServicePage";
+import MarketingFromQuery from "@/features/services/MarketingFromQuery";
+import ServicePage from "@/features/services/ServicePage";
 
-export const metadata: Metadata = { title: "Digital Marketing Services | EduVision", description: "Discuss marketing strategy, content, and campaign support for your business, with a clear scope and practical next steps." };
+export const metadata: Metadata = {
+  title: "Digital Marketing Services | EduVision",
+  description: "Explore SEO, social media, paid campaigns, branding, websites and analytics support for your business. Agree a focused scope with EduVision.",
+  alternates: { canonical: "/digital-marketing" },
+};
 export default function Page() { return <Suspense fallback={<ServicePage kind="marketing" />}><MarketingFromQuery /></Suspense>; }

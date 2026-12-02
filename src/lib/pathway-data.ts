@@ -20,11 +20,11 @@ export const pathways: Record<PathwayKind, {
 }> = {
   study: {
     label: "Study abroad",
-    title: "Make the world your classroom.",
-    eyebrow: "Your next chapter starts here",
+    title: "Find the course. Choose your future.",
+    eyebrow: "Study abroad, with a clearer plan",
     description:
-      "Explore universities and courses around the world, then get thoughtful support with shortlisting, applications, scholarships, and your next steps.",
-    cta: "Plan my study journey",
+      "Compare countries, courses and universities around your interests and budget. Get practical support turning your options into a shortlist and preparing the next steps.",
+    cta: "Explore study destinations",
     countries: [
       {
         country: "United Kingdom",
@@ -90,11 +90,11 @@ export const pathways: Record<PathwayKind, {
   },
   work: {
     label: "Work abroad",
-    title: "Take your talent further.",
-    eyebrow: "A career with a wider view",
+    title: "A clearer plan for your career abroad.",
+    eyebrow: "Your experience. More possibilities.",
     description:
-      "Get a clearer plan for an international job search, from choosing where to focus to strengthening your CV, interview skills, and applications.",
-    cta: "Plan my career move",
+      "Choose where to focus your job search and how to present your experience. Get practical guidance on your CV, professional profile, applications and interview preparation.",
+    cta: "Explore career destinations",
     countries: [
       {
         country: "United Kingdom",

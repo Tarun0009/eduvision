@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./agency.css";
-import ContentProvider from "@/components/ContentProvider";
-import SitePreloader from "@/components/SitePreloader";
+import ContentProvider from "@/components/providers/ContentProvider";
+import SitePreloader from "@/components/layout/SitePreloader";
 import { SITE_URL } from "@/lib/site-config";
 
 export const metadata: Metadata = {
