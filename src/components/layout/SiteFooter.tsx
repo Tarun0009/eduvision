@@ -75,23 +75,22 @@ export default function SiteFooter() {
           {footerGroups.map(group => <FooterNavigation key={group.title} title={group.title} links={group.links} />)}
         </div>
 
-        <nav className={styles.legal} aria-label="Legal pages">
-          <Link href="/privacy-policy">Privacy Policy</Link>
-          <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
-          <Link href="/disclaimer">Disclaimer</Link>
-          <Link href="/refund-policy">Refund &amp; Cancellation</Link>
-        </nav>
-
-        <div className={styles.bottom}>
-          <p>© {copyrightYear} {companyName} All rights reserved.</p>
-          <nav aria-label="Footer utility links">
-            <a className={styles.backToTop} href="#main-content">
-              Back to top
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 19V5m-6 6 6-6 6 6" />
-              </svg>
-            </a>
+        <div className={styles.base}>
+          <nav className={styles.legal} aria-label="Legal pages">
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+            <Link href="/disclaimer">Disclaimer</Link>
+            <Link href="/refund-policy">Refund &amp; Cancellation</Link>
           </nav>
+
+          <div className={styles.bottom}>
+            <p>© {copyrightYear} {companyName} All rights reserved.</p>
+            <nav aria-label="Footer utility links">
+              <a href="#main-content">
+                Back to top
+              </a>
+            </nav>
+          </div>
         </div>
       </div>
     </footer>

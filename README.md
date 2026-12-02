@@ -138,6 +138,7 @@ src/
     sections/PageHero.tsx         Shared page introduction
   features/
     home/                        Seven-section homepage and scoped CSS
+      components/ServiceCard.tsx  Reusable service card with its own CSS Module
     website/                     Shared catalogue page rendering and page lists
       components/                Content sections, contact details and approved profiles
     enquiries/
@@ -165,12 +166,16 @@ Routes compose reusable features. Put common controls in components/ui and publi
 
 ## Interaction and image behaviour
 
-The sticky header aligns with the page grid. Desktop dropdowns highlight the current service and support Tab, arrow keys, Home/End and Escape. The mobile menu expands admissions and marketing categories independently, stays scrollable on short screens, and restores page scrolling when dismissed. Inner service pages link back to their parent through breadcrumbs.
+The rounded sticky header sits inside an inset capsule. Desktop dropdowns separate the existing overview actions from the service columns, highlight the current service and support Tab, arrow keys, Home/End and Escape. The mobile menu uses rounded category accordions, stays scrollable on short screens, and restores page scrolling when dismissed. Inner service pages link back to their parent through breadcrumbs.
+
+The homepage service cards form a horizontal row on desktop and stack below 801 pixels. Hover and keyboard focus reveal the photograph across the card behind a dark text surface. Text positions and card dimensions stay stable, and text colours change immediately to retain contrast. Descriptions remain visible on touchscreens, and one tap opens the linked service. The hero centers its headline, paragraphs and three actions over the existing background photograph. The supplied homepage copy remains in src/content/homepage.ts.
 
 The enquiry form keeps the same five fields for every service; only the service context and requirements prompt change. Updating the service or query context preserves the visitor's typed details. The source category distinguishes domestic and international MBBS enquiries.
 
 Successful Firestore writes produce a reference and navigate to /thank-you. Direct visits, malformed receipts and expired receipts do not claim a submission succeeded. No real enquiry is sent while Firebase is unconfigured. The email notification function is separate from saving the lead.
 
 Default photography and the logo use existing local WebP assets, responsive sizes and below-fold lazy loading. Image sources remain in public/images/SOURCES.txt. Photographs illustrate services and are not presented as client results or partner institutions. Hover effects respect reduced-motion preferences.
+
+Shared public-page layouts live in components/sections/PageHero and features/website, with consultation and policy layouts in their respective feature folders. PageHero has its own CSS Module for framed photographic introductions and text-only headings. Breadcrumbs occupy their own row and image crops use lib/image-assets. Service content uses service-content.module.css to align the existing supporting paragraphs beside a clear services list on desktop; it stacks in reading order on mobile. Related-page cards and FAQs share consistent spacing. The consultation panel has no outer form frame and keeps the same fields for every service.
 
 Public review should cover desktop/tablet/mobile widths, enlarged text, dropdown keyboard behaviour, service context, form dimensions and retained drafts, FAQ disclosures, redirects, canonical metadata, images and internal links. Live enquiry delivery requires a configured Firebase project and an authorised end-to-end submission before release.

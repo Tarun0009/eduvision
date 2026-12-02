@@ -28,7 +28,7 @@ export default function BriefPageView({ page }: { page: WebsitePage }) {
       primary={hasForm && !formOnly ? { label: page.cta || "Get Free Consultation", href: "#book" } : undefined}
       secondary={related.length ? { label: "Explore Options", href: "#page-options" } : undefined} />
 
-    <PageContent subtitle={page.subtitle} paragraphs={bodyIntro} sections={page.sections} note={page.note} />
+    <PageContent subtitle={page.subtitle} paragraphs={bodyIntro} sections={page.sections} note={page.note} service={page.kind === "service"} />
 
     {related.length > 0 && <div id="page-options" className={styles.optionsBand}><PageLinks title={page.kind === "hub" ? page.label : "Explore Your Options"} pages={related} /></div>}
 

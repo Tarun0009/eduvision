@@ -7,7 +7,7 @@ export default function PageLinks({ title, pages }: { title: string; pages: Webs
   return <section className={`container ${styles.section}`} aria-label={title}>
     <h2>{title}</h2>
     <div className={`${styles.pageLinks} ${pages.length <= 2 || pages.length === 4 ? styles.twoColumns : ""} ${pages.length === 5 ? styles.fiveCards : ""}`}>{pages.map(page => <Link key={page.path} href={page.path}>
-      <h3>{page.label}</h3><p>{page.intro[0]}</p><span>Explore {page.label} <span aria-hidden="true">→</span></span>
+      <h3>{page.label}</h3><p>{page.intro[0]}</p><span>Explore {page.label}</span>
     </Link>)}</div>
   </section>;
 }

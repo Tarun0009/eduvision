@@ -1,0 +1,62 @@
+.heroBand { background: #fff; }
+.hero { padding-block: 10px 0; }
+.breadcrumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 20px; color: #526777; font-size: .875rem; line-height: 1.5; }
+.breadcrumbParent { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.breadcrumbs a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: underline; text-decoration-color: #aabbbf; text-underline-offset: 5px; }
+.breadcrumbs a:hover { color: #08676b; text-decoration-color: currentColor; }
+.breadcrumbs [aria-current] { color: #173d4c; }
+.heroFrame { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: 480px; border-radius: 28px; background: #edf3f0; }
+.heroCopy { min-width: 0; align-self: center; padding: 44px; }
+.eyebrow { margin: 0 0 22px; color: #08676b; font-size: .875rem; font-weight: 600; line-height: 1.5; }
+.hero h1 { max-width: 21ch; margin-bottom: 24px; font-size: clamp(2.25rem, 3.65vw, 3.375rem); line-height: 1.12; letter-spacing: -.045em; text-wrap: pretty; }
+.introduction { max-width: 55ch; margin: 0; color: #405c69; font-size: 1.0625rem; line-height: 1.8; }
+.heroActions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 30px; }
+.heroActions > a { border-radius: 8px; }
+.textLink { display: inline-flex; align-items: center; min-height: 48px; color: #08676b; font-size: .9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #8cb4ae; }
+.textLink:hover { text-decoration-color: currentColor; }
+.heroNote { margin: 20px 0 0; color: #4f6874; font-size: .875rem; line-height: 1.7; }
+.heroFigure { display: flex; flex-direction: column; min-width: 0; margin: 12px 12px 12px 0; }
+.heroImage { flex: 1; position: relative; min-height: 400px; overflow: hidden; border-radius: 20px; background: #d8e5e2; }
+.heroImage img { object-fit: cover; }
+.heroFigure figcaption { margin-top: 16px; padding: 0 10px 10px; color: #4f6874; font-size: .875rem; line-height: 1.6; }
+.dark { background: #102e42; color: #fff; }
+.dark .eyebrow, .dark .textLink { color: #b5e5db; }
+.dark .introduction, .dark .heroNote, .dark figcaption { color: #d5e4e9; }
+.textHero { display: block; min-height: 0; border-radius: 0; border-bottom: 1px solid #dbe5e1; padding-block: 18px 44px; background: #fff; }
+.textHero .heroCopy { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 18px 64px; padding: 0; align-items: start; }
+.textHero .eyebrow { grid-column: 1 / -1; margin: 0; }
+.textHero h1 { max-width: 23ch; margin: 0; }
+.textHero .introduction { padding-top: 5px; max-width: 65ch; }
+.textHero .heroActions, .textHero .heroNote { grid-column: 2; margin: 0; }
+.textHero.dark { padding: 40px; border: 0; border-radius: 24px; background: #102e42; }
+@media (max-width: 1050px) {
+  .heroCopy { padding: 32px; }
+  .heroFrame { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(2.125rem, 4vw, 2.875rem); }
+  .textHero .heroCopy { column-gap: 36px; }
+}
+@media (max-width: 800px) {
+  .hero { padding-top: 8px; }
+  .heroFrame { grid-template-columns: minmax(0, 1fr); min-height: 0; border-radius: 22px; }
+  .heroCopy { padding: 32px; }
+  .hero h1 { max-width: 24ch; font-size: clamp(2.125rem, 5.6vw, 2.875rem); }
+  .heroFigure { margin: 0 12px 12px; }
+  .heroImage { min-height: 0; flex: auto; height: 320px; border-radius: 15px; }
+  .textHero { border-radius: 0; padding-block: 12px 36px; }
+  .textHero.dark { padding: 28px 24px; }
+  .textHero .heroCopy { display: block; }
+  .textHero .eyebrow { margin-bottom: 18px; }
+  .textHero h1 { margin-bottom: 22px; }
+  .textHero .heroActions { margin-top: 26px; }
+  .textHero .heroNote { margin-top: 20px; }
+}
+@media (max-width: 600px) {
+  .breadcrumbs { gap: 4px 8px; margin-bottom: 14px; }
+  .breadcrumbParent { gap: 8px; }
+  .heroCopy { padding: 28px 24px; }
+  .hero h1 { font-size: clamp(1.875rem, 8.1vw, 2.5rem); letter-spacing: -.035em; line-height: 1.16; margin-bottom: 20px; }
+  .eyebrow { margin-bottom: 18px; }
+  .introduction { font-size: 1rem; line-height: 1.75; }
+  .heroActions { gap: 8px 20px; margin-top: 24px; }
+  .heroImage { height: 240px; }
+}

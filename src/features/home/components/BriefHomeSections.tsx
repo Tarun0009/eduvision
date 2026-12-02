@@ -12,16 +12,16 @@ export function AboutSection() {
 }
 
 export function WhyChooseSection() {
-  return <section className={`container ${styles.section}`} aria-labelledby="home-why-title">
-    <p className={styles.eyebrow}>Why Choose Eduvision Enterprises?</p><h2 id="home-why-title">{homepage.why.title}</h2>
+  return <section className={`container ${styles.section} ${styles.why}`} aria-labelledby="home-why-title">
+    <div className={styles.whyHeading}><p className={styles.eyebrow}>Why Choose Eduvision Enterprises?</p><h2 id="home-why-title">{homepage.why.title}</h2></div>
     <div className={styles.values}>{homepage.why.items.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
   </section>;
 }
 
 export function JourneySection() {
-  return <section className={styles.process} aria-labelledby="home-process-title"><div className={`container ${styles.section}`}>
+  return <section className={`container ${styles.process}`} aria-labelledby="home-process-title"><div className={styles.processInner}>
     <p className={styles.eyebrow}>How We Work</p><h2 id="home-process-title">{homepage.process.title}</h2>
-    <ol className={styles.steps}>{homepage.process.steps.map((step, index) => <li key={step.title}><span className={styles.stepNumber}>{String(index + 1).padStart(2, "0")}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol>
+    <ol className={styles.steps}>{homepage.process.steps.map((step, index) => <li key={step.title}><span className={styles.stepNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol>
   </div></section>;
 }
 

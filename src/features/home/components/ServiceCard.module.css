@@ -1,0 +1,84 @@
+.serviceCard {
+  --photo-height: 224px;
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--photo-height) 1fr;
+  min-width: 0;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #dde5e3;
+  border-radius: 18px;
+  background: #fff;
+  transition: border-color 240ms, box-shadow 240ms;
+}
+
+.serviceImage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--photo-height);
+  overflow: hidden;
+  background: #dfe8e6;
+  transition: height 550ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.serviceImage img { object-fit: cover; transition: transform 350ms cubic-bezier(.22, 1, .36, 1); }
+
+.serviceBody {
+  position: relative;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 28px;
+}
+.serviceBody h3 { min-height: 2.7em; margin: 0; font-size: 1.5rem; line-height: 1.35; text-wrap: initial; }
+.serviceBody p { margin: 0; line-height: 1.75; }
+.serviceAction {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  color: #08676b;
+  font-size: .9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: #91bcb9;
+}
+.serviceAction { transition: text-decoration-color 180ms; }
+
+/* Reveal the photo behind a readable scrim without moving or hiding any copy. */
+.serviceCard:focus-visible { outline: 3px solid #087c7d; outline-offset: 5px; border-color: #9bbcb5; }
+.serviceCard:focus-visible .serviceImage { height: 100%; }
+.serviceCard:focus-visible .serviceImage img { transform: scale(1.05); }
+.serviceCard:focus-visible .serviceBody { background: #102e42ed; }
+.serviceCard:focus-visible .serviceBody :is(h3, p) { color: #fff; }
+.serviceCard:focus-visible .serviceAction { color: #bcece4; text-decoration-color: currentColor; }
+
+@media (hover: hover) and (pointer: fine) {
+  .serviceCard:hover { border-color: #527b7c; box-shadow: 0 14px 32px #102e421a; }
+  .serviceCard:hover .serviceImage { height: 100%; }
+  .serviceCard:hover .serviceImage img { transform: scale(1.05); }
+  .serviceCard:hover .serviceBody { background: #102e42ed; }
+  .serviceCard:hover .serviceBody :is(h3, p) { color: #fff; }
+  .serviceCard:hover .serviceAction { color: #bcece4; text-decoration-color: currentColor; }
+}
+@media (min-width: 801px) and (max-width: 1050px) {
+  .serviceCard { --photo-height: 200px; }
+  .serviceBody { padding: 22px; }
+  .serviceBody h3 { font-size: 1.25rem; }
+}
+@media (max-width: 800px) {
+  .serviceCard { --photo-height: clamp(220px, 45vw, 340px); }
+  .serviceBody h3 { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .serviceCard { border-radius: 14px; }
+  .serviceBody { gap: 16px; padding: 24px; }
+  .serviceBody h3 { font-size: 1.375rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .serviceCard, .serviceImage, .serviceImage img, .serviceAction { transition: none; }
+  .serviceCard:hover .serviceImage img, .serviceCard:focus-visible .serviceImage img { transform: none; }
+}

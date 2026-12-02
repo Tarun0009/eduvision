@@ -11,3 +11,15 @@ const localWebpImages: Record<string, string> = {
 export function resolveImageAsset(source: string): string {
   return localWebpImages[source] ?? source;
 }
+
+const imagePositions: Record<string, string> = {
+  "/images/study-india.webp": "50% 74%",
+  "/images/work-abroad.webp": "50% 40%",
+  "/images/students-campus.webp": "50% 58%",
+  "/images/study-abroad.webp": "50% 58%",
+};
+
+/** Keep people in frame when portrait assets are used in landscape layouts. */
+export function imageFocalPoint(source: string): string {
+  return imagePositions[resolveImageAsset(source)] ?? "50% 50%";
+}

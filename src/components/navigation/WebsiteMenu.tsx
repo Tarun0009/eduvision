@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { NavigationItem } from "@/content/navigation";
+import { homepage } from "@/content/homepage";
+import SiteImage from "@/components/media/SiteImage";
 import { desktopNavigationQuery } from "./useHeaderNavigation";
 import styles from "./WebsiteMenu.module.css";
 
@@ -13,6 +15,7 @@ type Props = {
 
 export default function WebsiteMenu({ item, open, current, pathname, onOpen, onToggle, onClose, onNavigate }: Props) {
   const id = useId();
+  const service = homepage.services.find(service => service.href === item.href);
   const trigger = useRef<HTMLButtonElement>(null);
   const overview = useRef<HTMLAnchorElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -43,18 +46,30 @@ export default function WebsiteMenu({ item, open, current, pathname, onOpen, onT
     onPointerLeave={event => { cancelOpen(); if (event.pointerType === "mouse" && supportsHover()) closeTimer.current = setTimeout(onClose, 220); }}
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) { cancelOpen(); onClose(); } }}
     onKeyDown={event => { if (event.key === "Escape" && open) { event.stopPropagation(); cancelOpen(); onClose(); trigger.current?.focus(); } }}>
-    <button ref={trigger} className="pathway-trigger" type="button" aria-expanded={open} aria-controls={`${id}-panel`} aria-current={current ? "page" : undefined}
+    <button ref={trigger} id={`${id}-trigger`} className="pathway-trigger" type="button" aria-expanded={open} aria-controls={`${id}-panel`} aria-current={current ? "page" : undefined}
       onClick={() => { cancelOpen(); onToggle(); }}
       onKeyDown={event => { if (event.key === "ArrowDown") { event.preventDefault(); if (open) overview.current?.focus(); else { focusOnOpen.current = true; onOpen(); } } }}>
       {item.label}<svg className="nav-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
     </button>
-    {open && <div className={styles.panel} id={`${id}-panel`} data-columns={item.groups?.length} onKeyDown={moveFocus}>
-      <div className={styles.overview}><Link ref={overview} href={item.href} onClick={onNavigate}>Explore {item.label}</Link><Link className={styles.consultation} href="/free-consultation" onClick={onNavigate}>Get Free Consultation</Link></div>
+    {open && <div className={styles.panel} id={`${id}-panel`} role="group" aria-labelledby={`${id}-trigger`} data-columns={item.groups?.length} onKeyDown={moveFocus}>
+      <div className={styles.overview}>
+        <Link ref={overview} href={item.href} onClick={onNavigate}>Explore {item.label}</Link>
+        {service && <div className={styles.overviewImage}>
+          <SiteImage
+            src={service.image}
+            alt={service.alt}
+            fill
+            sizes="(max-width: 1180px) 88px, 172px"
+            loading="eager"
+          />
+        </div>}
+        <Link className={styles.consultation} href="/free-consultation" onClick={onNavigate}>Get Free Consultation</Link>
+      </div>
       <div className={`${styles.groups} ${item.groups?.length === 1 ? styles.singleGroup : ""}`}>
         {item.groups?.map((group, index) => {
           const collapsible = (item.groups?.length ?? 0) > 1;
           const expanded = !collapsible || expandedGroup === group.title;
-          return <div className={`${styles.group} ${collapsible ? styles.collapsibleGroup : ""}`} key={group.title}>
+          return <div className={`${styles.group} ${collapsible ? styles.collapsibleGroup : ""}`} key={group.title} data-expanded={expanded}>
             <h2>{group.title}</h2>
             {collapsible && <button className={styles.groupToggle} type="button" aria-expanded={expanded} aria-controls={`${id}-group-${index}`} onClick={() => setExpandedGroup(expanded ? null : group.title)}>
               {group.title}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>

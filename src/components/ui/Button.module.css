@@ -11,7 +11,7 @@
   line-height: 1.4;
   text-align: center;
   text-decoration: none;
-  transition: background-color 180ms, border-color 180ms, box-shadow 180ms;
+  transition: background-color 180ms, border-color 180ms, color 180ms, box-shadow 180ms;
 }
 .primary { background: #123158; color: #fff; }
 .secondary { background: #fff; border-color: #bbcbd0; color: #123158; }
