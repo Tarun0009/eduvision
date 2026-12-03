@@ -2,16 +2,21 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { moduleUrl, completePost } from "./blog-fixture.mjs";
 const empty = "data:text/javascript,export {}";
-const types = moduleUrl("../src/features/blog/types.ts");
+const slug = moduleUrl("../src/lib/slug.ts");
+const types = moduleUrl("../src/features/blog/types.ts", {
+  "@/lib/slug": slug,
+});
 const validation = moduleUrl("../src/features/blog/validation.ts", {
   "./types": types,
 });
+const firestoreRest = moduleUrl("../src/lib/cms/firestore-rest.ts");
 const api = await import(
-  moduleUrl("../src/lib/cms/public-blog.ts", {
+  moduleUrl("../src/features/blog/api/public-blog.ts", {
     "server-only": empty,
     react: "data:text/javascript,export const cache = fn => fn;",
     "@/features/blog/validation": validation,
     "@/features/blog/types": types,
+    "@/lib/cms/firestore-rest": firestoreRest,
   })
 );
 function encode(value) {

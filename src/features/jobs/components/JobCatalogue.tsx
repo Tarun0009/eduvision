@@ -5,7 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { jobCountries } from "../countries";
-import { usePublishedJobs } from "../usePublishedJobs";
+import { usePublishedJobs } from "../hooks/usePublishedJobs";
 import JobCard from "./JobCard";
 import CountryCards from "./CountryCards";
 import styles from "../jobs.styles";

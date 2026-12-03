@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PublicPage from "@/components/layout/PublicPage";
 
-import { getPublicPost } from "@/lib/cms/public-blog";
+import { getPublicPost } from "@/features/blog/api/public-blog";
 import { SITE_URL } from "@/lib/site-config";
 
 import ArticleView from "@/features/blog/components/ArticleView";

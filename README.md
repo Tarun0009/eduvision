@@ -125,36 +125,42 @@ src/
     page.tsx                     Homepage route and canonical metadata
     [...slug]/page.tsx            Catalogue routes, metadata, static params, 404
     sitemap.ts                   Public indexable pages
-    admin/                       Overview, enquiries, article editor and settings routes
+    admin/                       Overview, enquiries, article editor, jobs and settings routes
     blog/                        Public article listing and dynamic article routes
+    jobs/                        Public jobs abroad catalogue, country pages and application routes
     api/blog/                    Paginated published article feed
   content/                       Supplied copy, page catalogue and navigation
   components/
     ui/                          Shared Button, ButtonLink, FormField, headings
-    layout/                      PublicPage, header, footer, logo and preloader
-    navigation/WebsiteMenu.tsx    Desktop dropdowns and mobile category accordions
-    navigation/useHeaderNavigation.ts Sticky header, dismissal and mobile scroll state
-    media/SiteImage.tsx           Responsive local photography and fallbacks
-    providers/                   Validated published CMS content
-    sections/PageHero.tsx         Shared page introduction
+    layout/                      PublicPage, BrandLogo, preloader, WhatsApp button
+      header/                    SiteHeader, WebsiteMenu dropdowns/accordions and hook
+      footer/                    SiteFooter and FooterNavigation
+    media/                       Responsive local photography and fallbacks (SiteImage)
+    providers/                   Validated published CMS content (ContentProvider)
+    sections/                    Shared PageHero and Testimonials
   features/
     home/                        Seven-section homepage and Tailwind utility presets
       components/ServiceCard.tsx  Reusable service card with its own Tailwind preset
-    website/                     Shared catalogue page rendering and page lists
-      components/                Content sections, contact details and approved profiles
-    enquiries/
-      EnquirySection.tsx         Shared consultation layout with Tailwind utility presets
-      LeadForm.tsx               Five fixed fields and submission state
-      LeadFormFromQuery.tsx      Validated URL and page context
-      enquiry-config.ts         Service choices, prompts, stored source mapping
-      useLeadForm.ts             Draft state, validation and Firestore submission
-      ThankYou.tsx               Receipt after a successful saved enquiry
-    information/                 Existing privacy notice and custom pages
-    admin/                       Access, dashboard, business settings, shared admin controls
-    blog/                        Article model, validation, editors and reading components
-    about/, services/, pathways/ Legacy reusable components
-  lib/                           Existing CMS schema, Firebase and site config
-    cms/                         Transaction repository, public article reads, preview storage
+    website/                     Shared brief pages, PrivacyPolicy, CustomPage and page lists
+      components/                Content sections, contact details, team and approved profiles
+    enquiries/                   Consultation section, LeadForm, ThankYou and enquiry admin
+      components/                EnquirySection, LeadForm, LeadFormFromQuery, ThankYou
+      hooks/                     useLeadForm state, validation and Firestore submission
+      admin/                     Enquiry list, details, export and follow-up management
+    blog/                        Article model, validation, public reads, editors and reading UI
+      api/                       Server-side published article reader
+      components/                BlogFeed, ArticleView, ArticleContent
+      admin/                     BlogList, BlogEditor, BlockEditor
+    jobs/                        Overseas jobs catalogue, applications, validation and admin
+      api/                       Server-side published job reader
+      hooks/                     usePublishedJobs subscription hook
+      components/                JobsSection, JobCatalogue, JobCard, JobDetails, CountryCards
+      applications/              ApplicationForm, submission and preview store
+      admin/                     JobsManager, JobEditor, ApplicationsManager, ApplicationReview
+    admin/                       Access, dashboard overview, business settings, shared admin controls
+    legacy/                      Isolated views for permanently redirected legacy routes
+  lib/                           CMS repository, Firebase, site config, slug and image helpers
+    cms/                         Transaction repository, REST decoder, preview storage and types
 docs/
   website-content-brief.txt       Original supplied text
   website-implementation.md      Coverage and handover notes

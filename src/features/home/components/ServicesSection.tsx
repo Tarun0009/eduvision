@@ -1,7 +1,7 @@
 import { cx } from "@/lib/class-names";
 import ServiceCard from "./ServiceCard";
 import { homepage } from "@/content/homepage";
-import styles from "../brief-home.styles";
+import styles from "../home.styles";
 
 export default function ServicesSection() {
   return (

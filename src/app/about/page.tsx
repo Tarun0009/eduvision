@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AboutPage from "@/features/about/AboutPage";
+import AboutPage from "@/features/legacy/about/AboutPage";
 
 export const metadata: Metadata = {
   title: "About EduVision | Education, Careers & Digital Marketing",

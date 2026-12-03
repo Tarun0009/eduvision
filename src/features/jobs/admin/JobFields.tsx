@@ -3,7 +3,7 @@ import AdminField from "@/features/admin/components/AdminField";
 import { jobCountries } from "../countries";
 import { employmentTypes, type Job } from "../types";
 import { closingTimestamp } from "../validation";
-import { slugify } from "@/features/blog/types";
+import { slugify } from "@/lib/slug";
 import styles from "@/features/admin/admin.styles";
 export default function JobFields({
   job,

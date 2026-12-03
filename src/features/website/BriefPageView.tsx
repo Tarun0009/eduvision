@@ -2,8 +2,8 @@ import { cx } from "@/lib/class-names";
 import Link from "next/link";
 import PublicPage from "@/components/layout/PublicPage";
 import PageHero from "@/components/sections/PageHero";
-import EnquirySection from "@/features/enquiries/EnquirySection";
-import ThankYou from "@/features/enquiries/ThankYou";
+import EnquirySection from "@/features/enquiries/components/EnquirySection";
+import ThankYou from "@/features/enquiries/components/ThankYou";
 import { pageEnquiryContext } from "@/features/enquiries/enquiry-config";
 import {
   childPages,

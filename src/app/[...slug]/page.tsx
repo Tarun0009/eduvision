@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { websitePages, getWebsitePage } from "@/content/page-catalog";
 import BriefPageView from "@/features/website/BriefPageView";
-import PrivacyPage from "@/features/information/PrivacyPage";
+import PrivacyPage from "@/features/website/PrivacyPage";
 
 type Props = { params: Promise<{ slug: string[] }> };
 

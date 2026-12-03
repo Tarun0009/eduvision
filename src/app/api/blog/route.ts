@@ -1,4 +1,4 @@
-import { listPublicPosts } from "@/lib/cms/public-blog";
+import { listPublicPosts } from "@/features/blog/api/public-blog";
 export async function GET(request: Request) {
   const cursor = new URL(request.url).searchParams.get("cursor") ?? "";
   if (cursor.length > 4000)

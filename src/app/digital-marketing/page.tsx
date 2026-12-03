@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import MarketingFromQuery from "@/features/services/MarketingFromQuery";
-import ServicePage from "@/features/services/ServicePage";
+import MarketingFromQuery from "@/features/legacy/services/MarketingFromQuery";
+import ServicePage from "@/features/legacy/services/ServicePage";
 
 export const metadata: Metadata = {
   title: "Digital Marketing Services | EduVision",

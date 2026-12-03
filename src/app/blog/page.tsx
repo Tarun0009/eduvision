@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import PublicPage from "@/components/layout/PublicPage";
 import PageHero from "@/components/sections/PageHero";
 import { blogTopics, getWebsitePage } from "@/content/page-catalog";
-import { listPublicPosts } from "@/lib/cms/public-blog";
+import { listPublicPosts } from "@/features/blog/api/public-blog";
 import BlogFeed from "@/features/blog/components/BlogFeed";
 import styles from "@/features/blog/blog.styles";
 const page = getWebsitePage("/blog")!;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import DomesticStudyFromQuery from "@/features/services/DomesticStudyFromQuery";
-import ServicePage from "@/features/services/ServicePage";
+import DomesticStudyFromQuery from "@/features/legacy/services/DomesticStudyFromQuery";
+import ServicePage from "@/features/legacy/services/ServicePage";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/domestic-study" },

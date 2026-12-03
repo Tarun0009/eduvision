@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import SiteImage from "@/components/media/SiteImage";
 import { homepage } from "@/content/homepage";
-import styles from "../brief-home.styles";
+import styles from "../home.styles";
 
 export function AboutSection() {
   return (

@@ -1,7 +1,7 @@
 import { cx } from "@/lib/class-names";
 import Link from "next/link";
 import { safeHref } from "@/lib/site-content";
-import styles from "../SiteFooter.styles";
+import styles from "./SiteFooter.styles";
 
 type FooterNavigationProps = {
   title: string;

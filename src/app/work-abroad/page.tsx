@@ -1,7 +1,7 @@
 import { cx } from "@/lib/class-names";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import PathwayPageFromQuery from "@/features/pathways/PathwayPageFromQuery";
+import PathwayPageFromQuery from "@/features/legacy/pathways/PathwayPageFromQuery";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/work-abroad" },

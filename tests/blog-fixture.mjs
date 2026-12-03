@@ -16,7 +16,10 @@ export function moduleUrl(path, replacements = {}) {
     "data:text/javascript;base64," + Buffer.from(source).toString("base64")
   );
 }
-const types = moduleUrl("../src/features/blog/types.ts");
+const slug = moduleUrl("../src/lib/slug.ts");
+const types = moduleUrl("../src/features/blog/types.ts", {
+  "@/lib/slug": slug,
+});
 export const { emptyPost, slugify, validSlug } = await import(types);
 export const { validateBlog, validMediaUrl } = await import(
   moduleUrl("../src/features/blog/validation.ts", { "./types": types })

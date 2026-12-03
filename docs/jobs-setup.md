@@ -41,7 +41,7 @@ Domestic study and digital marketing retain the existing consultation form. Jobs
 | Form, submission and local samples        | `src/features/jobs/applications/`                                  |
 | Vacancy editing and application review    | `src/features/jobs/admin/`                                         |
 | Shared publication transactions           | `src/lib/cms/repository.ts`                                        |
-| Server reads and sitemap                  | `src/lib/cms/public-jobs.ts`, `src/app/sitemap.ts`                 |
+| Server reads and sitemap                  | `src/features/jobs/api/public-jobs.ts`, `src/app/sitemap.ts`       |
 | Access rules and indexes                  | `firestore.rules`, `storage.rules`, `firestore.indexes.json`       |
 
 ## Verification and reference

@@ -313,5 +313,36 @@ const styles = {
     "u-features-website-website-receipt",
     "[&.u-features-website-website-receipt]:[max-width:800px]",
   ].join(" "),
+  teamSection: [
+    "u-features-website-team-section",
+    "[&.u-features-website-team-section]:py-20",
+    "[&.u-features-website-team-section]:[scroll-margin-top:110px]",
+    "max-[800px]:[&.u-features-website-team-section]:py-16",
+  ].join(" "),
+  team: [
+    "u-features-website-team-grid",
+    "[&.u-features-website-team-grid]:grid",
+    "[&.u-features-website-team-grid]:[grid-template-columns:repeat(3,_minmax(0,_1fr))]",
+    "[&.u-features-website-team-grid]:gap-8",
+    "[&.u-features-website-team-grid_article]:min-w-0",
+    "[&.u-features-website-team-grid_img]:w-full",
+    "[&.u-features-website-team-grid_img]:[height:300px]",
+    "[&.u-features-website-team-grid_img]:object-cover",
+    "[&.u-features-website-team-grid_img]:[border-radius:8px]",
+    "[&.u-features-website-team-grid_article_>_div]:pt-6",
+    "max-[800px]:[&.u-features-website-team-grid]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]",
+    "max-[600px]:[&.u-features-website-team-grid]:[grid-template-columns:1fr]",
+  ].join(" "),
+  teamRole: [
+    "u-features-website-team-role",
+    "[&.u-features-website-team-role]:[color:#08676b]",
+    "[&.u-features-website-team-role]:font-semibold",
+  ].join(" "),
+  teamCredentials: [
+    "u-features-website-team-credentials",
+    "[&.u-features-website-team-credentials]:[border-top:1px_solid_#d6e3e6]",
+    "[&.u-features-website-team-credentials]:pt-4",
+    "[&.u-features-website-team-credentials]:[font-size:.875rem]",
+  ].join(" "),
 } as const;
 export default styles;

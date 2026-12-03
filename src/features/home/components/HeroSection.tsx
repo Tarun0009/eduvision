@@ -2,7 +2,7 @@ import { cx } from "@/lib/class-names";
 import SiteImage from "@/components/media/SiteImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { companyName, homepage } from "@/content/homepage";
-import styles from "../brief-home.styles";
+import styles from "../home.styles";
 
 export default function HeroSection() {
   const { hero } = homepage;

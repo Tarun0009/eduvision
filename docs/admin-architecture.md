@@ -5,7 +5,7 @@
 | Access and shell    | Claim checks, sign-in/reset, workspace navigation, preview mode        | `src/features/admin/auth/`, `AdminProvider.tsx`, `OverviewPage.tsx`   |
 | Enquiries           | Read-only visitor details, follow-up editor, pagination, CSV           | `src/features/enquiries/admin/`                                       |
 | Blog management     | List, article editor, typed blocks, publish validation                 | `src/features/blog/admin/`, `types.ts`, `validation.ts`               |
-| Public blog         | Article cards, reading layout, metadata and published feed             | `src/features/blog/components/`, `src/app/blog/`, `src/app/api/blog/` |
+| Public blog         | Article cards, reading layout, metadata and published feed             | `src/features/blog/{components,api}/`, `src/app/blog/`, `src/app/api/blog/` |
 | Business settings   | Contact/social, team and testimonials                                  | `src/features/admin/settings/`                                        |
 | Persistence         | Transactions, revision conflicts, public reads, isolated preview store | `src/lib/cms/`                                                        |
 | Shared controls     | Buttons, labelled fields, upload processing, unsaved changes           | `src/components/ui/`, `src/features/admin/components/`, `hooks/`      |

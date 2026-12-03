@@ -1,8 +1,8 @@
 "use client";
 
 import { cx } from "@/lib/class-names";
-import SiteHeader from "@/components/layout/SiteHeader";
-import SiteFooter from "@/components/layout/SiteFooter";
+import SiteHeader from "@/components/layout/header/SiteHeader";
+import SiteFooter from "@/components/layout/footer/SiteFooter";
 import HeroSection from "./components/HeroSection";
 import ServicesSection from "./components/ServicesSection";
 import {
@@ -12,7 +12,7 @@ import {
   OutreachSection,
   FinalSection,
 } from "./components/BriefHomeSections";
-import styles from "./brief-home.styles";
+import styles from "./home.styles";
 import JobsSection from "@/features/jobs/components/JobsSection";
 
 export default function HomePage({ preview = false }: { preview?: boolean }) {

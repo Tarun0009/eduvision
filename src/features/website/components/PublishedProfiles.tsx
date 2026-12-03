@@ -1,7 +1,7 @@
 "use client";
 
 import { cx } from "@/lib/class-names";
-import TeamSection from "@/features/about/components/TeamSection";
+import TeamSection from "./TeamSection";
 import Testimonials from "@/components/sections/Testimonials";
 import { useSiteContent } from "@/components/providers/ContentProvider";
 import styles from "../website.styles";

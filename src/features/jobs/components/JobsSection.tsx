@@ -2,7 +2,7 @@
 
 import { cx } from "@/lib/class-names";
 import { ButtonLink } from "@/components/ui/Button";
-import { usePublishedJobs } from "../usePublishedJobs";
+import { usePublishedJobs } from "../hooks/usePublishedJobs";
 import CountryCards from "./CountryCards";
 import JobCard from "./JobCard";
 import styles from "../jobs.styles";

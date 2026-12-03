@@ -52,16 +52,7 @@ export function emptyPost(): BlogContent {
     blocks: [{ id: "introduction", type: "paragraph", text: "" }],
   };
 }
-export function slugify(value: string) {
-  return value
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 100)
-    .replace(/-+$/, "");
-}
+export { slugify } from "@/lib/slug";
 export function validSlug(value: string) {
   return (
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) &&

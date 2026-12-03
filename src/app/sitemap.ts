@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site-config";
 import { websitePages } from "@/content/page-catalog";
-import { listPublicPosts } from "@/lib/cms/public-blog";
+import { listPublicPosts } from "@/features/blog/api/public-blog";
 import { connection } from "next/server";
 import { jobCountries } from "@/features/jobs/countries";
-import { listPublicJobs } from "@/lib/cms/public-jobs";
+import { listPublicJobs } from "@/features/jobs/api/public-jobs";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();

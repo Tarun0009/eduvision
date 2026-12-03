@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import PublicPage from "@/components/layout/PublicPage";
 import PageHero from "@/components/sections/PageHero";
-import { getPublicJob, publicJobsConfigured } from "@/lib/cms/public-jobs";
+import { getPublicJob, publicJobsConfigured } from "@/features/jobs/api/public-jobs";
 import { jobCountry } from "@/features/jobs/countries";
 import { isJobOpen } from "@/features/jobs/types";
 import JobDetails from "@/features/jobs/components/JobDetails";

@@ -1,6 +1,6 @@
 import { cx } from "@/lib/class-names";
 import { Suspense } from "react";
-import CustomPage from "@/features/information/CustomPage";
+import CustomPage from "@/features/website/CustomPage";
 
 export default function Page() {
   return (
