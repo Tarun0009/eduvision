@@ -1,5 +1,4 @@
 "use client";
-
 import { cx } from "@/lib/class-names";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -20,8 +19,11 @@ import { useAdmin } from "@/features/admin/AdminProvider";
 import AdminHeading from "@/features/admin/components/AdminHeading";
 import { jobCountry } from "../countries";
 import { isJobOpen, type Job } from "../types";
-import styles from "@/features/admin/admin.styles";
-type Row = { id: string; job: Job; published: Job | null };
+type Row = {
+  id: string;
+  job: Job;
+  published: Job | null;
+};
 export default function JobsManager() {
   const { demo } = useAdmin(),
     [rows, setRows] = useState<Row[]>([]),
@@ -65,7 +67,8 @@ export default function JobsManager() {
               job: d.data().content as Job,
               published:
                 ((await getDoc(doc(database, "jobs", d.id))).data()?.content as
-                  Job | undefined) ?? null,
+                  | Job
+                  | undefined) ?? null,
             })),
           );
           if (active && version === generation) {
@@ -108,8 +111,27 @@ export default function JobsManager() {
         description="Publish verified vacancies, feature roles on the homepage and close applications when a role is filled."
         actions={<ButtonLink href="/admin/jobs/new">New vacancy</ButtonLink>}
       />
-      <section className={cx(styles.card)}>
-        <div className={cx(styles.field)}>
+      <section
+        className={cx(
+          "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+          "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+          "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+          "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+          "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+          "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+          "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+          "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+          "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+        )}
+      >
+        <div
+          className={cx(
+            "u-features-admin-admin-field [&.u-features-admin-admin-field]:grid",
+            "[&.u-features-admin-admin-field]:[align-content:start] [&.u-features-admin-admin-field]:gap-2",
+            "[&.u-features-admin-admin-field]:min-w-0 [&.u-features-admin-admin-field_label]:[font-size:0.875rem]",
+            "[&.u-features-admin-admin-field_label]:font-semibold",
+          )}
+        >
           <label htmlFor="vacancy-search">Search loaded vacancies</label>
           <input
             id="vacancy-search"
@@ -119,15 +141,48 @@ export default function JobsManager() {
           />
         </div>
         {error && (
-          <p role="alert" className={cx(styles.error)}>
+          <p
+            role="alert"
+            className={cx(
+              "u-features-admin-admin-error [&.u-features-admin-admin-error]:[padding:14px_18px]",
+              "[&.u-features-admin-admin-error]:[border-radius:10px] [&.u-features-admin-admin-error]:[margin-bottom:22px]",
+              "[&.u-features-admin-admin-error]:[font-size:0.9375rem] [&.u-features-admin-admin-error]:[line-height:1.65]",
+              "[&.u-features-admin-admin-error]:[background:#fff0ed] [&.u-features-admin-admin-error]:[color:#8b3027]",
+              "[&.u-features-admin-admin-error]:[border:1px_solid_#e8c4bd]",
+            )}
+          >
             {error}
           </p>
         )}
         {loading ? (
           <p role="status">Loading vacancies…</p>
         ) : visible.length ? (
-          <div className={cx(styles.tableWrap)}>
-            <table className={cx(styles.table)}>
+          <div
+            className={cx(
+              "u-features-admin-admin-tableWrap [&.u-features-admin-admin-tableWrap]:overflow-x-auto",
+              "[&.u-features-admin-admin-tableWrap]:[border:1px_solid_var(--admin-line)]",
+              "[&.u-features-admin-admin-tableWrap]:[border-radius:12px]",
+            )}
+          >
+            <table
+              className={cx(
+                "u-features-admin-admin-table [&.u-features-admin-admin-table_small]:block",
+                "[&.u-features-admin-admin-table_small]:[color:#536c73] [&.u-features-admin-admin-table_small]:[margin-top:6px]",
+                "[&.u-features-admin-admin-table]:w-full [&.u-features-admin-admin-table]:[border-collapse:collapse]",
+                "[&.u-features-admin-admin-table]:text-left [&.u-features-admin-admin-table]:[font-size:0.9375rem]",
+                "[&.u-features-admin-admin-table_th]:[background:var(--paper)]",
+                "[&.u-features-admin-admin-table_th]:[font-size:0.875rem] [&.u-features-admin-admin-table_th]:font-semibold",
+                "[&.u-features-admin-admin-table_th]:p-4",
+                "[&.u-features-admin-admin-table_th]:[border-bottom:1px_solid_var(--admin-line)]",
+                "[&.u-features-admin-admin-table_th]:[vertical-align:top] [&.u-features-admin-admin-table_td]:p-4",
+                "[&.u-features-admin-admin-table_td]:[border-bottom:1px_solid_var(--admin-line)]",
+                "[&.u-features-admin-admin-table_td]:[vertical-align:top]",
+                "[&.u-features-admin-admin-table_tr:last-child_td]:[border-bottom:0]",
+                "[&.u-features-admin-admin-table_td]:[min-width:110px] [&.u-features-admin-admin-table_td]:[max-width:320px]",
+                "[&.u-features-admin-admin-table_td]:[overflow-wrap:anywhere] [&.u-features-admin-admin-table_a]:[color:#08676b]",
+                "[&.u-features-admin-admin-table_a]:underline [&.u-features-admin-admin-table_a]:[text-underline-offset:4px]",
+              )}
+            >
               <thead>
                 <tr>
                   <th>Vacancy</th>

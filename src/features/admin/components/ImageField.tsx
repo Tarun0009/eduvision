@@ -1,12 +1,10 @@
 "use client";
-
 import { cx } from "@/lib/class-names";
 import { useId, useState } from "react";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage } from "@/lib/firebase";
 import { useAdmin } from "../AdminProvider";
 import AdminField from "./AdminField";
-import styles from "../admin.styles";
 async function optimise(file: File) {
   if (
     !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
@@ -52,7 +50,14 @@ export default function ImageField({
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   return (
-    <div className={cx(styles.field)}>
+    <div
+      className={cx(
+        "u-features-admin-admin-field [&.u-features-admin-admin-field]:grid",
+        "[&.u-features-admin-admin-field]:[align-content:start] [&.u-features-admin-admin-field]:gap-2",
+        "[&.u-features-admin-admin-field]:min-w-0 [&.u-features-admin-admin-field_label]:[font-size:0.875rem]",
+        "[&.u-features-admin-admin-field_label]:font-semibold",
+      )}
+    >
       <AdminField
         label="Image URL"
         value={value}
@@ -98,7 +103,13 @@ export default function ImageField({
           }
         }}
       />
-      <p className={cx(styles.help)}>
+      <p
+        className={cx(
+          "u-features-admin-admin-help [&.u-features-admin-admin-help]:[font-size:0.875rem]",
+          "[&.u-features-admin-admin-help]:[color:#536c73] [&.u-features-admin-admin-help]:[line-height:1.6]",
+          "[&.u-features-admin-admin-help]:m-0",
+        )}
+      >
         {busy
           ? "Optimising and uploading…"
           : demo
@@ -106,7 +117,16 @@ export default function ImageField({
             : "JPEG, PNG or WebP, up to 5 MB. Uploads are optimised to WebP."}
       </p>
       {error && (
-        <p role="alert" className={cx(styles.error)}>
+        <p
+          role="alert"
+          className={cx(
+            "u-features-admin-admin-error [&.u-features-admin-admin-error]:[padding:14px_18px]",
+            "[&.u-features-admin-admin-error]:[border-radius:10px] [&.u-features-admin-admin-error]:[margin-bottom:22px]",
+            "[&.u-features-admin-admin-error]:[font-size:0.9375rem] [&.u-features-admin-admin-error]:[line-height:1.65]",
+            "[&.u-features-admin-admin-error]:[background:#fff0ed] [&.u-features-admin-admin-error]:[color:#8b3027]",
+            "[&.u-features-admin-admin-error]:[border:1px_solid_#e8c4bd]",
+          )}
+        >
           {error}
         </p>
       )}

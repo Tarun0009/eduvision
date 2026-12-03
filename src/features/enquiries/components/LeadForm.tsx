@@ -1,5 +1,4 @@
 "use client";
-
 import { cx } from "@/lib/class-names";
 import { useId } from "react";
 import { firebaseConfigured } from "@/lib/firebase";
@@ -8,7 +7,6 @@ import FormField from "@/components/ui/FormField";
 import { useLeadForm } from "../hooks/useLeadForm";
 import type { LeadContext } from "../types";
 export type { LeadContext } from "../types";
-
 export default function LeadForm({ context }: { context?: LeadContext }) {
   const formId = useId();
   const {
@@ -24,14 +22,21 @@ export default function LeadForm({ context }: { context?: LeadContext }) {
     selectGoal,
     requirementsPlaceholder,
   } = useLeadForm(context);
-
   return (
     <form
-      className={cx("lead-form")}
+      className={cx(
+        "ui-lead-form grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] gap-3",
+        "[&_.ui-enquiry-submit]:[grid-column:1_/_-1] [&_.ui-enquiry-submit]:w-full",
+      )}
       onSubmit={handleSubmit}
       aria-busy={submitting}
     >
-      <div className={cx("form-honeypot")} aria-hidden="true">
+      <div
+        className={cx(
+          "ui-form-honeypot absolute [left:-10000px] [width:1px] [height:1px] overflow-hidden",
+        )}
+        aria-hidden="true"
+      >
         <label htmlFor={`${formId}-website`}>Leave this field empty</label>
         <input
           id={`${formId}-website`}
@@ -112,21 +117,35 @@ export default function LeadForm({ context }: { context?: LeadContext }) {
       <input type="hidden" name="interest" value={goal ? interest : ""} />
       <input type="hidden" name="section" value={section} />
       {!firebaseConfigured && (
-        <p className={cx("form-feedback form-offline")} role="status">
+        <p
+          className={cx(
+            "ui-form-feedback [grid-column:1_/_-1] p-4 [border-radius:6px] [font-size:.9375rem] [background:#edf5ff]",
+            "[color:var(--ink)] [&_a]:underline [&.ui-error]:[background:#fff0ed] [&.ui-error]:[color:#8a3025]",
+            "[&.ui-error]:[border:1px_solid_#eac8bf] [&.ui-success]:[background:#ecf5e8] [&.ui-success]:[color:#21572e]",
+            "[&.ui-success]:[border:1px_solid_#c3dbbb] ui-form-offline",
+          )}
+          role="status"
+        >
           Online form unavailable.{" "}
           <a href={`mailto:${content.brand.email}`}>Email us</a>.
         </p>
       )}
       {feedback && (
         <p
-          className={cx(`form-feedback ${feedback.type}`)}
+          className={cx(
+            "ui-form-feedback [grid-column:1_/_-1] p-4 [border-radius:6px] [font-size:.9375rem] [background:#edf5ff]",
+            "[color:var(--ink)] [&_a]:underline [&.ui-error]:[background:#fff0ed] [&.ui-error]:[color:#8a3025]",
+            "[&.ui-error]:[border:1px_solid_#eac8bf] [&.ui-success]:[background:#ecf5e8] [&.ui-success]:[color:#21572e]",
+            "[&.ui-success]:[border:1px_solid_#c3dbbb]",
+            feedback.type === "error" ? "ui-error" : "ui-success",
+          )}
           role={feedback.type === "error" ? "alert" : "status"}
         >
           {feedback.text}
         </p>
       )}
       <Button
-        className={cx("enquiry-submit")}
+        className={cx("ui-enquiry-submit")}
         type="submit"
         disabled={submitting || !firebaseConfigured}
       >

@@ -4,7 +4,6 @@ import { jobCountries } from "../countries";
 import { employmentTypes, type Job } from "../types";
 import { closingTimestamp } from "../validation";
 import { slugify } from "@/lib/slug";
-import styles from "@/features/admin/admin.styles";
 export default function JobFields({
   job,
   onChange,
@@ -18,9 +17,27 @@ export default function JobFields({
     onChange({ ...job, [key]: value });
   return (
     <>
-      <section className={cx(styles.card)}>
+      <section
+        className={cx(
+          "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+          "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+          "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+          "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+          "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+          "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+          "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+          "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+          "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+        )}
+      >
         <h2>Vacancy details</h2>
-        <div className={cx(styles.grid)}>
+        <div
+          className={cx(
+            "u-features-admin-admin-grid [&.u-features-admin-admin-grid]:grid",
+            "[&.u-features-admin-admin-grid]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]",
+            "[&.u-features-admin-admin-grid]:gap-5 max-[550px]:[&.u-features-admin-admin-grid]:[grid-template-columns:1fr]",
+          )}
+        >
           <AdminField
             label="Job title"
             value={job.title}
@@ -49,7 +66,14 @@ export default function JobFields({
             maxLength={140}
             onChange={(value) => change("employer", value)}
           />
-          <div className={cx(styles.field)}>
+          <div
+            className={cx(
+              "u-features-admin-admin-field [&.u-features-admin-admin-field]:grid",
+              "[&.u-features-admin-admin-field]:[align-content:start] [&.u-features-admin-admin-field]:gap-2",
+              "[&.u-features-admin-admin-field]:min-w-0 [&.u-features-admin-admin-field_label]:[font-size:0.875rem]",
+              "[&.u-features-admin-admin-field_label]:font-semibold",
+            )}
+          >
             <label htmlFor="job-country">Country</label>
             <select
               id="job-country"
@@ -69,7 +93,14 @@ export default function JobFields({
             maxLength={100}
             onChange={(value) => change("city", value)}
           />
-          <div className={cx(styles.field)}>
+          <div
+            className={cx(
+              "u-features-admin-admin-field [&.u-features-admin-admin-field]:grid",
+              "[&.u-features-admin-admin-field]:[align-content:start] [&.u-features-admin-admin-field]:gap-2",
+              "[&.u-features-admin-admin-field]:min-w-0 [&.u-features-admin-admin-field_label]:[font-size:0.875rem]",
+              "[&.u-features-admin-admin-field_label]:font-semibold",
+            )}
+          >
             <label htmlFor="job-employment">Employment type</label>
             <select
               id="job-employment"
@@ -111,7 +142,19 @@ export default function JobFields({
           />
         </div>
       </section>
-      <section className={cx(styles.card)}>
+      <section
+        className={cx(
+          "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+          "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+          "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+          "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+          "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+          "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+          "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+          "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+          "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+        )}
+      >
         <h2>Role information</h2>
         {(
           [
@@ -131,9 +174,27 @@ export default function JobFields({
           />
         ))}
       </section>
-      <section className={cx(styles.card)}>
+      <section
+        className={cx(
+          "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+          "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+          "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+          "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+          "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+          "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+          "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+          "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+          "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+        )}
+      >
         <h2>Publication settings</h2>
-        <label className={cx(styles.check)}>
+        <label
+          className={cx(
+            "u-features-admin-admin-check [&.u-features-admin-admin-check]:flex",
+            "[&.u-features-admin-admin-check]:items-center [&.u-features-admin-admin-check]:[gap:10px]",
+            "[&.u-features-admin-admin-check]:[font-size:0.9375rem] [&.u-features-admin-admin-check]:py-3",
+          )}
+        >
           <input
             type="checkbox"
             checked={job.featured}
@@ -141,7 +202,13 @@ export default function JobFields({
           />
           Feature this vacancy on the homepage
         </label>
-        <label className={cx(styles.check)}>
+        <label
+          className={cx(
+            "u-features-admin-admin-check [&.u-features-admin-admin-check]:flex",
+            "[&.u-features-admin-admin-check]:items-center [&.u-features-admin-admin-check]:[gap:10px]",
+            "[&.u-features-admin-admin-check]:[font-size:0.9375rem] [&.u-features-admin-admin-check]:py-3",
+          )}
+        >
           <input
             type="checkbox"
             checked={job.confirmed}
@@ -150,7 +217,13 @@ export default function JobFields({
           I have checked these vacancy details and have permission to publish
           them.
         </label>
-        <p className={cx(styles.help)}>
+        <p
+          className={cx(
+            "u-features-admin-admin-help [&.u-features-admin-admin-help]:[font-size:0.875rem]",
+            "[&.u-features-admin-admin-help]:[color:#536c73] [&.u-features-admin-admin-help]:[line-height:1.6]",
+            "[&.u-features-admin-admin-help]:m-0",
+          )}
+        >
           Country photography is illustrative. Only publish accurate employer
           information and terms.
         </p>

@@ -3,7 +3,6 @@ import type { SiteContent } from "@/lib/site-content";
 import { Button } from "@/components/ui/Button";
 import AdminField from "../components/AdminField";
 import ImageField from "../components/ImageField";
-import styles from "../admin.styles";
 type Props = {
   content: SiteContent;
   onChange: (content: SiteContent) => void;
@@ -20,16 +19,49 @@ export function TeamSettings({ content, onChange, onBusy }: Props) {
       },
     });
   return (
-    <section className={cx(styles.card)}>
+    <section
+      className={cx(
+        "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+        "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+        "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+        "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+        "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+        "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+        "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+        "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+        "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+      )}
+    >
       <h2>Team profiles</h2>
-      <p className={cx(styles.help)}>
+      <p
+        className={cx(
+          "u-features-admin-admin-help [&.u-features-admin-admin-help]:[font-size:0.875rem]",
+          "[&.u-features-admin-admin-help]:[color:#536c73] [&.u-features-admin-admin-help]:[line-height:1.6]",
+          "[&.u-features-admin-admin-help]:m-0",
+        )}
+      >
         Visible profiles appear on Our Team. Add accurate names, roles and
         biographies before publishing.
       </p>
       {items.map((person, i) => (
-        <div className={cx(styles.record)} key={i}>
+        <div
+          className={cx(
+            "u-features-admin-admin-record [&.u-features-admin-admin-record_>_.u-features-admin-admin-field]:mb-5",
+            "[&.u-features-admin-admin-record_>_.u-features-admin-admin-grid]:mb-5",
+            "[&.u-features-admin-admin-record]:[border:1px_solid_var(--admin-line)]",
+            "[&.u-features-admin-admin-record]:[border-radius:12px] [&.u-features-admin-admin-record]:[padding:22px]",
+            "[&.u-features-admin-admin-record]:mb-5 max-[550px]:[&.u-features-admin-admin-record]:[padding:18px]",
+          )}
+          key={i}
+        >
           <h3>Profile {i + 1}</h3>
-          <div className={cx(styles.grid)}>
+          <div
+            className={cx(
+              "u-features-admin-admin-grid [&.u-features-admin-admin-grid]:grid",
+              "[&.u-features-admin-admin-grid]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]",
+              "[&.u-features-admin-admin-grid]:gap-5 max-[550px]:[&.u-features-admin-admin-grid]:[grid-template-columns:1fr]",
+            )}
+          >
             {(
               [
                 ["name", "Full name"],
@@ -58,8 +90,22 @@ export function TeamSettings({ content, onChange, onBusy }: Props) {
             value={person.imageAlt}
             onChange={(value) => update(i, "imageAlt", value)}
           />
-          <div className={cx(styles.recordHeader)}>
-            <label className={cx(styles.check)}>
+          <div
+            className={cx(
+              "u-features-admin-admin-recordHeader [&.u-features-admin-admin-recordHeader]:flex",
+              "[&.u-features-admin-admin-recordHeader]:justify-between [&.u-features-admin-admin-recordHeader]:[gap:18px]",
+              "[&.u-features-admin-admin-recordHeader]:items-center",
+              "[&.u-features-admin-admin-recordHeader]:[margin-bottom:18px] [&.u-features-admin-admin-recordHeader_h3]:m-0",
+              "max-[550px]:[&.u-features-admin-admin-recordHeader]:flex-wrap",
+            )}
+          >
+            <label
+              className={cx(
+                "u-features-admin-admin-check [&.u-features-admin-admin-check]:flex",
+                "[&.u-features-admin-admin-check]:items-center [&.u-features-admin-admin-check]:[gap:10px]",
+                "[&.u-features-admin-admin-check]:[font-size:0.9375rem] [&.u-features-admin-admin-check]:py-3",
+              )}
+            >
               <input
                 type="checkbox"
                 checked={person.visible}
@@ -69,7 +115,13 @@ export function TeamSettings({ content, onChange, onBusy }: Props) {
             </label>
             <button
               type="button"
-              className={cx(styles.linkButton)}
+              className={cx(
+                "u-features-admin-admin-linkButton [&.u-features-admin-admin-linkButton]:[border:0]",
+                "[&.u-features-admin-admin-linkButton]:[background:none] [&.u-features-admin-admin-linkButton]:[color:#08676b]",
+                "[&.u-features-admin-admin-linkButton]:underline",
+                "[&.u-features-admin-admin-linkButton]:[text-underline-offset:4px]",
+                "[&.u-features-admin-admin-linkButton]:[min-height:44px] [&.u-features-admin-admin-linkButton]:[padding:8px_0]",
+              )}
               onClick={() =>
                 onChange({
                   ...content,
@@ -125,15 +177,48 @@ export function TestimonialSettings({ content, onChange, onBusy }: Props) {
       },
     });
   return (
-    <section className={cx(styles.card)}>
+    <section
+      className={cx(
+        "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+        "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+        "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+        "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+        "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+        "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+        "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+        "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+        "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+      )}
+    >
       <h2>Testimonials</h2>
-      <p className={cx(styles.help)}>
+      <p
+        className={cx(
+          "u-features-admin-admin-help [&.u-features-admin-admin-help]:[font-size:0.875rem]",
+          "[&.u-features-admin-admin-help]:[color:#536c73] [&.u-features-admin-admin-help]:[line-height:1.6]",
+          "[&.u-features-admin-admin-help]:m-0",
+        )}
+      >
         Only publish genuine experiences with permission from the person quoted.
       </p>
       {items.map((person, i) => (
-        <div className={cx(styles.record)} key={i}>
+        <div
+          className={cx(
+            "u-features-admin-admin-record [&.u-features-admin-admin-record_>_.u-features-admin-admin-field]:mb-5",
+            "[&.u-features-admin-admin-record_>_.u-features-admin-admin-grid]:mb-5",
+            "[&.u-features-admin-admin-record]:[border:1px_solid_var(--admin-line)]",
+            "[&.u-features-admin-admin-record]:[border-radius:12px] [&.u-features-admin-admin-record]:[padding:22px]",
+            "[&.u-features-admin-admin-record]:mb-5 max-[550px]:[&.u-features-admin-admin-record]:[padding:18px]",
+          )}
+          key={i}
+        >
           <h3>Testimonial {i + 1}</h3>
-          <div className={cx(styles.grid)}>
+          <div
+            className={cx(
+              "u-features-admin-admin-grid [&.u-features-admin-admin-grid]:grid",
+              "[&.u-features-admin-admin-grid]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]",
+              "[&.u-features-admin-admin-grid]:gap-5 max-[550px]:[&.u-features-admin-admin-grid]:[grid-template-columns:1fr]",
+            )}
+          >
             {(
               [
                 ["name", "Full name"],
@@ -162,7 +247,13 @@ export function TestimonialSettings({ content, onChange, onBusy }: Props) {
             value={person.imageAlt}
             onChange={(value) => update(i, "imageAlt", value)}
           />
-          <label className={cx(styles.check)}>
+          <label
+            className={cx(
+              "u-features-admin-admin-check [&.u-features-admin-admin-check]:flex",
+              "[&.u-features-admin-admin-check]:items-center [&.u-features-admin-admin-check]:[gap:10px]",
+              "[&.u-features-admin-admin-check]:[font-size:0.9375rem] [&.u-features-admin-admin-check]:py-3",
+            )}
+          >
             <input
               type="checkbox"
               checked={person.consentConfirmed}
@@ -170,8 +261,22 @@ export function TestimonialSettings({ content, onChange, onBusy }: Props) {
             />
             Permission to publish has been confirmed
           </label>
-          <div className={cx(styles.recordHeader)}>
-            <label className={cx(styles.check)}>
+          <div
+            className={cx(
+              "u-features-admin-admin-recordHeader [&.u-features-admin-admin-recordHeader]:flex",
+              "[&.u-features-admin-admin-recordHeader]:justify-between [&.u-features-admin-admin-recordHeader]:[gap:18px]",
+              "[&.u-features-admin-admin-recordHeader]:items-center",
+              "[&.u-features-admin-admin-recordHeader]:[margin-bottom:18px] [&.u-features-admin-admin-recordHeader_h3]:m-0",
+              "max-[550px]:[&.u-features-admin-admin-recordHeader]:flex-wrap",
+            )}
+          >
+            <label
+              className={cx(
+                "u-features-admin-admin-check [&.u-features-admin-admin-check]:flex",
+                "[&.u-features-admin-admin-check]:items-center [&.u-features-admin-admin-check]:[gap:10px]",
+                "[&.u-features-admin-admin-check]:[font-size:0.9375rem] [&.u-features-admin-admin-check]:py-3",
+              )}
+            >
               <input
                 type="checkbox"
                 checked={person.visible}
@@ -181,7 +286,13 @@ export function TestimonialSettings({ content, onChange, onBusy }: Props) {
             </label>
             <button
               type="button"
-              className={cx(styles.linkButton)}
+              className={cx(
+                "u-features-admin-admin-linkButton [&.u-features-admin-admin-linkButton]:[border:0]",
+                "[&.u-features-admin-admin-linkButton]:[background:none] [&.u-features-admin-admin-linkButton]:[color:#08676b]",
+                "[&.u-features-admin-admin-linkButton]:underline",
+                "[&.u-features-admin-admin-linkButton]:[text-underline-offset:4px]",
+                "[&.u-features-admin-admin-linkButton]:[min-height:44px] [&.u-features-admin-admin-linkButton]:[padding:8px_0]",
+              )}
               onClick={() =>
                 onChange({
                   ...content,

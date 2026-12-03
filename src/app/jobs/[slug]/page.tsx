@@ -3,12 +3,19 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import PublicPage from "@/components/layout/PublicPage";
 import PageHero from "@/components/sections/PageHero";
-import { getPublicJob, publicJobsConfigured } from "@/features/jobs/api/public-jobs";
+import {
+  getPublicJob,
+  publicJobsConfigured,
+} from "@/features/jobs/api/public-jobs";
 import { jobCountry } from "@/features/jobs/countries";
 import { isJobOpen } from "@/features/jobs/types";
 import JobDetails from "@/features/jobs/components/JobDetails";
 import ApplicationForm from "@/features/jobs/applications/ApplicationForm";
-type Props = { params: Promise<{ slug: string }> };
+type Props = {
+  params: Promise<{
+    slug: string;
+  }>;
+};
 export async function generateMetadata({ params }: Props) {
   const job = await getPublicJob((await params).slug);
   return job
@@ -41,7 +48,11 @@ export default async function Page({ params }: Props) {
           { label: country.name, href: "/jobs/country/" + country.slug },
         ]}
       />
-      <div className={cx("container")}>
+      <div
+        className={cx(
+          "ui-container [width:min(1184px,_calc(100%_-_64px))] mx-auto max-[800px]:[width:calc(100%_-_40px)]",
+        )}
+      >
         <JobDetails job={job} />
         {isJobOpen(job) && (
           <ApplicationForm job={job} preview={!publicJobsConfigured} />

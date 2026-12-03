@@ -2,7 +2,6 @@ import { cx } from "@/lib/class-names";
 import Link from "next/link";
 import { jobCountry } from "../countries";
 import type { Job } from "../types";
-
 export default function JobCard({
   job,
   preview = false,
@@ -16,7 +15,11 @@ export default function JobCard({
   return (
     <article
       className={cx(
-        "group relative flex min-h-[260px] min-w-0 flex-col gap-5 rounded-[20px] border border-[#d8e4e2] bg-white p-6 shadow-[0_3px_14px_#12364205] transition-[translate,border-color,box-shadow] duration-300 ease-out focus-within:border-[#438e84] focus-within:shadow-[0_18px_40px_-12px_#12364230] motion-safe:hover:-translate-y-1.5 hover:border-[#438e84] hover:shadow-[0_18px_40px_-12px_#12364230] motion-reduce:transition-none sm:min-h-[280px] sm:p-7",
+        "group relative flex min-h-[260px] min-w-0 flex-col gap-5 rounded-[20px] border border-[#d8e4e2] bg-white p-6",
+        "shadow-[0_3px_14px_#12364205] transition-[translate,border-color,box-shadow] duration-300 ease-out",
+        "focus-within:border-[#438e84] focus-within:shadow-[0_18px_40px_-12px_#12364230]",
+        "motion-safe:hover:-translate-y-1.5 hover:border-[#438e84] hover:shadow-[0_18px_40px_-12px_#12364230]",
+        "motion-reduce:transition-none sm:min-h-[280px] sm:p-7",
       )}
     >
       <div className={cx("flex items-start justify-between gap-5")}>
@@ -26,7 +29,9 @@ export default function JobCard({
           </p>
           <h3
             className={cx(
-              "m-0 text-[1.375rem] leading-snug font-semibold tracking-[-0.025em] text-[#123158] transition-colors duration-300 group-hover:text-[#08676b] group-focus-within:text-[#08676b] [overflow-wrap:anywhere] motion-reduce:transition-none",
+              "m-0 text-[1.375rem] leading-snug font-semibold tracking-[-0.025em] text-[#123158] transition-colors",
+              "duration-300 group-hover:text-[#08676b] group-focus-within:text-[#08676b] [overflow-wrap:anywhere]",
+              "motion-reduce:transition-none",
             )}
           >
             {preview ? (
@@ -34,7 +39,8 @@ export default function JobCard({
             ) : (
               <Link
                 className={cx(
-                  "after:absolute after:inset-0 after:rounded-[20px] after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[#08676b]",
+                  "after:absolute after:inset-0 after:rounded-[20px] after:content-[''] focus-visible:outline-none",
+                  "focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[#08676b]",
                 )}
                 href={"/jobs/" + job.slug}
               >
@@ -51,7 +57,8 @@ export default function JobCard({
           >
             <img
               className={cx(
-                "size-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-110 motion-safe:group-focus-within:scale-110 motion-reduce:transition-none",
+                "size-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-110",
+                "motion-safe:group-focus-within:scale-110 motion-reduce:transition-none",
               )}
               src={country.image.src}
               alt=""
@@ -85,7 +92,8 @@ export default function JobCard({
       </div>
       <div
         className={cx(
-          "mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[#e3eae7] pt-5 transition-colors duration-300 group-hover:border-[#bfd8d1] motion-reduce:transition-none",
+          "mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[#e3eae7] pt-5 transition-colors",
+          "duration-300 group-hover:border-[#bfd8d1] motion-reduce:transition-none",
         )}
       >
         {job.salary && (

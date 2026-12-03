@@ -1,5 +1,4 @@
 "use client";
-
 import { cx } from "@/lib/class-names";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -20,7 +19,6 @@ import {
 import { validateBlog } from "../validation";
 import ArticleView from "../components/ArticleView";
 import BlockEditor from "./BlockEditor";
-import styles from "@/features/admin/admin.styles";
 export default function BlogEditor({ slug }: { slug?: string }) {
   const { demo, setDirty, confirmLeave } = useAdmin(),
     router = useRouter();
@@ -167,12 +165,30 @@ export default function BlogEditor({ slug }: { slug?: string }) {
         }
       />
       {error && (
-        <p role="alert" className={cx(styles.error)}>
+        <p
+          role="alert"
+          className={cx(
+            "u-features-admin-admin-error [&.u-features-admin-admin-error]:[padding:14px_18px]",
+            "[&.u-features-admin-admin-error]:[border-radius:10px] [&.u-features-admin-admin-error]:[margin-bottom:22px]",
+            "[&.u-features-admin-admin-error]:[font-size:0.9375rem] [&.u-features-admin-admin-error]:[line-height:1.65]",
+            "[&.u-features-admin-admin-error]:[background:#fff0ed] [&.u-features-admin-admin-error]:[color:#8b3027]",
+            "[&.u-features-admin-admin-error]:[border:1px_solid_#e8c4bd]",
+          )}
+        >
           {error}
         </p>
       )}
       {notice && (
-        <p role="status" className={cx(styles.success)}>
+        <p
+          role="status"
+          className={cx(
+            "u-features-admin-admin-success [&.u-features-admin-admin-success]:[padding:14px_18px]",
+            "[&.u-features-admin-admin-success]:[border-radius:10px] [&.u-features-admin-admin-success]:[margin-bottom:22px]",
+            "[&.u-features-admin-admin-success]:[font-size:0.9375rem] [&.u-features-admin-admin-success]:[line-height:1.65]",
+            "[&.u-features-admin-admin-success]:[background:#e9f4ee] [&.u-features-admin-admin-success]:[color:#235c3e]",
+            "[&.u-features-admin-admin-success]:[border:1px_solid_#bbd7c7]",
+          )}
+        >
           {notice}
         </p>
       )}
@@ -180,15 +196,39 @@ export default function BlogEditor({ slug }: { slug?: string }) {
         !error && <p role="status">Loading editor…</p>
       ) : (
         <fieldset
-          className={cx(styles.editorFieldset)}
+          className={cx(
+            "u-features-admin-admin-editorFieldset [&.u-features-admin-admin-editorFieldset]:[border:0]",
+            "[&.u-features-admin-admin-editorFieldset]:p-0 [&.u-features-admin-admin-editorFieldset]:m-0",
+            "[&.u-features-admin-admin-editorFieldset]:min-w-0",
+          )}
           disabled={busy || uploading}
         >
-          <div className={cx(styles.stickyActions)}>
-            <span className={cx(styles.badge)}>
+          <div
+            className={cx(
+              "u-features-admin-admin-stickyActions [&.u-features-admin-admin-stickyActions]:sticky",
+              "[&.u-features-admin-admin-stickyActions]:[bottom:0] [&.u-features-admin-admin-stickyActions]:[z-index:4]",
+              "[&.u-features-admin-admin-stickyActions]:[padding:16px_0]",
+              "[&.u-features-admin-admin-stickyActions]:[background:var(--paper)]",
+              "[&.u-features-admin-admin-stickyActions]:[border-top:1px_solid_var(--admin-line)]",
+            )}
+          >
+            <span
+              className={cx(
+                "u-features-admin-admin-badge [&.u-features-admin-admin-badge]:inline-block",
+                "[&.u-features-admin-admin-badge]:[padding:4px_10px] [&.u-features-admin-admin-badge]:[border-radius:20px]",
+                "[&.u-features-admin-admin-badge]:[background:var(--paper)] [&.u-features-admin-admin-badge]:[color:#305d4a]",
+                "[&.u-features-admin-admin-badge]:[font-size:0.8125rem] [&.u-features-admin-admin-badge]:font-semibold",
+              )}
+            >
               {pair.published ? "Published" : "Draft"}
               {dirty ? " · Unsaved changes" : ""}
             </span>
-            <div className={cx(styles.actions)}>
+            <div
+              className={cx(
+                "u-features-admin-admin-actions [&.u-features-admin-admin-actions]:flex [&.u-features-admin-admin-actions]:gap-3",
+                "[&.u-features-admin-admin-actions]:items-center [&.u-features-admin-admin-actions]:flex-wrap",
+              )}
+            >
               <Button variant="secondary" onClick={() => setPreview(!preview)}>
                 {preview ? "Return to editor" : "Preview article"}
               </Button>
@@ -209,13 +249,44 @@ export default function BlogEditor({ slug }: { slug?: string }) {
             </div>
           </div>
           {preview ? (
-            <div className={cx(styles.card)}>
+            <div
+              className={cx(
+                "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+                "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+                "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+                "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+                "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+                "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+                "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+                "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+                "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+              )}
+            >
               <ArticleView post={post} preview />
             </div>
           ) : (
-            <div className={cx(styles.editorGrid)}>
+            <div
+              className={cx(
+                "u-features-admin-admin-editorGrid [&.u-features-admin-admin-editorGrid]:grid",
+                "[&.u-features-admin-admin-editorGrid]:[grid-template-columns:minmax(0,_1.7fr)_minmax(270px,_0.85fr)]",
+                "[&.u-features-admin-admin-editorGrid]:gap-6 [&.u-features-admin-admin-editorGrid]:items-start",
+                "max-[1100px]:[&.u-features-admin-admin-editorGrid]:[grid-template-columns:1fr]",
+              )}
+            >
               <div>
-                <section className={cx(styles.card)}>
+                <section
+                  className={cx(
+                    "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+                    "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+                    "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+                    "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+                    "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+                    "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+                    "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+                    "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+                    "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+                  )}
+                >
                   <h2>Article details</h2>
                   <AdminField
                     label="Title"
@@ -254,8 +325,21 @@ export default function BlogEditor({ slug }: { slug?: string }) {
                     multiline
                     maxLength={500}
                   />
-                  <div className={cx(styles.grid)}>
-                    <div className={cx(styles.field)}>
+                  <div
+                    className={cx(
+                      "u-features-admin-admin-grid [&.u-features-admin-admin-grid]:grid",
+                      "[&.u-features-admin-admin-grid]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]",
+                      "[&.u-features-admin-admin-grid]:gap-5 max-[550px]:[&.u-features-admin-admin-grid]:[grid-template-columns:1fr]",
+                    )}
+                  >
+                    <div
+                      className={cx(
+                        "u-features-admin-admin-field [&.u-features-admin-admin-field]:grid",
+                        "[&.u-features-admin-admin-field]:[align-content:start] [&.u-features-admin-admin-field]:gap-2",
+                        "[&.u-features-admin-admin-field]:min-w-0 [&.u-features-admin-admin-field_label]:[font-size:0.875rem]",
+                        "[&.u-features-admin-admin-field_label]:font-semibold",
+                      )}
+                    >
                       <label htmlFor="blog-category">Category</label>
                       <select
                         id="blog-category"
@@ -281,7 +365,19 @@ export default function BlogEditor({ slug }: { slug?: string }) {
                 />
               </div>
               <aside>
-                <section className={cx(styles.card)}>
+                <section
+                  className={cx(
+                    "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+                    "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+                    "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+                    "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+                    "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+                    "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+                    "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+                    "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+                    "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+                  )}
+                >
                   <h2>Cover image</h2>
                   <ImageField
                     value={post.coverImage}
@@ -294,7 +390,19 @@ export default function BlogEditor({ slug }: { slug?: string }) {
                     onChange={(value) => change("coverAlt", value)}
                   />
                 </section>
-                <section className={cx(styles.card)}>
+                <section
+                  className={cx(
+                    "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+                    "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+                    "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+                    "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+                    "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+                    "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+                    "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+                    "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+                    "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+                  )}
+                >
                   <h2>Search appearance</h2>
                   <AdminField
                     label="SEO title"
@@ -313,9 +421,27 @@ export default function BlogEditor({ slug }: { slug?: string }) {
                   />
                 </section>
                 {slug && (
-                  <section className={cx(styles.card)}>
+                  <section
+                    className={cx(
+                      "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+                      "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+                      "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+                      "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+                      "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+                      "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+                      "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+                      "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+                      "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+                    )}
+                  >
                     <h2>Publication</h2>
-                    <p className={cx(styles.help)}>
+                    <p
+                      className={cx(
+                        "u-features-admin-admin-help [&.u-features-admin-admin-help]:[font-size:0.875rem]",
+                        "[&.u-features-admin-admin-help]:[color:#536c73] [&.u-features-admin-admin-help]:[line-height:1.6]",
+                        "[&.u-features-admin-admin-help]:m-0",
+                      )}
+                    >
                       Draft revision {pair.draft?.revision ?? 0}.{" "}
                       {pair.published
                         ? `Published revision ${pair.published.revision}.`

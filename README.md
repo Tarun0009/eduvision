@@ -172,7 +172,7 @@ tests/
   website-brief.test.mjs         Authored text and URL fidelity
 ```
 
-Routes compose reusable features. Put common controls in components/ui and public copy in src/content. Page layouts use Tailwind utility presets; app/globals.css contains only Tailwind imports and animation tokens; styles/shared.ts holds shared utility presets. Read the installed Next.js guides in node_modules/next/dist/docs before changing framework APIs, as required by AGENTS.md.
+Routes compose reusable features. Put common controls in components/ui and public copy in src/content. Tailwind classes live directly in each component or page; app/layout.tsx imports Tailwind's package and supplies root defaults. There are no project CSS files or separate style presets. Read the installed Next.js guides in node_modules/next/dist/docs before changing framework APIs, as required by AGENTS.md.
 
 ## Interaction and image behaviour
 
@@ -186,6 +186,6 @@ Successful Firestore writes produce a reference and navigate to /thank-you. Dire
 
 Default photography and the logo use existing local WebP assets, responsive sizes and below-fold lazy loading. Image sources remain in public/images/SOURCES.txt. Photographs illustrate services and are not presented as client results or partner institutions. Hover effects respect reduced-motion preferences.
 
-Shared public-page layouts live in components/sections/PageHero and features/website, with consultation and policy layouts in their respective feature folders. PageHero has its own Tailwind preset for framed photographic introductions and text-only headings. Breadcrumbs occupy their own row and image crops use lib/image-assets. Service content uses service-content.styles.ts to align the existing supporting paragraphs beside a clear services list on desktop; it stacks in reading order on mobile. Related-page cards and FAQs share consistent spacing. The consultation panel has no outer form frame and keeps the same fields for every service.
+Shared public-page layouts live in components/sections/PageHero and features/website, with consultation and policy layouts in their respective feature folders. PageHero contains its Tailwind classes for framed photographic introductions and text-only headings. Breadcrumbs occupy their own row and image crops use lib/image-assets. The PageContent component aligns the existing supporting paragraphs beside a clear services list on desktop; it stacks in reading order on mobile. Related-page cards and FAQs share consistent spacing. The consultation panel has no outer form frame and keeps the same fields for every service.
 
 Public review should cover desktop/tablet/mobile widths, enlarged text, dropdown keyboard behaviour, service context, form dimensions and retained drafts, FAQ disclosures, redirects, canonical metadata, images and internal links. Live enquiry delivery requires a configured Firebase project and an authorised end-to-end submission before release.

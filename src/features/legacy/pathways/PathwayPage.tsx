@@ -1,5 +1,4 @@
 "use client";
-
 import { cx } from "@/lib/class-names";
 import PublicPage from "@/components/layout/PublicPage";
 import PageHero from "@/components/sections/PageHero";
@@ -14,15 +13,12 @@ import type { PathwayKind } from "@/lib/pathway-data";
 import DestinationExplorer from "./components/DestinationExplorer";
 import { usePathwaySelection } from "./usePathwaySelection";
 import { pathwayCopy } from "./pathway-copy";
-import styles from "./pathways.styles";
-
 type PathwayPageProps = {
   kind: PathwayKind;
   initialCountry?: string;
   initialInterest?: string;
   preview?: boolean;
 };
-
 export default function PathwayPage({
   kind,
   initialCountry,
@@ -39,7 +35,6 @@ export default function PathwayPage({
       initialCountry,
       initialInterest,
     );
-
   return (
     <PublicPage>
       <PageHero
@@ -63,7 +58,12 @@ export default function PathwayPage({
         ]}
       />
       <section
-        className={cx(`container ${styles.section}`)}
+        className={cx(
+          "ui-container [width:min(1184px,_calc(100%_-_64px))] mx-auto max-[800px]:[width:calc(100%_-_40px)]",
+          "u-features-pathways-pathways-section [&.u-features-pathways-pathways-section]:py-20",
+          "[&.u-features-pathways-pathways-section]:[scroll-margin-top:110px]",
+          "max-[800px]:[&.u-features-pathways-pathways-section]:py-16",
+        )}
         id="destination-guide"
         aria-labelledby="destinations-heading"
       >

@@ -1,11 +1,8 @@
 "use client";
-
 import { cx } from "@/lib/class-names";
 import PublicPage from "@/components/layout/PublicPage";
 import PageHero from "@/components/sections/PageHero";
 import { useSiteContent } from "@/components/providers/ContentProvider";
-import styles from "./information.styles";
-
 const contents = [
   { id: "information", title: "What you share with us" },
   { id: "use", title: "How your enquiry is used" },
@@ -15,7 +12,6 @@ const contents = [
   { id: "job-applications", title: "Job applications and résumés" },
   { id: "privacy-questions", title: "Questions about this notice" },
 ];
-
 export default function PrivacyPage() {
   const { brand } = useSiteContent();
   const emailLink = <a href={`mailto:${brand.email}`}>{brand.email}</a>;
@@ -69,7 +65,6 @@ export default function PrivacyPage() {
       {brand.name}.
     </>,
   ];
-
   return (
     <PublicPage>
       <PageHero
@@ -78,9 +73,51 @@ export default function PrivacyPage() {
         title="Privacy Policy"
         description={`How information shared through the ${brand.name} website is used when you contact us.`}
       />
-      <div className={cx(`container ${styles.document}`)}>
+      <div
+        className={cx(
+          "ui-container [width:min(1184px,_calc(100%_-_64px))] mx-auto max-[800px]:[width:calc(100%_-_40px)]",
+          "u-features-information-information-document [&.u-features-information-information-document]:grid",
+          "[&.u-features-information-information-document]:[grid-template-columns:272px_minmax(0,_1fr)]",
+          "[&.u-features-information-information-document]:gap-16",
+          "[&.u-features-information-information-document]:[padding-block:48px_64px]",
+          "[&.u-features-information-information-document_>_*]:min-w-0",
+          "max-[1000px]:[&.u-features-information-information-document]:[grid-template-columns:240px_minmax(0,_1fr)]",
+          "max-[1000px]:[&.u-features-information-information-document]:gap-9",
+          "max-[800px]:[&.u-features-information-information-document]:[grid-template-columns:1fr]",
+          "max-[800px]:[&.u-features-information-information-document]:gap-8",
+          "max-[800px]:[&.u-features-information-information-document]:[padding-block:36px_44px]",
+        )}
+      >
         <nav
-          className={cx(styles.contents)}
+          className={cx(
+            "u-features-information-information-contents [&.u-features-information-information-contents]:[align-self:start]",
+            "[&.u-features-information-information-contents]:sticky",
+            "[&.u-features-information-information-contents]:[top:112px] [&.u-features-information-information-contents]:p-6",
+            "[&.u-features-information-information-contents]:[background:var(--paper)]",
+            "[&.u-features-information-information-contents]:[border:1px_solid_#dbe5e1]",
+            "[&.u-features-information-information-contents]:[border-radius:18px]",
+            "[&.u-features-information-information-contents_p]:[font-size:.875rem]",
+            "[&.u-features-information-information-contents_p]:font-semibold",
+            "[&.u-features-information-information-contents_p]:[color:#08676b]",
+            "[&.u-features-information-information-contents_p]:[margin-bottom:14px]",
+            "[&.u-features-information-information-contents_a]:block [&.u-features-information-information-contents_a]:py-3",
+            "[&.u-features-information-information-contents_a]:[border-bottom:1px_solid_#dbe5e8]",
+            "[&.u-features-information-information-contents_a]:[font-size:.9375rem]",
+            "[&.u-features-information-information-contents_a]:[line-height:1.6]",
+            "[&.u-features-information-information-contents_a:hover]:[color:#08676b]",
+            "[&.u-features-information-information-contents_a:hover]:underline",
+            "[&.u-features-information-information-contents_a:hover]:[text-underline-offset:4px]",
+            "[&.u-features-information-information-contents_a:last-child]:[border-bottom:0]",
+            "[&.u-features-information-information-contents_a:last-child]:pb-0",
+            "[&.u-features-information-information-contents_a:focus-visible]:[outline:2px_solid_#087c7d]",
+            "[&.u-features-information-information-contents_a:focus-visible]:[outline-offset:4px]",
+            "max-[800px]:[&.u-features-information-information-contents]:static",
+            "max-[800px]:[&.u-features-information-information-contents]:grid",
+            "max-[800px]:[&.u-features-information-information-contents]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]",
+            "max-[800px]:[&.u-features-information-information-contents]:[gap:0_24px]",
+            "max-[800px]:[&.u-features-information-information-contents_p]:[grid-column:1_/_-1]",
+            "max-[400px]:[&.u-features-information-information-contents]:[grid-template-columns:1fr]",
+          )}
           aria-label="Privacy notice contents"
         >
           <p>In this notice</p>
@@ -90,7 +127,27 @@ export default function PrivacyPage() {
             </a>
           ))}
         </nav>
-        <div className={cx(styles.body)}>
+        <div
+          className={cx(
+            "u-features-information-information-body [&.u-features-information-information-body]:[max-width:760px]",
+            "[&.u-features-information-information-body_section]:pb-8",
+            "[&.u-features-information-information-body_section]:mb-8",
+            "[&.u-features-information-information-body_section]:[border-bottom:1px_solid_#dbe5e8]",
+            "[&.u-features-information-information-body_section]:[scroll-margin-top:120px]",
+            "[&.u-features-information-information-body_section:last-child]:[border:0]",
+            "[&.u-features-information-information-body_section:last-child]:mb-0",
+            "[&.u-features-information-information-body_section:last-child]:pb-0",
+            "[&.u-features-information-information-body_h2]:[font-size:clamp(1.5rem,_2.1vw,_2rem)]",
+            "[&.u-features-information-information-body_h2]:[margin-bottom:18px]",
+            "[&.u-features-information-information-body_p]:[font-size:1rem]",
+            "[&.u-features-information-information-body_p]:[line-height:1.85]",
+            "[&.u-features-information-information-body_p]:mb-0",
+            "[&.u-features-information-information-body_p]:[max-width:72ch]",
+            "[&.u-features-information-information-body_a]:[color:#08676b]",
+            "[&.u-features-information-information-body_a]:underline",
+            "[&.u-features-information-information-body_a]:[text-underline-offset:4px]",
+          )}
+        >
           {contents.map((item, index) => (
             <section
               key={item.id}

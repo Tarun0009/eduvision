@@ -1,15 +1,4 @@
-import shared from "@/styles/shared";
-/** Resolve shared Tailwind presets while accepting ordinary utility classes. */
+/** Join conditional Tailwind classes without resolving external style presets. */
 export function cx(...values: (string | false | null | undefined)[]) {
-  return values
-    .filter(Boolean)
-    .join(" ")
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((value) =>
-      Object.hasOwn(shared, value)
-        ? shared[value as keyof typeof shared]
-        : value,
-    )
-    .join(" ");
+  return values.filter(Boolean).join(" ");
 }

@@ -1,6 +1,5 @@
 import { cx } from "@/lib/class-names";
 import { useId, type ReactNode } from "react";
-import styles from "../admin.styles";
 type Props = {
   label: string;
   value: string;
@@ -36,7 +35,14 @@ export default function AdminField({
     "aria-describedby": help ? id + "-help" : undefined,
   };
   return (
-    <div className={cx(styles.field)}>
+    <div
+      className={cx(
+        "u-features-admin-admin-field [&.u-features-admin-admin-field]:grid",
+        "[&.u-features-admin-admin-field]:[align-content:start] [&.u-features-admin-admin-field]:gap-2",
+        "[&.u-features-admin-admin-field]:min-w-0 [&.u-features-admin-admin-field_label]:[font-size:0.875rem]",
+        "[&.u-features-admin-admin-field_label]:font-semibold",
+      )}
+    >
       <label htmlFor={id}>{label}</label>
       {multiline ? (
         <textarea {...props} rows={4} />
@@ -44,7 +50,14 @@ export default function AdminField({
         <input {...props} type={type} />
       )}
       {help && (
-        <p className={cx(styles.help)} id={id + "-help"}>
+        <p
+          className={cx(
+            "u-features-admin-admin-help [&.u-features-admin-admin-help]:[font-size:0.875rem]",
+            "[&.u-features-admin-admin-help]:[color:#536c73] [&.u-features-admin-admin-help]:[line-height:1.6]",
+            "[&.u-features-admin-admin-help]:m-0",
+          )}
+          id={id + "-help"}
+        >
           {help}
         </p>
       )}

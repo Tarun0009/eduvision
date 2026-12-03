@@ -1,5 +1,4 @@
 "use client";
-
 import { cx } from "@/lib/class-names";
 import Link from "next/link";
 import PublicPage from "@/components/layout/PublicPage";
@@ -13,8 +12,6 @@ import { safeHref } from "@/lib/site-content";
 import ValuesSection from "./components/ValuesSection";
 import TeamSection from "@/features/website/components/TeamSection";
 import OfficeSection from "./components/OfficeSection";
-import styles from "./about.styles";
-
 export default function AboutPage({ preview = false }: { preview?: boolean }) {
   const { about, brand, home } = useSiteContent();
   return (
@@ -39,11 +36,35 @@ export default function AboutPage({ preview = false }: { preview?: boolean }) {
       />
       <section
         id="our-approach"
-        className={cx(`container ${styles.section} ${styles.story}`)}
+        className={cx(
+          "ui-container [width:min(1184px,_calc(100%_-_64px))] mx-auto max-[800px]:[width:calc(100%_-_40px)]",
+          "u-features-about-about-section [&.u-features-about-about-section]:py-20",
+          "[&.u-features-about-about-section]:[scroll-margin-top:110px]",
+          "max-[800px]:[&.u-features-about-about-section]:py-16",
+          "u-features-about-about-story [&.u-features-about-about-story]:grid",
+          "[&.u-features-about-about-story]:[grid-template-columns:.8fr_1.2fr] [&.u-features-about-about-story]:gap-22",
+          "[&.u-features-about-about-story_>_*]:min-w-0 [&.u-features-about-about-story_h2]:[max-width:400px]",
+          "[&.u-features-about-about-story_h2]:[font-size:clamp(2rem,_3vw,_2.75rem)]",
+          "[&.u-features-about-about-story_p]:[margin-bottom:22px] [&.u-features-about-about-story_p]:[line-height:1.9]",
+          "[&.u-features-about-about-story_p]:[font-size:1.0625rem] [&.u-features-about-about-story_p:last-child]:mb-0",
+          "max-[1000px]:[&.u-features-about-about-story]:gap-10",
+          "max-[800px]:[&.u-features-about-about-story]:[grid-template-columns:1fr]",
+          "max-[800px]:[&.u-features-about-about-story]:gap-7",
+          "max-[800px]:[&.u-features-about-about-story_h2]:[max-width:600px]",
+          "max-[800px]:[&.u-features-about-about-story_p]:[font-size:1rem]",
+        )}
         aria-labelledby="story-title"
       >
         <div>
-          <p className={cx(styles.eyebrow)}>Why EduVision</p>
+          <p
+            className={cx(
+              "u-features-about-about-eyebrow [&.u-features-about-about-eyebrow]:[color:#08676b]",
+              "[&.u-features-about-about-eyebrow]:[font-size:.875rem] [&.u-features-about-about-eyebrow]:font-semibold",
+              "[&.u-features-about-about-eyebrow]:[margin-bottom:18px]",
+            )}
+          >
+            Why EduVision
+          </p>
           <h2 id="story-title">{about.storyTitle}</h2>
         </div>
         <div>
@@ -58,7 +79,12 @@ export default function AboutPage({ preview = false }: { preview?: boolean }) {
       <ValuesSection title={about.valuesTitle} items={about.values} />
       <section
         id="our-services"
-        className={cx(`container ${styles.section}`)}
+        className={cx(
+          "ui-container [width:min(1184px,_calc(100%_-_64px))] mx-auto max-[800px]:[width:calc(100%_-_40px)]",
+          "u-features-about-about-section [&.u-features-about-about-section]:py-20",
+          "[&.u-features-about-about-section]:[scroll-margin-top:110px]",
+          "max-[800px]:[&.u-features-about-about-section]:py-16",
+        )}
         aria-labelledby="about-services-title"
       >
         <SectionHeading
@@ -67,7 +93,23 @@ export default function AboutPage({ preview = false }: { preview?: boolean }) {
           title="Different ambitions. The same personal approach."
           description="Find the support that fits where you are now and what you want to do next."
         />
-        <div className={cx(styles.services)}>
+        <div
+          className={cx(
+            "u-features-about-about-services [&.u-features-about-about-services]:grid",
+            "[&.u-features-about-about-services]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]",
+            "[&.u-features-about-about-services]:[gap:0_48px] [&.u-features-about-about-services_a]:[padding:28px_0]",
+            "[&.u-features-about-about-services_a]:[border-top:1px_solid_#d1dfe2]",
+            "[&.u-features-about-about-services_h3]:[font-size:1.5rem]",
+            "[&.u-features-about-about-services_p]:[max-width:500px] [&.u-features-about-about-services_p]:[line-height:1.8]",
+            "[&.u-features-about-about-services_span]:inline-block [&.u-features-about-about-services_span]:py-2",
+            "[&.u-features-about-about-services_span]:[font-size:.9375rem]",
+            "[&.u-features-about-about-services_span]:font-semibold [&.u-features-about-about-services_span]:[color:#08676b]",
+            "[&.u-features-about-about-services_span]:underline",
+            "[&.u-features-about-about-services_span]:[text-underline-offset:5px]",
+            "[&.u-features-about-about-services_a:hover_h3]:[color:#08676b]",
+            "max-[600px]:[&.u-features-about-about-services]:[grid-template-columns:1fr]",
+          )}
+        >
           {home.services
             .filter((service) => service.visible)
             .map((service) => (

@@ -1,10 +1,7 @@
 "use client";
-
 import { cx } from "@/lib/class-names";
 import { useSyncExternalStore } from "react";
 import { ButtonLink } from "@/components/ui/Button";
-import styles from "./EnquirySection.styles";
-
 const subscribe = () => () => {};
 function getReceipt() {
   try {
@@ -24,12 +21,20 @@ function getReceipt() {
     return "";
   }
 }
-
 export default function ThankYou() {
   const reference = useSyncExternalStore(subscribe, getReceipt, () => "");
   return (
     <section
-      className={cx(`container ${styles.receiptSection} ${styles.receipt}`)}
+      className={cx(
+        "ui-container [width:min(1184px,_calc(100%_-_64px))] mx-auto max-[800px]:[width:calc(100%_-_40px)]",
+        "u-features-enquiries-receipt-section [&.u-features-enquiries-receipt-section]:py-16",
+        "[&.u-features-enquiries-receipt-section]:[scroll-margin-top:110px]",
+        "[&.u-features-enquiries-receipt-section_>_h2]:[max-width:900px]",
+        "[&.u-features-enquiries-receipt-section_>_h2]:[font-size:clamp(1.75rem,_2.8vw,_2.5rem)]",
+        "[&.u-features-enquiries-receipt-section_>_h2]:[line-height:1.2]",
+        "[&.u-features-enquiries-receipt-section_>_h2]:mb-4 max-[600px]:[&.u-features-enquiries-receipt-section]:py-11",
+        "u-features-enquiries-receipt [&.u-features-enquiries-receipt]:[max-width:800px]",
+      )}
     >
       <h2>
         {reference

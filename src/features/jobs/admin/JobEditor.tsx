@@ -1,5 +1,4 @@
 "use client";
-
 import { cx } from "@/lib/class-names";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -16,7 +15,6 @@ import JobFields from "./JobFields";
 import JobCard from "../components/JobCard";
 import JobDetails from "../components/JobDetails";
 import ApplicationForm from "../applications/ApplicationForm";
-import styles from "@/features/admin/admin.styles";
 export default function JobEditor({ slug }: { slug?: string }) {
   const { demo, setDirty, confirmLeave } = useAdmin(),
     router = useRouter();
@@ -148,19 +146,60 @@ export default function JobEditor({ slug }: { slug?: string }) {
         }
       />
       {error && (
-        <p role="alert" className={cx(styles.error)}>
+        <p
+          role="alert"
+          className={cx(
+            "u-features-admin-admin-error [&.u-features-admin-admin-error]:[padding:14px_18px]",
+            "[&.u-features-admin-admin-error]:[border-radius:10px] [&.u-features-admin-admin-error]:[margin-bottom:22px]",
+            "[&.u-features-admin-admin-error]:[font-size:0.9375rem] [&.u-features-admin-admin-error]:[line-height:1.65]",
+            "[&.u-features-admin-admin-error]:[background:#fff0ed] [&.u-features-admin-admin-error]:[color:#8b3027]",
+            "[&.u-features-admin-admin-error]:[border:1px_solid_#e8c4bd]",
+          )}
+        >
           {error}
         </p>
       )}
       {notice && (
-        <p role="status" className={cx(styles.success)}>
+        <p
+          role="status"
+          className={cx(
+            "u-features-admin-admin-success [&.u-features-admin-admin-success]:[padding:14px_18px]",
+            "[&.u-features-admin-admin-success]:[border-radius:10px] [&.u-features-admin-admin-success]:[margin-bottom:22px]",
+            "[&.u-features-admin-admin-success]:[font-size:0.9375rem] [&.u-features-admin-admin-success]:[line-height:1.65]",
+            "[&.u-features-admin-admin-success]:[background:#e9f4ee] [&.u-features-admin-admin-success]:[color:#235c3e]",
+            "[&.u-features-admin-admin-success]:[border:1px_solid_#bbd7c7]",
+          )}
+        >
           {notice}
         </p>
       )}
       {ready ? (
-        <fieldset disabled={busy} className={cx(styles.editorFieldset)}>
-          <div className={cx(styles.toolbar)}>
-            <span className={cx(styles.badge)}>
+        <fieldset
+          disabled={busy}
+          className={cx(
+            "u-features-admin-admin-editorFieldset [&.u-features-admin-admin-editorFieldset]:[border:0]",
+            "[&.u-features-admin-admin-editorFieldset]:p-0 [&.u-features-admin-admin-editorFieldset]:m-0",
+            "[&.u-features-admin-admin-editorFieldset]:min-w-0",
+          )}
+        >
+          <div
+            className={cx(
+              "u-features-admin-admin-toolbar [&.u-features-admin-admin-toolbar]:flex",
+              "[&.u-features-admin-admin-toolbar]:items-end [&.u-features-admin-admin-toolbar]:flex-wrap",
+              "[&.u-features-admin-admin-toolbar]:gap-4 [&.u-features-admin-admin-toolbar]:[margin-bottom:22px]",
+              "[&.u-features-admin-admin-toolbar_>_.u-features-admin-admin-field]:[flex:1]",
+              "[&.u-features-admin-admin-toolbar_>_.u-features-admin-admin-field]:[min-width:160px]",
+              "[&.u-features-admin-admin-toolbar_.u-features-admin-admin-search]:[flex:2]",
+            )}
+          >
+            <span
+              className={cx(
+                "u-features-admin-admin-badge [&.u-features-admin-admin-badge]:inline-block",
+                "[&.u-features-admin-admin-badge]:[padding:4px_10px] [&.u-features-admin-admin-badge]:[border-radius:20px]",
+                "[&.u-features-admin-admin-badge]:[background:var(--paper)] [&.u-features-admin-admin-badge]:[color:#305d4a]",
+                "[&.u-features-admin-admin-badge]:[font-size:0.8125rem] [&.u-features-admin-admin-badge]:font-semibold",
+              )}
+            >
               {pair.published ? "Published" : "Draft"}
             </span>
             <Button variant="secondary" onClick={() => setPreview(!preview)}>
@@ -182,7 +221,19 @@ export default function JobEditor({ slug }: { slug?: string }) {
             )}
           </div>
           {preview ? (
-            <div className={cx(styles.card)}>
+            <div
+              className={cx(
+                "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+                "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+                "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+                "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+                "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+                "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+                "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+                "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+                "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+              )}
+            >
               <div className="max-w-[380px]">
                 <JobCard job={job} preview />
               </div>
@@ -193,9 +244,27 @@ export default function JobEditor({ slug }: { slug?: string }) {
             <JobFields job={job} onChange={setJob} locked={Boolean(slug)} />
           )}{" "}
           {slug && (
-            <div className={cx(styles.card)}>
+            <div
+              className={cx(
+                "u-features-admin-admin-card [&.u-features-admin-admin-card]:[background:#fff]",
+                "[&.u-features-admin-admin-card]:[border:1px_solid_var(--admin-line)]",
+                "[&.u-features-admin-admin-card]:[border-radius:16px] [&.u-features-admin-admin-card]:[padding:26px]",
+                "[&.u-features-admin-admin-card]:min-w-0 [&.u-features-admin-admin-card]:mb-6",
+                "[&.u-features-admin-admin-card_h2]:[font-size:1.375rem] [&.u-features-admin-admin-card_h2]:mb-5",
+                "[&.u-features-admin-admin-card_h3]:[font-size:1.125rem]",
+                "[&.u-features-admin-admin-card_>_.u-features-admin-admin-field]:mb-5",
+                "[&.u-features-admin-admin-card_>_.u-features-admin-admin-grid]:mb-5",
+                "[&.u-features-admin-admin-card_>_p]:[margin-bottom:22px] max-[550px]:[&.u-features-admin-admin-card]:p-5",
+              )}
+            >
               <h2>Publication</h2>
-              <p className={cx(styles.help)}>
+              <p
+                className={cx(
+                  "u-features-admin-admin-help [&.u-features-admin-admin-help]:[font-size:0.875rem]",
+                  "[&.u-features-admin-admin-help]:[color:#536c73] [&.u-features-admin-admin-help]:[line-height:1.6]",
+                  "[&.u-features-admin-admin-help]:m-0",
+                )}
+              >
                 Draft revision {pair.draft?.revision ?? 0}. Published revision{" "}
                 {pair.published?.revision ?? 0}.
               </p>
