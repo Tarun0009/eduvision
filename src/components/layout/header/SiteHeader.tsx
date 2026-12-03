@@ -1,5 +1,6 @@
 "use client";
 import { cx } from "@/lib/class-names";
+import { CONSULTATION_HREF } from "@/lib/site-config";
 import Link from "next/link";
 import { useId } from "react";
 import { usePathname } from "next/navigation";
@@ -472,10 +473,10 @@ export default function SiteHeader() {
             })}
             <ButtonLink
               className={cx("ui-header-consultation")}
-              href="/apply-now"
+              href={CONSULTATION_HREF}
               onClick={closeNavigation}
             >
-              Apply Now
+              Book Consultation
             </ButtonLink>
           </nav>
         </div>

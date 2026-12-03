@@ -1,5 +1,5 @@
 import { cx } from "@/lib/class-names";
-import { ButtonLink } from "@/components/ui/Button";
+import JobApplicationDialog from "../applications/JobApplicationDialog";
 import { jobCountry } from "../countries";
 import { isJobOpen, type Job } from "../types";
 export default function JobDetails({
@@ -100,7 +100,7 @@ export default function JobDetails({
             </div>
           ))}
         </dl>
-        {preview ? (
+        {preview && (
           <p
             className={cx(
               "u-features-jobs-jobs-fine [&.u-features-jobs-jobs-fine]:[font-size:0.8125rem]",
@@ -109,8 +109,9 @@ export default function JobDetails({
           >
             Preview only. This vacancy has not been submitted as an application.
           </p>
-        ) : open ? (
-          <ButtonLink href="#job-application">Apply for this job</ButtonLink>
+        )}
+        {preview || open ? (
+          <JobApplicationDialog key={job.slug} job={job} preview={preview} />
         ) : (
           <p
             className={cx(

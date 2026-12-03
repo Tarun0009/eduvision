@@ -1,7 +1,8 @@
 import { cx } from "@/lib/class-names";
 import Link from "next/link";
 import { jobCountry } from "../countries";
-import type { Job } from "../types";
+import { isJobOpen, type Job } from "../types";
+import JobApplicationDialog from "../applications/JobApplicationDialog";
 export default function JobCard({
   job,
   preview = false,
@@ -11,7 +12,7 @@ export default function JobCard({
 }) {
   const country = jobCountry(job.country);
   const actionClasses =
-    "relative z-10 inline-flex min-h-11 items-center justify-center rounded-xl border border-[#c6dcd6] px-5 py-2.5 text-sm font-semibold text-[#08676b] transition-[background-color,border-color,color,box-shadow] duration-300 group-hover:border-[#08676b] group-hover:bg-[#08676b] group-hover:text-white group-focus-within:border-[#08676b] group-focus-within:bg-[#08676b] group-focus-within:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08676b] motion-reduce:transition-none";
+    "relative z-10 inline-flex min-h-11 items-center justify-center rounded-xl border border-[#c6dcd6] px-3 py-2.5 text-center text-sm font-semibold leading-[1.4] text-[#08676b] transition-[background-color,border-color,color,box-shadow] duration-300 hover:border-[#08676b] hover:bg-[#eef5f3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08676b] motion-reduce:transition-none";
   return (
     <article
       className={cx(
@@ -92,24 +93,34 @@ export default function JobCard({
       </div>
       <div
         className={cx(
-          "mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[#e3eae7] pt-5 transition-colors",
+          "mt-auto grid gap-3 border-t border-[#e3eae7] pt-5 transition-colors",
           "duration-300 group-hover:border-[#bfd8d1] motion-reduce:transition-none",
         )}
       >
         {job.salary && (
           <p className={cx("m-0 text-sm font-semibold")}>{job.salary}</p>
         )}
-        {preview ? (
-          <span className={actionClasses}>View details</span>
-        ) : (
-          <Link
-            className={actionClasses}
-            href={"/jobs/" + job.slug}
-            aria-label={"View " + job.title + " in " + country?.name}
-          >
-            View details
-          </Link>
-        )}
+        <div className="grid grid-cols-2 items-stretch gap-2">
+          {preview ? (
+            <span className={actionClasses}>View details</span>
+          ) : (
+            <Link
+              className={actionClasses}
+              href={"/jobs/" + job.slug}
+              aria-label={"View " + job.title + " in " + country?.name}
+            >
+              View details
+            </Link>
+          )}
+          {(preview || isJobOpen(job)) && (
+            <JobApplicationDialog
+              key={job.slug}
+              job={job}
+              preview={preview}
+              compact
+            />
+          )}
+        </div>
       </div>
     </article>
   );

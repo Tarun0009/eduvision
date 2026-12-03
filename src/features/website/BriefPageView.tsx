@@ -16,11 +16,12 @@ import {
 } from "@/content/page-catalog";
 import PageLinks from "./components/PageLinks";
 import PageContent from "./components/PageContent";
-import ContactDetails from "./components/ContactDetails";
+import ContactPage from "./ContactPage";
 import PublishedProfiles from "./components/PublishedProfiles";
 import JobsSection from "@/features/jobs/components/JobsSection";
 import Testimonials from "@/components/sections/Testimonials";
 export default function BriefPageView({ page }: { page: WebsitePage }) {
+  if (page.kind === "contact") return <ContactPage page={page} />;
   const photograph = pageImage(page);
   const related = childPages(page);
   const hasForm = ![
@@ -32,7 +33,7 @@ export default function BriefPageView({ page }: { page: WebsitePage }) {
     "careers",
     "stories",
   ].includes(page.kind);
-  const formOnly = page.kind === "form" || page.kind === "contact";
+  const formOnly = page.kind === "form";
   const intro = page.intro[0] ?? "";
   const bodyIntro = formOnly ? [] : page.intro.slice(1);
   const parent = getWebsitePage(page.path.slice(0, page.path.lastIndexOf("/")));
@@ -394,7 +395,6 @@ export default function BriefPageView({ page }: { page: WebsitePage }) {
             }
           />
         )}
-        {page.kind === "contact" && <ContactDetails />}
       </div>
     </PublicPage>
   );

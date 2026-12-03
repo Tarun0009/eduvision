@@ -2,7 +2,13 @@ import { cx } from "@/lib/class-names";
 import type { ReactNode } from "react";
 import SiteHeader from "./header/SiteHeader";
 import SiteFooter from "./footer/SiteFooter";
-export default function PublicPage({ children }: { children: ReactNode }) {
+export default function PublicPage({
+  children,
+  compactFooter = false,
+}: {
+  children: ReactNode;
+  compactFooter?: boolean;
+}) {
   return (
     <div
       className={cx(
@@ -13,7 +19,7 @@ export default function PublicPage({ children }: { children: ReactNode }) {
     >
       <SiteHeader />
       <main id="main-content">{children}</main>
-      <SiteFooter />
+      <SiteFooter compact={compactFooter} />
     </div>
   );
 }

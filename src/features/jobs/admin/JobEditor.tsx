@@ -14,7 +14,6 @@ import { sampleJobs } from "../sample-jobs";
 import JobFields from "./JobFields";
 import JobCard from "../components/JobCard";
 import JobDetails from "../components/JobDetails";
-import ApplicationForm from "../applications/ApplicationForm";
 export default function JobEditor({ slug }: { slug?: string }) {
   const { demo, setDirty, confirmLeave } = useAdmin(),
     router = useRouter();
@@ -238,7 +237,6 @@ export default function JobEditor({ slug }: { slug?: string }) {
                 <JobCard job={job} preview />
               </div>
               <JobDetails job={job} preview />
-              <ApplicationForm key={job.slug} job={job} preview />
             </div>
           ) : (
             <JobFields job={job} onChange={setJob} locked={Boolean(slug)} />

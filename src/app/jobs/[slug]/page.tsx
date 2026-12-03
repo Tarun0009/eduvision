@@ -5,9 +5,7 @@ import PublicPage from "@/components/layout/PublicPage";
 import PageHero from "@/components/sections/PageHero";
 import { getPublicJob } from "@/features/jobs/api/public-jobs";
 import { jobCountry } from "@/features/jobs/countries";
-import { isJobOpen } from "@/features/jobs/types";
 import JobDetails from "@/features/jobs/components/JobDetails";
-import ApplicationForm from "@/features/jobs/applications/ApplicationForm";
 type Props = {
   params: Promise<{
     slug: string;
@@ -49,9 +47,6 @@ export default async function Page({ params }: Props) {
         )}
       >
         <JobDetails job={job} />
-        {isJobOpen(job) && (
-          <ApplicationForm job={job} preview={!job.confirmed} />
-        )}
       </div>
     </PublicPage>
   );

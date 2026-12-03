@@ -1,4 +1,5 @@
 import { cx } from "@/lib/class-names";
+import { CONSULTATION_HREF } from "@/lib/site-config";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { readingMinutes, type BlogContent } from "../types";
@@ -164,7 +165,7 @@ export default function ArticleView({
           >
             Explore more articles
           </Link>
-          <ButtonLink href="/free-consultation">
+          <ButtonLink href={CONSULTATION_HREF}>
             Get Free Consultation
           </ButtonLink>
         </div>

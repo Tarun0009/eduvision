@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
     },
   },
   redirects: () => [
+    {
+      source: "/free-consultation",
+      destination: "/contact-us#book",
+      permanent: true,
+    },
     { source: "/about", destination: "/about-us", permanent: true },
     {
       source: "/study-abroad",

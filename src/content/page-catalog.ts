@@ -30,7 +30,6 @@ const supplementary: WebsitePage[] = [
   additional("/events", "Events & Webinars", "resource", "events", ["Seminars and upcoming sessions"], { related: ["/school-student-outreach", "/partner-with-us"] }),
   additional("/faqs", "FAQs", "resource", "faqs", ["Common questions about services"]),
   additional("/student-resources", "Student Resources", "resource", "hub", [], { related: ["/international-admissions", "/domestic-admissions", "/mbbs-admissions", "/international-admissions/study-abroad-counselling", "/school-student-outreach", "/faqs"] }),
-  additional("/free-consultation", "Free Consultation", "conversion", "form", [homepage.final.description], { title: "Get Free Consultation" }),
   additional("/apply-now", "Apply Now", "conversion", "form", ["Student admission enquiry"]),
   additional("/enquiry-form", "Enquiry Form", "conversion", "form", ["Connect with our team and tell us about your goals."], { title: "Enquire Now" }),
   additional("/partner-with-us", "Partner With Us", "conversion", "form", [homepage.outreach.paragraphs[1]], { title: "Partner With Us for a School Session" }),

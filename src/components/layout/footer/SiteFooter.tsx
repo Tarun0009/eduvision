@@ -9,7 +9,7 @@ import SiteIcon from "@/components/icons/SiteIcon";
 import FooterNavigation from "./FooterNavigation";
 import { footerGroups } from "@/content/navigation";
 import { companyName, footerDescription } from "@/content/homepage";
-export default function SiteFooter() {
+export default function SiteFooter({ compact = false }: { compact?: boolean }) {
   const { brand, about } = useSiteContent();
   const copyrightYear = brand.copyright.match(/\b20\d{2}\b/)?.[0] ?? "2026";
   const socialLinks = brand.socialLinks.filter(
@@ -39,231 +39,233 @@ export default function SiteFooter() {
           "ui-container [width:min(1184px,_calc(100%_-_64px))] mx-auto max-[800px]:[width:calc(100%_-_40px)]",
         )}
       >
-        <div
-          className={cx(
-            "u-components-layout-sitefooter-main [&.u-components-layout-sitefooter-main]:grid",
-            "[&.u-components-layout-sitefooter-main]:[grid-template-columns:minmax(0,_1.2fr)_minmax(0,_1fr)]",
-            "[&.u-components-layout-sitefooter-main]:items-start [&.u-components-layout-sitefooter-main]:gap-12",
-            "[&.u-components-layout-sitefooter-main]:[padding-block:32px_24px]",
-            "[&.u-components-layout-sitefooter-main_>_*]:min-w-0 max-[1100px]:[&.u-components-layout-sitefooter-main]:gap-8",
-            "max-[900px]:[&.u-components-layout-sitefooter-main]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]",
-            "max-[900px]:[&.u-components-layout-sitefooter-main]:gap-6",
-            "max-[900px]:[&.u-components-layout-sitefooter-main]:[padding-block:28px_20px]",
-            "max-[600px]:[&.u-components-layout-sitefooter-main]:[grid-template-columns:minmax(0,_1fr)]",
-            "max-[600px]:[&.u-components-layout-sitefooter-main]:gap-5",
-            "max-[600px]:[&.u-components-layout-sitefooter-main]:[padding-block:24px_18px]",
-          )}
-        >
-          <div>
-            <Link
-              className={cx(
-                "u-components-layout-sitefooter-brandLink [&.u-components-layout-sitefooter-brandLink]:inline-flex",
-                "[&.u-components-layout-sitefooter-brandLink]:[max-width:100%]",
-                "[&.u-components-layout-sitefooter-brandLink]:[border-radius:3px]",
-                "[&.u-components-layout-sitefooter-brandLink_.ui-brand-logo]:[width:184px]",
-                "[&.u-components-layout-sitefooter-brandLink_.ui-brand-logo]:[border-radius:0]",
-                "[&.u-components-layout-sitefooter-brandLink_.ui-brand-logo]:[mix-blend-mode:multiply]",
-              )}
-              href="/"
-              aria-label={`${companyName} home`}
-            >
-              <BrandLogo />
-            </Link>
-            <p
-              className={cx(
-                "u-components-layout-sitefooter-description [&.u-components-layout-sitefooter-description]:[max-width:56ch]",
-                "[&.u-components-layout-sitefooter-description]:[margin:12px_0_14px]",
-                "[&.u-components-layout-sitefooter-description]:[font-size:.9375rem]",
-                "[&.u-components-layout-sitefooter-description]:[line-height:1.65]",
-                "[&.u-components-layout-sitefooter-description]:[color:var(--footer-text)]",
-                "max-[600px]:[&.u-components-layout-sitefooter-description]:max-w-none",
-              )}
-            >
-              {footerDescription}
-            </p>
-            {socialLinks.length > 0 && (
-              <nav
-                className={cx(
-                  "u-components-layout-sitefooter-socials [&.u-components-layout-sitefooter-socials]:flex",
-                  "[&.u-components-layout-sitefooter-socials]:flex-wrap [&.u-components-layout-sitefooter-socials]:gap-2",
-                  "[&.u-components-layout-sitefooter-socials_a]:inline-grid",
-                  "[&.u-components-layout-sitefooter-socials_a]:[place-items:center]",
-                  "[&.u-components-layout-sitefooter-socials_a]:[width:36px]",
-                  "[&.u-components-layout-sitefooter-socials_a]:[height:36px]",
-                  "[&.u-components-layout-sitefooter-socials_a]:[border:1px_solid_#cbd9e0]",
-                  "[&.u-components-layout-sitefooter-socials_a]:[border-radius:6px]",
-                  "[&.u-components-layout-sitefooter-socials_a]:[background:#fff]",
-                  "[&.u-components-layout-sitefooter-socials_a]:[transition:color_180ms,_border-color_180ms,_background-color_180ms]",
-                  "[&.u-components-layout-sitefooter-socials_svg]:[width:17px]",
-                  "[&.u-components-layout-sitefooter-socials_svg]:[height:17px]",
-                  "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-socials_a:hover]:[color:white]",
-                  "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-socials_a:hover]:[background:#123158]",
-                  "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-socials_a:hover]:[border-color:#123158]",
-                  "[@media(max-width:_900px),_(pointer:_coarse)]:[&.u-components-layout-sitefooter-socials_a]:[width:40px]",
-                  "[@media(max-width:_900px),_(pointer:_coarse)]:[&.u-components-layout-sitefooter-socials_a]:[height:40px]",
-                  "motion-reduce:[&.u-components-layout-sitefooter-socials_a]:[transition:none]",
-                )}
-                aria-label="Footer social media"
-              >
-                {socialLinks.map((item) => (
-                  <a
-                    key={item.href}
-                    href={socialHref(item.href)}
-                    aria-label={`${item.label} (opens in a new tab)`}
-                    title={item.label}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <SocialIcon name={item.label} />
-                  </a>
-                ))}
-              </nav>
-            )}
-          </div>
-
+        {!compact && (
           <div
             className={cx(
-              "u-components-layout-sitefooter-contact [&.u-components-layout-sitefooter-contact]:[justify-self:end]",
-              "[&.u-components-layout-sitefooter-contact]:[max-width:440px]",
-              "max-[900px]:[&.u-components-layout-sitefooter-contact]:pl-5",
-              "max-[900px]:[&.u-components-layout-sitefooter-contact]:[border-left:1px_solid_var(--footer-line)]",
-              "max-[600px]:[&.u-components-layout-sitefooter-contact]:[justify-self:stretch]",
-              "max-[600px]:[&.u-components-layout-sitefooter-contact]:max-w-none",
-              "max-[600px]:[&.u-components-layout-sitefooter-contact]:[padding:18px_0_0]",
-              "max-[600px]:[&.u-components-layout-sitefooter-contact]:[border-left:0]",
-              "max-[600px]:[&.u-components-layout-sitefooter-contact]:[border-top:1px_solid_var(--footer-line)]",
+              "u-components-layout-sitefooter-main [&.u-components-layout-sitefooter-main]:grid",
+              "[&.u-components-layout-sitefooter-main]:[grid-template-columns:minmax(0,_1.2fr)_minmax(0,_1fr)]",
+              "[&.u-components-layout-sitefooter-main]:items-start [&.u-components-layout-sitefooter-main]:gap-12",
+              "[&.u-components-layout-sitefooter-main]:[padding-block:32px_24px]",
+              "[&.u-components-layout-sitefooter-main_>_*]:min-w-0 max-[1100px]:[&.u-components-layout-sitefooter-main]:gap-8",
+              "max-[900px]:[&.u-components-layout-sitefooter-main]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]",
+              "max-[900px]:[&.u-components-layout-sitefooter-main]:gap-6",
+              "max-[900px]:[&.u-components-layout-sitefooter-main]:[padding-block:28px_20px]",
+              "max-[600px]:[&.u-components-layout-sitefooter-main]:[grid-template-columns:minmax(0,_1fr)]",
+              "max-[600px]:[&.u-components-layout-sitefooter-main]:gap-5",
+              "max-[600px]:[&.u-components-layout-sitefooter-main]:[padding-block:24px_18px]",
             )}
           >
-            <h2
-              className={cx(
-                "u-components-layout-sitefooter-columnTitle [&.u-components-layout-sitefooter-columnTitle]:[margin:0_0_8px]",
-                "[&.u-components-layout-sitefooter-columnTitle]:[font-size:.9375rem]",
-                "[&.u-components-layout-sitefooter-columnTitle]:[line-height:1.5]",
-                "[&.u-components-layout-sitefooter-columnTitle]:[font-weight:650]",
-                "[&.u-components-layout-sitefooter-columnTitle]:[letter-spacing:0]",
-                "[&.u-components-layout-sitefooter-columnTitle]:[text-wrap:initial]",
-                "max-[900px]:[&.u-components-layout-sitefooter-columnTitle]:mt-0",
-              )}
-            >
-              Get in touch
-            </h2>
-            <address
-              className={cx(
-                "u-components-layout-sitefooter-contactDetails [&.u-components-layout-sitefooter-contactDetails]:grid",
-                "[&.u-components-layout-sitefooter-contactDetails]:gap-0 [&.u-components-layout-sitefooter-contactDetails]:m-0",
-                "[&.u-components-layout-sitefooter-contactDetails]:[font-style:normal]",
-                "[&.u-components-layout-sitefooter-contactDetails]:[font-size:.875rem]",
-                "[&.u-components-layout-sitefooter-contactDetails]:[line-height:1.65]",
-              )}
-            >
-              {brand.phone && (
-                <a
+            <div>
+              <Link
+                className={cx(
+                  "u-components-layout-sitefooter-brandLink [&.u-components-layout-sitefooter-brandLink]:inline-flex",
+                  "[&.u-components-layout-sitefooter-brandLink]:[max-width:100%]",
+                  "[&.u-components-layout-sitefooter-brandLink]:[border-radius:3px]",
+                  "[&.u-components-layout-sitefooter-brandLink_.ui-brand-logo]:[width:184px]",
+                  "[&.u-components-layout-sitefooter-brandLink_.ui-brand-logo]:[border-radius:0]",
+                  "[&.u-components-layout-sitefooter-brandLink_.ui-brand-logo]:[mix-blend-mode:multiply]",
+                )}
+                href="/"
+                aria-label={`${companyName} home`}
+              >
+                <BrandLogo />
+              </Link>
+              <p
+                className={cx(
+                  "u-components-layout-sitefooter-description [&.u-components-layout-sitefooter-description]:[max-width:56ch]",
+                  "[&.u-components-layout-sitefooter-description]:[margin:12px_0_14px]",
+                  "[&.u-components-layout-sitefooter-description]:[font-size:.9375rem]",
+                  "[&.u-components-layout-sitefooter-description]:[line-height:1.65]",
+                  "[&.u-components-layout-sitefooter-description]:[color:var(--footer-text)]",
+                  "max-[600px]:[&.u-components-layout-sitefooter-description]:max-w-none",
+                )}
+              >
+                {footerDescription}
+              </p>
+              {socialLinks.length > 0 && (
+                <nav
                   className={cx(
-                    "u-components-layout-sitefooter-contactLink [&.u-components-layout-sitefooter-contactLink]:flex",
-                    "[&.u-components-layout-sitefooter-contactLink]:items-center",
-                    "[&.u-components-layout-sitefooter-contactLink]:[gap:10px]",
-                    "[&.u-components-layout-sitefooter-contactLink]:[min-height:32px]",
-                    "[&.u-components-layout-sitefooter-contactLink]:[width:fit-content]",
-                    "[&.u-components-layout-sitefooter-contactLink]:[max-width:100%]",
-                    "[&.u-components-layout-sitefooter-contactLink]:[color:#123158]",
-                    "[&.u-components-layout-sitefooter-contactLink_span]:min-w-0",
-                    "[&.u-components-layout-sitefooter-contactLink_svg]:[flex-shrink:0]",
-                    "[&.u-components-layout-sitefooter-contactLink_svg]:[width:18px]",
-                    "[&.u-components-layout-sitefooter-contactLink_svg]:[height:18px]",
-                    "[&.u-components-layout-sitefooter-contactLink_svg]:[color:var(--footer-accent)]",
-                    "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-contactLink:hover]:[color:var(--footer-accent)]",
-                    "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-contactLink:hover]:underline",
-                    "[@media(max-width:_900px),_(pointer:_coarse)]:[&.u-components-layout-sitefooter-contactLink]:[min-height:40px]",
+                    "u-components-layout-sitefooter-socials [&.u-components-layout-sitefooter-socials]:flex",
+                    "[&.u-components-layout-sitefooter-socials]:flex-wrap [&.u-components-layout-sitefooter-socials]:gap-2",
+                    "[&.u-components-layout-sitefooter-socials_a]:inline-grid",
+                    "[&.u-components-layout-sitefooter-socials_a]:[place-items:center]",
+                    "[&.u-components-layout-sitefooter-socials_a]:[width:36px]",
+                    "[&.u-components-layout-sitefooter-socials_a]:[height:36px]",
+                    "[&.u-components-layout-sitefooter-socials_a]:[border:1px_solid_#cbd9e0]",
+                    "[&.u-components-layout-sitefooter-socials_a]:[border-radius:6px]",
+                    "[&.u-components-layout-sitefooter-socials_a]:[background:#fff]",
+                    "[&.u-components-layout-sitefooter-socials_a]:[transition:color_180ms,_border-color_180ms,_background-color_180ms]",
+                    "[&.u-components-layout-sitefooter-socials_svg]:[width:17px]",
+                    "[&.u-components-layout-sitefooter-socials_svg]:[height:17px]",
+                    "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-socials_a:hover]:[color:white]",
+                    "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-socials_a:hover]:[background:#123158]",
+                    "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-socials_a:hover]:[border-color:#123158]",
+                    "[@media(max-width:_900px),_(pointer:_coarse)]:[&.u-components-layout-sitefooter-socials_a]:[width:40px]",
+                    "[@media(max-width:_900px),_(pointer:_coarse)]:[&.u-components-layout-sitefooter-socials_a]:[height:40px]",
+                    "motion-reduce:[&.u-components-layout-sitefooter-socials_a]:[transition:none]",
                   )}
-                  href={`tel:${brand.phone.replace(/[^+\d]/g, "")}`}
+                  aria-label="Footer social media"
                 >
-                  <SiteIcon name="phone" />
-                  <span>{brand.phone}</span>
-                </a>
-              )}
-              {brand.email && (
-                <a
-                  className={cx(
-                    "u-components-layout-sitefooter-contactLink [&.u-components-layout-sitefooter-contactLink]:flex",
-                    "[&.u-components-layout-sitefooter-contactLink]:items-center",
-                    "[&.u-components-layout-sitefooter-contactLink]:[gap:10px]",
-                    "[&.u-components-layout-sitefooter-contactLink]:[min-height:32px]",
-                    "[&.u-components-layout-sitefooter-contactLink]:[width:fit-content]",
-                    "[&.u-components-layout-sitefooter-contactLink]:[max-width:100%]",
-                    "[&.u-components-layout-sitefooter-contactLink]:[color:#123158]",
-                    "[&.u-components-layout-sitefooter-contactLink_span]:min-w-0",
-                    "[&.u-components-layout-sitefooter-contactLink_svg]:[flex-shrink:0]",
-                    "[&.u-components-layout-sitefooter-contactLink_svg]:[width:18px]",
-                    "[&.u-components-layout-sitefooter-contactLink_svg]:[height:18px]",
-                    "[&.u-components-layout-sitefooter-contactLink_svg]:[color:var(--footer-accent)]",
-                    "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-contactLink:hover]:[color:var(--footer-accent)]",
-                    "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-contactLink:hover]:underline",
-                    "[@media(max-width:_900px),_(pointer:_coarse)]:[&.u-components-layout-sitefooter-contactLink]:[min-height:40px]",
-                  )}
-                  href={`mailto:${brand.email}`}
-                >
-                  <SiteIcon name="mail" />
-                  <span>{brand.email}</span>
-                </a>
-              )}
-              {brand.address && (
-                <div
-                  className={cx(
-                    "u-components-layout-sitefooter-office [&.u-components-layout-sitefooter-office_>_svg]:[flex-shrink:0]",
-                    "[&.u-components-layout-sitefooter-office_>_svg]:[width:18px]",
-                    "[&.u-components-layout-sitefooter-office_>_svg]:[height:18px]",
-                    "[&.u-components-layout-sitefooter-office_>_svg]:[color:var(--footer-accent)]",
-                    "[&.u-components-layout-sitefooter-office]:flex [&.u-components-layout-sitefooter-office]:items-start",
-                    "[&.u-components-layout-sitefooter-office]:[gap:10px] [&.u-components-layout-sitefooter-office]:mt-2",
-                    "[&.u-components-layout-sitefooter-office_>_svg]:mt-1 [&.u-components-layout-sitefooter-office_>_div]:min-w-0",
-                    "[&.u-components-layout-sitefooter-office_p]:m-0",
-                    "[&.u-components-layout-sitefooter-office_p]:[color:var(--footer-text)]",
-                    "[&.u-components-layout-sitefooter-office_p]:whitespace-pre-line",
-                    "[&.u-components-layout-sitefooter-office_p]:text-pretty",
-                  )}
-                >
-                  <SiteIcon name="pin" />
-                  <div>
-                    <p>{brand.address}</p>
+                  {socialLinks.map((item) => (
                     <a
-                      className={cx(
-                        "u-components-layout-sitefooter-directions [&.u-components-layout-sitefooter-directions]:inline-flex",
-                        "[&.u-components-layout-sitefooter-directions]:items-center",
-                        "[&.u-components-layout-sitefooter-directions]:[min-height:32px]",
-                        "[&.u-components-layout-sitefooter-directions]:[margin-top:2px]",
-                        "[&.u-components-layout-sitefooter-directions]:[color:var(--footer-accent)]",
-                        "[&.u-components-layout-sitefooter-directions]:[font-size:.875rem]",
-                        "[&.u-components-layout-sitefooter-directions]:font-semibold",
-                        "[&.u-components-layout-sitefooter-directions]:underline",
-                        "[&.u-components-layout-sitefooter-directions]:[text-decoration-color:#9bbabc]",
-                        "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-directions:hover]:[text-decoration-color:currentColor]",
-                        "[@media(max-width:_900px),_(pointer:_coarse)]:[&.u-components-layout-sitefooter-directions]:[min-height:40px]",
-                      )}
-                      href={directions}
-                      aria-label="Get directions (opens in a new tab)"
+                      key={item.href}
+                      href={socialHref(item.href)}
+                      aria-label={`${item.label} (opens in a new tab)`}
+                      title={item.label}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Get directions
+                      <SocialIcon name={item.label} />
                     </a>
-                  </div>
-                </div>
+                  ))}
+                </nav>
               )}
-            </address>
-            {about.openingHours && (
-              <p
+            </div>
+
+            <div
+              className={cx(
+                "u-components-layout-sitefooter-contact [&.u-components-layout-sitefooter-contact]:[justify-self:end]",
+                "[&.u-components-layout-sitefooter-contact]:[max-width:440px]",
+                "max-[900px]:[&.u-components-layout-sitefooter-contact]:pl-5",
+                "max-[900px]:[&.u-components-layout-sitefooter-contact]:[border-left:1px_solid_var(--footer-line)]",
+                "max-[600px]:[&.u-components-layout-sitefooter-contact]:[justify-self:stretch]",
+                "max-[600px]:[&.u-components-layout-sitefooter-contact]:max-w-none",
+                "max-[600px]:[&.u-components-layout-sitefooter-contact]:[padding:18px_0_0]",
+                "max-[600px]:[&.u-components-layout-sitefooter-contact]:[border-left:0]",
+                "max-[600px]:[&.u-components-layout-sitefooter-contact]:[border-top:1px_solid_var(--footer-line)]",
+              )}
+            >
+              <h2
                 className={cx(
-                  "u-components-layout-sitefooter-hours [&.u-components-layout-sitefooter-hours]:whitespace-pre-line",
-                  "[&.u-components-layout-sitefooter-hours]:[margin:8px_0_0_30px]",
-                  "[&.u-components-layout-sitefooter-hours]:[color:var(--footer-text)]",
-                  "[&.u-components-layout-sitefooter-hours]:[font-size:.875rem]",
+                  "u-components-layout-sitefooter-columnTitle [&.u-components-layout-sitefooter-columnTitle]:[margin:0_0_8px]",
+                  "[&.u-components-layout-sitefooter-columnTitle]:[font-size:.9375rem]",
+                  "[&.u-components-layout-sitefooter-columnTitle]:[line-height:1.5]",
+                  "[&.u-components-layout-sitefooter-columnTitle]:[font-weight:650]",
+                  "[&.u-components-layout-sitefooter-columnTitle]:[letter-spacing:0]",
+                  "[&.u-components-layout-sitefooter-columnTitle]:[text-wrap:initial]",
+                  "max-[900px]:[&.u-components-layout-sitefooter-columnTitle]:mt-0",
                 )}
               >
-                {about.openingHours}
-              </p>
-            )}
+                Get in touch
+              </h2>
+              <address
+                className={cx(
+                  "u-components-layout-sitefooter-contactDetails [&.u-components-layout-sitefooter-contactDetails]:grid",
+                  "[&.u-components-layout-sitefooter-contactDetails]:gap-0 [&.u-components-layout-sitefooter-contactDetails]:m-0",
+                  "[&.u-components-layout-sitefooter-contactDetails]:[font-style:normal]",
+                  "[&.u-components-layout-sitefooter-contactDetails]:[font-size:.875rem]",
+                  "[&.u-components-layout-sitefooter-contactDetails]:[line-height:1.65]",
+                )}
+              >
+                {brand.phone && (
+                  <a
+                    className={cx(
+                      "u-components-layout-sitefooter-contactLink [&.u-components-layout-sitefooter-contactLink]:flex",
+                      "[&.u-components-layout-sitefooter-contactLink]:items-center",
+                      "[&.u-components-layout-sitefooter-contactLink]:[gap:10px]",
+                      "[&.u-components-layout-sitefooter-contactLink]:[min-height:32px]",
+                      "[&.u-components-layout-sitefooter-contactLink]:[width:fit-content]",
+                      "[&.u-components-layout-sitefooter-contactLink]:[max-width:100%]",
+                      "[&.u-components-layout-sitefooter-contactLink]:[color:#123158]",
+                      "[&.u-components-layout-sitefooter-contactLink_span]:min-w-0",
+                      "[&.u-components-layout-sitefooter-contactLink_svg]:[flex-shrink:0]",
+                      "[&.u-components-layout-sitefooter-contactLink_svg]:[width:18px]",
+                      "[&.u-components-layout-sitefooter-contactLink_svg]:[height:18px]",
+                      "[&.u-components-layout-sitefooter-contactLink_svg]:[color:var(--footer-accent)]",
+                      "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-contactLink:hover]:[color:var(--footer-accent)]",
+                      "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-contactLink:hover]:underline",
+                      "[@media(max-width:_900px),_(pointer:_coarse)]:[&.u-components-layout-sitefooter-contactLink]:[min-height:40px]",
+                    )}
+                    href={`tel:${brand.phone.replace(/[^+\d]/g, "")}`}
+                  >
+                    <SiteIcon name="phone" />
+                    <span>{brand.phone}</span>
+                  </a>
+                )}
+                {brand.email && (
+                  <a
+                    className={cx(
+                      "u-components-layout-sitefooter-contactLink [&.u-components-layout-sitefooter-contactLink]:flex",
+                      "[&.u-components-layout-sitefooter-contactLink]:items-center",
+                      "[&.u-components-layout-sitefooter-contactLink]:[gap:10px]",
+                      "[&.u-components-layout-sitefooter-contactLink]:[min-height:32px]",
+                      "[&.u-components-layout-sitefooter-contactLink]:[width:fit-content]",
+                      "[&.u-components-layout-sitefooter-contactLink]:[max-width:100%]",
+                      "[&.u-components-layout-sitefooter-contactLink]:[color:#123158]",
+                      "[&.u-components-layout-sitefooter-contactLink_span]:min-w-0",
+                      "[&.u-components-layout-sitefooter-contactLink_svg]:[flex-shrink:0]",
+                      "[&.u-components-layout-sitefooter-contactLink_svg]:[width:18px]",
+                      "[&.u-components-layout-sitefooter-contactLink_svg]:[height:18px]",
+                      "[&.u-components-layout-sitefooter-contactLink_svg]:[color:var(--footer-accent)]",
+                      "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-contactLink:hover]:[color:var(--footer-accent)]",
+                      "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-contactLink:hover]:underline",
+                      "[@media(max-width:_900px),_(pointer:_coarse)]:[&.u-components-layout-sitefooter-contactLink]:[min-height:40px]",
+                    )}
+                    href={`mailto:${brand.email}`}
+                  >
+                    <SiteIcon name="mail" />
+                    <span>{brand.email}</span>
+                  </a>
+                )}
+                {brand.address && (
+                  <div
+                    className={cx(
+                      "u-components-layout-sitefooter-office [&.u-components-layout-sitefooter-office_>_svg]:[flex-shrink:0]",
+                      "[&.u-components-layout-sitefooter-office_>_svg]:[width:18px]",
+                      "[&.u-components-layout-sitefooter-office_>_svg]:[height:18px]",
+                      "[&.u-components-layout-sitefooter-office_>_svg]:[color:var(--footer-accent)]",
+                      "[&.u-components-layout-sitefooter-office]:flex [&.u-components-layout-sitefooter-office]:items-start",
+                      "[&.u-components-layout-sitefooter-office]:[gap:10px] [&.u-components-layout-sitefooter-office]:mt-2",
+                      "[&.u-components-layout-sitefooter-office_>_svg]:mt-1 [&.u-components-layout-sitefooter-office_>_div]:min-w-0",
+                      "[&.u-components-layout-sitefooter-office_p]:m-0",
+                      "[&.u-components-layout-sitefooter-office_p]:[color:var(--footer-text)]",
+                      "[&.u-components-layout-sitefooter-office_p]:whitespace-pre-line",
+                      "[&.u-components-layout-sitefooter-office_p]:text-pretty",
+                    )}
+                  >
+                    <SiteIcon name="pin" />
+                    <div>
+                      <p>{brand.address}</p>
+                      <a
+                        className={cx(
+                          "u-components-layout-sitefooter-directions [&.u-components-layout-sitefooter-directions]:inline-flex",
+                          "[&.u-components-layout-sitefooter-directions]:items-center",
+                          "[&.u-components-layout-sitefooter-directions]:[min-height:32px]",
+                          "[&.u-components-layout-sitefooter-directions]:[margin-top:2px]",
+                          "[&.u-components-layout-sitefooter-directions]:[color:var(--footer-accent)]",
+                          "[&.u-components-layout-sitefooter-directions]:[font-size:.875rem]",
+                          "[&.u-components-layout-sitefooter-directions]:font-semibold",
+                          "[&.u-components-layout-sitefooter-directions]:underline",
+                          "[&.u-components-layout-sitefooter-directions]:[text-decoration-color:#9bbabc]",
+                          "[@media(hover:_hover)]:[&.u-components-layout-sitefooter-directions:hover]:[text-decoration-color:currentColor]",
+                          "[@media(max-width:_900px),_(pointer:_coarse)]:[&.u-components-layout-sitefooter-directions]:[min-height:40px]",
+                        )}
+                        href={directions}
+                        aria-label="Get directions (opens in a new tab)"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Get directions
+                      </a>
+                    </div>
+                  </div>
+                )}
+              </address>
+              {about.openingHours && (
+                <p
+                  className={cx(
+                    "u-components-layout-sitefooter-hours [&.u-components-layout-sitefooter-hours]:whitespace-pre-line",
+                    "[&.u-components-layout-sitefooter-hours]:[margin:8px_0_0_30px]",
+                    "[&.u-components-layout-sitefooter-hours]:[color:var(--footer-text)]",
+                    "[&.u-components-layout-sitefooter-hours]:[font-size:.875rem]",
+                  )}
+                >
+                  {about.openingHours}
+                </p>
+              )}
+            </div>
           </div>
-        </div>
+        )}
 
         <div
           className={cx(
@@ -271,7 +273,7 @@ export default function SiteFooter() {
             "[&.u-components-layout-sitefooter-navigationGroup]:grid",
             "[&.u-components-layout-sitefooter-navigationGroup]:[grid-template-columns:repeat(5,_minmax(0,_1fr))]",
             "[&.u-components-layout-sitefooter-navigationGroup]:gap-6",
-            "[&.u-components-layout-sitefooter-navigationGroup]:[border-top:1px_solid_var(--footer-line)]",
+            compact ? "" : "[&.u-components-layout-sitefooter-navigationGroup]:[border-top:1px_solid_var(--footer-line)]",
             "[&.u-components-layout-sitefooter-navigationGroup]:py-5",
             "max-[1100px]:[&.u-components-layout-sitefooter-navigationGroup]:[grid-template-columns:repeat(3,_minmax(0,_1fr))]",
             "max-[1100px]:[&.u-components-layout-sitefooter-navigationGroup]:gap-5",

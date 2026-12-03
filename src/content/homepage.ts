@@ -1,3 +1,5 @@
+import { CONSULTATION_HREF } from "@/lib/site-config";
+
 export const companyName = "Eduvision Enterprises Pvt. Ltd.";
 
 export const homepage = {
@@ -8,7 +10,7 @@ export const homepage = {
     actions: [
       { label: "Explore Study Opportunities", href: "/education" },
       { label: "Work & Earn Abroad", href: "/work-and-earn-abroad" },
-      { label: "Get Free Consultation", href: "/free-consultation" },
+      { label: "Get Free Consultation", href: CONSULTATION_HREF },
     ],
   },
   about: {

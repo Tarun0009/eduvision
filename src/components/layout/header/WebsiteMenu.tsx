@@ -1,5 +1,6 @@
 "use client";
 import { cx } from "@/lib/class-names";
+import { CONSULTATION_HREF } from "@/lib/site-config";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { NavigationItem } from "@/content/navigation";
@@ -308,7 +309,7 @@ export default function WebsiteMenu({
             )}
             <Link
               className={cx("u-components-navigation-websitemenu-consultation")}
-              href="/free-consultation"
+              href={CONSULTATION_HREF}
               onClick={onNavigate}
             >
               Get Free Consultation

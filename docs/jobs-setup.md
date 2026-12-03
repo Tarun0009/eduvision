@@ -29,20 +29,23 @@ Applicants receive a reference that helps staff locate their record but does not
 - The existing enquiry email function handles **consultation enquiries only**. Job applications do not send email notifications.
 - Agree a retention period with the business. This version has no automatic retention purge or cross-device recovery.
 
-Domestic study and digital marketing retain the existing consultation form. Jobs add a separate section; authored homepage/service copy stays unchanged.
+The **Apply now** button on job cards and **Apply for this job** button on detail pages open the same reusable application modal for the selected vacancy. Each modal retains entered details and the selected PDF when closed and reopened on the same page; leaving the page discards an unsent draft. It supports keyboard focus, Escape and backdrop dismissal, and locks dismissal during submission. The vacancy editor uses the same modal for application previews. Closed public vacancies do not show an apply button.
+
+Domestic study and digital marketing retain the existing consultation form. Job applications remain separate; authored homepage/service copy stays unchanged.
 
 ## Component map
 
-| Area                                      | Location                                                           |
-| ----------------------------------------- | ------------------------------------------------------------------ |
-| Thin routes                               | `src/app/jobs`, `src/app/admin/jobs`, `src/app/admin/applications` |
-| Models, validation, countries and samples | `src/features/jobs/{types,validation,countries,sample-jobs}.ts`    |
-| Country cards, listings and details       | `src/features/jobs/components/`                                    |
-| Form, submission and local samples        | `src/features/jobs/applications/`                                  |
-| Vacancy editing and application review    | `src/features/jobs/admin/`                                         |
-| Shared publication transactions           | `src/lib/cms/repository.ts`                                        |
-| Server reads and sitemap                  | `src/features/jobs/api/public-jobs.ts`, `src/app/sitemap.ts`       |
-| Access rules and indexes                  | `firestore.rules`, `storage.rules`, `firestore.indexes.json`       |
+| Area                                                  | Location                                                           |
+| ----------------------------------------------------- | ------------------------------------------------------------------ |
+| Thin routes                                           | `src/app/jobs`, `src/app/admin/jobs`, `src/app/admin/applications` |
+| Models, validation, countries and samples             | `src/features/jobs/{types,validation,countries,sample-jobs}.ts`    |
+| Country cards, listings and details                   | `src/features/jobs/components/`                                    |
+| Application modal, form, submission and local samples | `src/features/jobs/applications/`                                  |
+| Shared modal shell                                    | `src/components/ui/Modal.tsx`                                      |
+| Vacancy editing and application review                | `src/features/jobs/admin/`                                         |
+| Shared publication transactions                       | `src/lib/cms/repository.ts`                                        |
+| Server reads and sitemap                              | `src/features/jobs/api/public-jobs.ts`, `src/app/sitemap.ts`       |
+| Access rules and indexes                              | `firestore.rules`, `storage.rules`, `firestore.indexes.json`       |
 
 ## Verification and reference
 

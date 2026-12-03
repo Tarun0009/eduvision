@@ -4,7 +4,7 @@ The source is `website-content-brief.txt`, copied from the text attachment suppl
 
 ## Content coverage
 
-The public catalogue contains 48 pages including the homepage:
+The public catalogue covers the following pages:
 
 - Homepage: hero, about, three core services, why choose us, five-step process, school outreach and final consultation CTA, in the supplied order.
 - About Us: supplied introduction, mission, vision, values and journey.
@@ -13,10 +13,12 @@ The public catalogue contains 48 pages including the homepage:
 - Digital marketing: overview and all nine authored service pages. Online Reputation Management and Graphic Designing & Video Editing are included in the main service list and menu; no extra service descriptions were invented.
 - Company and outreach: Why Choose Us, school/student outreach, Our Team, Careers and Contact Us.
 - Resources: Blog, FAQs, Success Stories, Events & Webinars and Student Resources.
-- Conversion: Free Consultation, Apply Now, Enquiry Form, Partner With Us and Thank You.
+- Conversion: the consultation form on Contact Us, Apply Now, Enquiry Form, Partner With Us and Thank You.
 - Legal: existing factual privacy notice, supplied education/work disclaimers, and Terms & Conditions and Refund & Cancellation routes awaiting approved policy text.
 
-The header uses the seven requested navigation items and Apply Now. Admissions, Work & Earn Abroad and Digital Marketing have grouped dropdowns. The footer has the five requested columns plus legal links and the existing contact/social details. Previously published route names redirect permanently to the new paths.
+The header uses the seven requested navigation items and Book Consultation. Admissions, Work & Earn Abroad and Digital Marketing have grouped dropdowns. The footer has the five requested columns plus legal links and the existing contact/social details. Previously published route names redirect permanently to the new paths.
+
+Book Consultation and Get Free Consultation links use `/contact-us#book`. The former `/free-consultation` page redirects permanently to that form, preserving incoming query parameters, and is excluded from the page catalogue and sitemap. Existing forms within the homepage and service pages remain available.
 
 ## Content that needs actual records
 
@@ -33,7 +35,7 @@ The shared form has Full Name, Mobile Number, Email Address, Service Interested 
 
 The existing Firebase write, validation, honeypot, rules and notification integration are retained. The new Thank You route displays a receipt only after a saved enquiry has stored a recent reference in the current browser session. It is not indexed.
 
-There is no Firebase configuration in this workspace. The interface therefore displays an email fallback and disables submission. Configuring the project and verifying a real authorised enquiry remains a release prerequisite; browser checks alone cannot verify live delivery.
+Firebase settings belong in the ignored local environment file and the hosting provider's environment settings. The form displays an email fallback and disables submission when configuration is missing. A configured default Firestore database, deployed security rules and a real authorised enquiry are required to verify live delivery; browser checks alone cannot verify it.
 
 The homepage and service-page copy remain code-managed under `src/content`. The admin phase now provides enquiry management, article publishing and business settings. Contact information and approved profiles/testimonials continue to use the existing CMS schema. See [admin setup](admin-setup.md) and the [feature map](admin-architecture.md). The client-supplied marketing additions are maintained separately from the original brief.
 
