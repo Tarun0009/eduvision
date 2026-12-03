@@ -1,11 +1,12 @@
+import { cx } from "@/lib/class-names";
 import type { ReactNode } from "react";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
-import styles from "./PublicPage.module.css";
+import styles from "./PublicPage.styles";
 
 export default function PublicPage({ children }: { children: ReactNode }) {
   return (
-    <div className={styles.page}>
+    <div className={cx(styles.page)}>
       <SiteHeader />
       <main id="main-content">{children}</main>
       <SiteFooter />

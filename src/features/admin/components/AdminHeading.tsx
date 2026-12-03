@@ -1,5 +1,6 @@
+import { cx } from "@/lib/class-names";
 import type { ReactNode } from "react";
-import styles from "../admin.module.css";
+import styles from "../admin.styles";
 export default function AdminHeading({
   title,
   description,
@@ -10,12 +11,12 @@ export default function AdminHeading({
   actions?: ReactNode;
 }) {
   return (
-    <div className={styles.heading}>
+    <div className={cx(styles.heading)}>
       <div>
         <h1>{title}</h1>
         <p>{description}</p>
       </div>
-      {actions && <div className={styles.actions}>{actions}</div>}
+      {actions && <div className={cx(styles.actions)}>{actions}</div>}
     </div>
   );
 }

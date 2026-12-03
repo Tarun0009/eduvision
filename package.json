@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test tests/content.test.mjs tests/website-brief.test.mjs tests/blog.test.mjs tests/public-blog.test.mjs",
-    "test:rules": "node --test tests/firestore.test.mjs"
+    "test": "node --test tests/content.test.mjs tests/website-brief.test.mjs tests/blog.test.mjs tests/public-blog.test.mjs tests/jobs.test.mjs",
+    "test:rules": "node --test tests/firestore.test.mjs tests/jobs-rules.test.mjs"
   },
   "dependencies": {
     "firebase": "^13.4.0",

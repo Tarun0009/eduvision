@@ -1,8 +1,9 @@
+import { cx } from "@/lib/class-names";
 import type { BlogContent } from "../types";
-import styles from "../blog.module.css";
+import styles from "../blog.styles";
 export default function ArticleContent({ post }: { post: BlogContent }) {
   return (
-    <div className={styles.prose}>
+    <div className={cx(styles.prose)}>
       {post.blocks.map((block) =>
         block.type === "heading" ? (
           <h2 key={block.id} id={block.id}>

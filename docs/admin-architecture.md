@@ -1,17 +1,17 @@
 # Admin and blog feature map
 
-| Patch | Responsibility | Main files |
-| --- | --- | --- |
-| Access and shell | Claim checks, sign-in/reset, workspace navigation, preview mode | `src/features/admin/auth/`, `AdminProvider.tsx`, `OverviewPage.tsx` |
-| Enquiries | Read-only visitor details, follow-up editor, pagination, CSV | `src/features/enquiries/admin/` |
-| Blog management | List, article editor, typed blocks, publish validation | `src/features/blog/admin/`, `types.ts`, `validation.ts` |
-| Public blog | Article cards, reading layout, metadata and published feed | `src/features/blog/components/`, `src/app/blog/`, `src/app/api/blog/` |
-| Business settings | Contact/social, team and testimonials | `src/features/admin/settings/` |
-| Persistence | Transactions, revision conflicts, public reads, isolated preview store | `src/lib/cms/` |
-| Shared controls | Buttons, labelled fields, upload processing, unsaved changes | `src/components/ui/`, `src/features/admin/components/`, `hooks/` |
-| Marketing additions | Client-supplied supplemental services | `src/content/marketing-additions.ts` |
+| Patch               | Responsibility                                                         | Main files                                                            |
+| ------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Access and shell    | Claim checks, sign-in/reset, workspace navigation, preview mode        | `src/features/admin/auth/`, `AdminProvider.tsx`, `OverviewPage.tsx`   |
+| Enquiries           | Read-only visitor details, follow-up editor, pagination, CSV           | `src/features/enquiries/admin/`                                       |
+| Blog management     | List, article editor, typed blocks, publish validation                 | `src/features/blog/admin/`, `types.ts`, `validation.ts`               |
+| Public blog         | Article cards, reading layout, metadata and published feed             | `src/features/blog/components/`, `src/app/blog/`, `src/app/api/blog/` |
+| Business settings   | Contact/social, team and testimonials                                  | `src/features/admin/settings/`                                        |
+| Persistence         | Transactions, revision conflicts, public reads, isolated preview store | `src/lib/cms/`                                                        |
+| Shared controls     | Buttons, labelled fields, upload processing, unsaved changes           | `src/components/ui/`, `src/features/admin/components/`, `hooks/`      |
+| Marketing additions | Client-supplied supplemental services                                  | `src/content/marketing-additions.ts`                                  |
 
-Route files compose feature modules. Styling stays in CSS Modules. The existing content schema is retained so published business details and legacy records remain compatible; the replacement admin does not expose its old page-building controls.
+Route files compose feature modules. Styling stays in Tailwind utility presets. The existing content schema is retained so published business details and legacy records remain compatible; the replacement admin does not expose its old page-building controls.
 
 ## Data boundaries
 

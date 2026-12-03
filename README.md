@@ -6,10 +6,12 @@ The homepage has the seven requested sections. The site includes the 30 authored
 
 ## Run locally
 
-~~~bash
+Styling uses Tailwind utilities throughout the public website and admin. See [the Tailwind component and styling guide](docs/tailwind-styling.md).
+
+```bash
 npm install
 npm run dev
-~~~
+```
 
 Open http://localhost:3000. Firebase is not configured in this workspace: enquiry submission is disabled and offers the configured email address as a fallback. The existing /admin demo is available directly, but has no public navigation link and is not indexed.
 
@@ -28,6 +30,8 @@ The admin workspace now contains Overview, Enquiries, Blog posts and Website set
 
 ## Domain and deployment
 
+Jobs abroad adds country browsing, homepage vacancy cards and a separate résumé application form. `/admin/jobs` manages vacancies; `/admin/applications` manages applicants and private reviews. There is no public tracking page. Preview vacancies appear until Firebase is configured, with no sample badges on cards. Read [jobs setup and the component map](docs/jobs-setup.md) before enabling live applications.
+
 The canonical public address is https://eduvision.co.in, defined in src/lib/site-config.ts. Page metadata and the sitemap use this address. The new routes permanently redirect the previous /about, /study-abroad, /domestic-study, /study-in-india, /work-abroad, /digital-marketing and /privacy addresses to their corresponding routes in the supplied sitemap.
 
 This implementation changes repository files only; it does not change DNS or publish a deployment. The existing Vercel project can build the repository with its Next.js preset. Set the Firebase environment values from .env.example before building to enable enquiry delivery, then deploy the matching rules and notification function below. Domain settings remain separate from source changes.
@@ -35,32 +39,27 @@ This implementation changes repository files only; it does not change DNS or pub
 ## One-time Firebase setup (site manager)
 
 1. Create/select a Firebase project and register a web app.
-2. Enable **Authentication > Email/Password**, create a **Cloud Firestore** database, and enable **Cloud Storage** for image uploads.
+2. Enable **Authentication > Email/Password** for administrators and **Anonymous** for job applicants, create a **Cloud Firestore** database, and enable **Cloud Storage** for images and private résumés. Follow [the complete setup guide](docs/admin-setup.md) for billing, domains and Storage CORS.
 3. Copy `.env.example` to `.env.local` and fill in the web app settings from Firebase project settings. Also set them in the hosting environment before building. These are public Firebase web-app settings; never put service-account credentials in `NEXT_PUBLIC_*` variables.
 4. Select the Firebase project and deploy the security rules:
 
    ```bash
-   firebase use --add
-   firebase deploy --only firestore:rules,storage
+   firebase login
+   firebase deploy --only "firestore:rules,firestore:indexes,storage" --project YOUR_PROJECT_ID
    ```
 
-5. Create the client's account in Firebase Authentication. From a trusted environment with the Firebase Admin SDK configured, grant its UID the admin custom claim, preserving any existing claims:
+5. Create the client's Email/Password account in Firebase Authentication. From a trusted terminal with Admin SDK credentials configured as described in [admin setup](docs/admin-setup.md), grant its UID the admin claim while preserving existing claims:
 
-   ```js
-   import { initializeApp, applicationDefault } from "firebase-admin/app";
-   import { getAuth } from "firebase-admin/auth";
-
-   initializeApp({ credential: applicationDefault() });
-   const auth = getAuth();
-   const user = await auth.getUser("FIREBASE_AUTH_UID");
-   await auth.setCustomUserClaims(user.uid, { ...user.customClaims, admin: true });
+   ```powershell
+   npm --prefix functions run admin:access -- --project YOUR_PROJECT_ID --uid FIREBASE_AUTH_UID --grant
    ```
 
    Keep Admin SDK credentials out of the browser and this repository. Sign out and back in after assigning access. Add the deployed website domain to Firebase Authentication's authorised domains if needed.
+
 6. Build/deploy the Next.js application with the Firebase settings. Sign in at `/admin`, review Website settings and contact details, then **Publish settings** to initialise the published content document. A missing document uses the bundled defaults; unreadable or invalid stored content is not overwritten automatically by the editor.
 7. Check one enquiry, one image upload, a saved draft, and a publication on the deployed site before client handover.
 
-The site is not connected to a live Firebase project in this workspace. The initial setup and deployment above must be completed before persistent content management is available to the client.
+The initial setup and deployment above must be completed before persistent content management is available to the client. Admin preview is available only in local development with Firebase unconfigured; production builds require configuration and an authorised account.
 
 Before publishing, verify the contact information, review the existing privacy notice, and supply the missing company and policy records described in docs/website-implementation.md. Existing enquiry records and storage rules remain compatible with the new service labels.
 
@@ -120,7 +119,7 @@ If child process spawning is restricted, use `node tests/firestore.test.mjs`. Th
 
 ## Folder structure
 
-~~~text
+```text
 src/
   app/
     page.tsx                     Homepage route and canonical metadata
@@ -139,12 +138,12 @@ src/
     providers/                   Validated published CMS content
     sections/PageHero.tsx         Shared page introduction
   features/
-    home/                        Seven-section homepage and scoped CSS
-      components/ServiceCard.tsx  Reusable service card with its own CSS Module
+    home/                        Seven-section homepage and Tailwind utility presets
+      components/ServiceCard.tsx  Reusable service card with its own Tailwind preset
     website/                     Shared catalogue page rendering and page lists
       components/                Content sections, contact details and approved profiles
     enquiries/
-      EnquirySection.tsx         Shared consultation layout with scoped CSS
+      EnquirySection.tsx         Shared consultation layout with Tailwind utility presets
       LeadForm.tsx               Five fixed fields and submission state
       LeadFormFromQuery.tsx      Validated URL and page context
       enquiry-config.ts         Service choices, prompts, stored source mapping
@@ -165,9 +164,9 @@ public/
 tests/
   content.test.mjs               Existing CMS validation coverage
   website-brief.test.mjs         Authored text and URL fidelity
-~~~
+```
 
-Routes compose reusable features. Put common controls in components/ui and public copy in src/content. Page layouts use CSS Modules; app/globals.css and app/agency.css retain shared foundations and existing admin styles. Read the installed Next.js guides in node_modules/next/dist/docs before changing framework APIs, as required by AGENTS.md.
+Routes compose reusable features. Put common controls in components/ui and public copy in src/content. Page layouts use Tailwind utility presets; app/globals.css contains only Tailwind imports and animation tokens; styles/shared.ts holds shared utility presets. Read the installed Next.js guides in node_modules/next/dist/docs before changing framework APIs, as required by AGENTS.md.
 
 ## Interaction and image behaviour
 
@@ -181,6 +180,6 @@ Successful Firestore writes produce a reference and navigate to /thank-you. Dire
 
 Default photography and the logo use existing local WebP assets, responsive sizes and below-fold lazy loading. Image sources remain in public/images/SOURCES.txt. Photographs illustrate services and are not presented as client results or partner institutions. Hover effects respect reduced-motion preferences.
 
-Shared public-page layouts live in components/sections/PageHero and features/website, with consultation and policy layouts in their respective feature folders. PageHero has its own CSS Module for framed photographic introductions and text-only headings. Breadcrumbs occupy their own row and image crops use lib/image-assets. Service content uses service-content.module.css to align the existing supporting paragraphs beside a clear services list on desktop; it stacks in reading order on mobile. Related-page cards and FAQs share consistent spacing. The consultation panel has no outer form frame and keeps the same fields for every service.
+Shared public-page layouts live in components/sections/PageHero and features/website, with consultation and policy layouts in their respective feature folders. PageHero has its own Tailwind preset for framed photographic introductions and text-only headings. Breadcrumbs occupy their own row and image crops use lib/image-assets. Service content uses service-content.styles.ts to align the existing supporting paragraphs beside a clear services list on desktop; it stacks in reading order on mobile. Related-page cards and FAQs share consistent spacing. The consultation panel has no outer form frame and keeps the same fields for every service.
 
 Public review should cover desktop/tablet/mobile widths, enlarged text, dropdown keyboard behaviour, service context, form dimensions and retained drafts, FAQ disclosures, redirects, canonical metadata, images and internal links. Live enquiry delivery requires a configured Firebase project and an authorised end-to-end submission before release.

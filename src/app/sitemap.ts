@@ -3,11 +3,15 @@ import { SITE_URL } from "@/lib/site-config";
 import { websitePages } from "@/content/page-catalog";
 import { listPublicPosts } from "@/lib/cms/public-blog";
 import { connection } from "next/server";
+import { jobCountries } from "@/features/jobs/countries";
+import { listPublicJobs } from "@/lib/cms/public-jobs";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
   const entries: MetadataRoute.Sitemap = [
     "",
+    "/jobs",
+    ...jobCountries.map((country) => "/jobs/country/" + country.slug),
     ...websitePages.filter((page) => !page.noindex).map((page) => page.path),
   ].map((path) => ({ url: `${SITE_URL}${path}` }));
   let cursor = "";
@@ -19,6 +23,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: post.updatedAt,
       });
     cursor = page.cursor ?? "";
+  } while (cursor && entries.length < 49900);
+  do {
+    const page = await listPublicJobs(cursor);
+    for (const job of page.jobs)
+      entries.push({ url: `${SITE_URL}/jobs/${job.slug}` });
+    cursor = page.cursor;
   } while (cursor && entries.length < 49900);
   return entries;
 }

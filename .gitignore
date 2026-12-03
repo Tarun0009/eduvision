@@ -34,9 +34,19 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Local environment values; only empty/example templates belong in Git.
 .env*
 !.env.example
+
+# Local credentials and private keys
+/secrets/
+/.secrets/
+*firebase-adminsdk*.json
+*service-account*.json
+*serviceAccount*.json
+*.key
+*.p12
+*.pfx
 
 # vercel
 .vercel

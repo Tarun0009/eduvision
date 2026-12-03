@@ -1,7 +1,8 @@
+import { cx } from "@/lib/class-names";
 import { Button } from "@/components/ui/Button";
 import AdminField from "@/features/admin/components/AdminField";
 import type { BlogBlock } from "../types";
-import styles from "@/features/admin/admin.module.css";
+import styles from "@/features/admin/admin.styles";
 export default function BlockEditor({
   blocks,
   onChange,
@@ -15,22 +16,22 @@ export default function BlockEditor({
     onChange(next);
   }
   return (
-    <section className={styles.card}>
+    <section className={cx(styles.card)}>
       <h2>Article content</h2>
-      <p className={styles.help}>
+      <p className={cx(styles.help)}>
         Build the article with paragraphs, section headings, lists and quotes.
         List items go on separate lines.
       </p>
       {blocks.map((block, i) => (
-        <div className={styles.record} key={block.id}>
-          <div className={styles.recordHeader}>
+        <div className={cx(styles.record)} key={block.id}>
+          <div className={cx(styles.recordHeader)}>
             <strong>
               {i + 1}. {block.type}
             </strong>
-            <div className={styles.actions}>
+            <div className={cx(styles.actions)}>
               <button
                 type="button"
-                className={styles.linkButton}
+                className={cx(styles.linkButton)}
                 disabled={!i}
                 aria-label={`Move block ${i + 1} up`}
                 onClick={() => move(i, -1)}
@@ -39,7 +40,7 @@ export default function BlockEditor({
               </button>
               <button
                 type="button"
-                className={styles.linkButton}
+                className={cx(styles.linkButton)}
                 disabled={i === blocks.length - 1}
                 aria-label={`Move block ${i + 1} down`}
                 onClick={() => move(i, 1)}
@@ -48,7 +49,7 @@ export default function BlockEditor({
               </button>
               <button
                 type="button"
-                className={styles.linkButton}
+                className={cx(styles.linkButton)}
                 aria-label={`Remove block ${i + 1}`}
                 onClick={() =>
                   onChange(blocks.filter((b) => b.id !== block.id))
@@ -71,7 +72,7 @@ export default function BlockEditor({
           />
         </div>
       ))}
-      <div className={styles.actions}>
+      <div className={cx(styles.actions)}>
         {(["paragraph", "heading", "list", "quote"] as const).map((type) => (
           <Button
             key={type}

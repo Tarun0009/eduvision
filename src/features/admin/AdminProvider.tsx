@@ -1,4 +1,6 @@
 "use client";
+
+import { cx } from "@/lib/class-names";
 import {
   createContext,
   useContext,
@@ -11,8 +13,9 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { firebaseConfigured } from "@/lib/firebase";
 import { useAdminAuth } from "./auth/useAdminAuth";
+import { adminPreviewEnabled } from "./auth/config";
 import AdminGate from "./auth/AdminGate";
-import styles from "./admin.module.css";
+import styles from "./admin.styles";
 const Context = createContext<{
   demo: boolean;
   dirty: boolean;
@@ -23,6 +26,8 @@ export const useAdmin = () => useContext(Context);
 const navigation = [
   ["Overview", "/admin"],
   ["Enquiries", "/admin/enquiries"],
+  ["Jobs abroad", "/admin/jobs"],
+  ["Job applications", "/admin/applications"],
   ["Blog posts", "/admin/blog"],
   ["Website settings", "/admin/settings"],
 ];
@@ -40,16 +45,20 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
-  if (!(firebaseConfigured ? access.allowed : demo))
+  if (
+    !(firebaseConfigured
+      ? access.allowed && !access.loading
+      : adminPreviewEnabled && demo)
+  )
     return <AdminGate access={access} onPreview={() => setDemo(true)} />;
   return (
     <Context.Provider value={{ demo, dirty, setDirty, confirmLeave }}>
-      <div className={styles.workspace}>
-        <aside className={styles.sidebar}>
-          <div className={styles.wordmark}>
+      <div className={cx(styles.workspace)}>
+        <aside className={cx(styles.sidebar)}>
+          <div className={cx(styles.wordmark)}>
             EDUVISION<small>Website management</small>
           </div>
-          <nav className={styles.nav} aria-label="Admin navigation">
+          <nav className={cx(styles.nav)} aria-label="Admin navigation">
             {navigation.map(([label, href]) => (
               <Link
                 key={href}
@@ -71,15 +80,15 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <div className={styles.sidebarBottom}>
+          <div className={cx(styles.sidebarBottom)}>
             <Link href="/" target="_blank" rel="noopener noreferrer">
               View website
             </Link>
             <span>Content and customer enquiries</span>
           </div>
         </aside>
-        <div className={styles.main}>
-          <header className={styles.topbar}>
+        <div className={cx(styles.main)}>
+          <header className={cx(styles.topbar)}>
             <p>{demo ? "Preview workspace" : access.user?.email}</p>
             <Button
               variant="secondary"
@@ -97,15 +106,15 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
               {demo ? "Exit preview" : "Sign out"}
             </Button>
           </header>
-          <main className={styles.body} id="admin-main">
+          <main className={cx(styles.body)} id="admin-main">
             {demo && (
-              <p className={styles.notice}>
+              <p className={cx(styles.notice)}>
                 Preview mode. Practice changes stay in this tab; the public
                 website is unchanged.
               </p>
             )}
             {error && (
-              <p className={styles.error} role="alert">
+              <p className={cx(styles.error)} role="alert">
                 {error}
               </p>
             )}

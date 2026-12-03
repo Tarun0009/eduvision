@@ -23,7 +23,10 @@ function references(area: ManagedArea, id: string) {
         draft: doc(db, "siteContent", "draft"),
         published: doc(db, "siteContent", "published"),
       }
-    : { draft: doc(db, "blogDrafts", id), published: doc(db, "blogPosts", id) };
+    : {
+        draft: doc(db, area === "jobs" ? "jobDrafts" : "blogDrafts", id),
+        published: doc(db, area === "jobs" ? "jobs" : "blogPosts", id),
+      };
 }
 function record<T>(
   exists: boolean,
@@ -124,24 +127,25 @@ export async function saveManaged<T>(
     };
   });
 }
-export async function unpublishBlog(
+async function unpublishRecord(
   id: string,
   expected: Versions,
   demo: boolean,
   removeDraft = false,
+  area: "blog" | "jobs" = "blog",
 ) {
   if (demo) {
-    const pair = readPreview("blog", id);
+    const pair = readPreview(area, id);
     if (JSON.stringify(versionsOf(pair)) !== JSON.stringify(expected))
       throw new Error(CONFLICT_MESSAGE);
-    writePreview("blog", id, {
+    writePreview(area, id, {
       draft: removeDraft ? null : pair.draft,
       published: null,
     });
     return;
   }
   if (!db || !auth?.currentUser) throw new Error("Sign in again.");
-  const refs = references("blog", id);
+  const refs = references(area, id);
   await runTransaction(db, async (t) => {
     const [draft, published] = await Promise.all([
       t.get(refs.draft),
@@ -156,3 +160,15 @@ export async function unpublishBlog(
     if (removeDraft) t.delete(refs.draft);
   });
 }
+export const unpublishBlog = (
+  id: string,
+  expected: Versions,
+  demo: boolean,
+  removeDraft = false,
+) => unpublishRecord(id, expected, demo, removeDraft, "blog");
+export const unpublishJob = (
+  id: string,
+  expected: Versions,
+  demo: boolean,
+  removeDraft = false,
+) => unpublishRecord(id, expected, demo, removeDraft, "jobs");

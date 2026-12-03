@@ -12,14 +12,13 @@ export function resolveImageAsset(source: string): string {
   return localWebpImages[source] ?? source;
 }
 
-const imagePositions: Record<string, string> = {
-  "/images/study-india.webp": "50% 74%",
-  "/images/work-abroad.webp": "50% 40%",
-  "/images/students-campus.webp": "50% 58%",
-  "/images/study-abroad.webp": "50% 58%",
+/** Static classes keep image crops available to Tailwind's source scanner. */
+const imagePositionClasses: Record<string, string> = {
+  "/images/study-india.webp": "object-[50%_74%]",
+  "/images/work-abroad.webp": "object-[50%_40%]",
+  "/images/students-campus.webp": "object-[50%_58%]",
+  "/images/study-abroad.webp": "object-[50%_58%]",
 };
-
-/** Keep people in frame when portrait assets are used in landscape layouts. */
-export function imageFocalPoint(source: string): string {
-  return imagePositions[resolveImageAsset(source)] ?? "50% 50%";
+export function imagePositionClass(source: string): string {
+  return imagePositionClasses[resolveImageAsset(source)] ?? "object-center";
 }

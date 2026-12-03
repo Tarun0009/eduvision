@@ -1,4 +1,6 @@
 "use client";
+
+import { cx } from "@/lib/class-names";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { useAdmin } from "@/features/admin/AdminProvider";
@@ -8,7 +10,7 @@ import { downloadEnquiries } from "./export";
 import { indiaToday, statuses, type AdminLead } from "./types";
 import EnquiryTable from "./EnquiryTable";
 import EnquiryDetails from "./EnquiryDetails";
-import styles from "@/features/admin/admin.module.css";
+import styles from "@/features/admin/admin.styles";
 export default function EnquiriesPage() {
   const { demo, confirmLeave } = useAdmin(),
     data = useEnquiries(demo);
@@ -35,7 +37,7 @@ export default function EnquiriesPage() {
         description="Review requests, assign an advisor and keep track of the next conversation."
       />
       {data.error && (
-        <p role="alert" className={styles.error}>
+        <p role="alert" className={cx(styles.error)}>
           {data.error}
         </p>
       )}
@@ -55,9 +57,9 @@ export default function EnquiriesPage() {
           }}
         />
       ) : (
-        <section className={styles.card}>
-          <div className={styles.toolbar}>
-            <div className={styles.field + " " + styles.search}>
+        <section className={cx(styles.card)}>
+          <div className={cx(styles.toolbar)}>
+            <div className={cx(styles.field + " " + styles.search)}>
               <label htmlFor="enquiry-search">Search loaded enquiries</label>
               <input
                 id="enquiry-search"
@@ -67,7 +69,7 @@ export default function EnquiriesPage() {
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
-            <div className={styles.field}>
+            <div className={cx(styles.field)}>
               <label htmlFor="enquiry-filter">Status</label>
               <select
                 id="enquiry-filter"
@@ -88,7 +90,7 @@ export default function EnquiriesPage() {
               Export results
             </Button>
           </div>
-          <label className={styles.check}>
+          <label className={cx(styles.check)}>
             <input
               type="checkbox"
               checked={due}
@@ -111,7 +113,7 @@ export default function EnquiriesPage() {
               Load more enquiries
             </Button>
           )}
-          <p className={styles.help} style={{ marginTop: 16 }}>
+          <p className={cx(styles.help, "mt-[16px]")}>
             Showing {visible.length} of {data.leads.length} loaded enquiries.
             Exports include the current filtered results.
           </p>

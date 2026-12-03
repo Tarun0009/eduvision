@@ -1,5 +1,6 @@
+import { cx } from "@/lib/class-names";
 import { useId, type ReactNode } from "react";
-import styles from "../admin.module.css";
+import styles from "../admin.styles";
 type Props = {
   label: string;
   value: string;
@@ -35,7 +36,7 @@ export default function AdminField({
     "aria-describedby": help ? id + "-help" : undefined,
   };
   return (
-    <div className={styles.field}>
+    <div className={cx(styles.field)}>
       <label htmlFor={id}>{label}</label>
       {multiline ? (
         <textarea {...props} rows={4} />
@@ -43,7 +44,7 @@ export default function AdminField({
         <input {...props} type={type} />
       )}
       {help && (
-        <p className={styles.help} id={id + "-help"}>
+        <p className={cx(styles.help)} id={id + "-help"}>
           {help}
         </p>
       )}

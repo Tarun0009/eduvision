@@ -1,10 +1,11 @@
+import { cx } from "@/lib/class-names";
 import type { Metadata } from "next";
 import PublicPage from "@/components/layout/PublicPage";
 import PageHero from "@/components/sections/PageHero";
 import { blogTopics, getWebsitePage } from "@/content/page-catalog";
 import { listPublicPosts } from "@/lib/cms/public-blog";
 import BlogFeed from "@/features/blog/components/BlogFeed";
-import styles from "@/features/blog/blog.module.css";
+import styles from "@/features/blog/blog.styles";
 const page = getWebsitePage("/blog")!;
 export const metadata: Metadata = {
   title: page.metaTitle,
@@ -25,14 +26,14 @@ export default async function Page() {
         title={page.title}
         description={page.intro[0]}
       />
-      <div className="container">
+      <div className={cx("container")}>
         <BlogFeed initial={initial} />
-        <section className={styles.section}>
+        <section className={cx(styles.section)}>
           <h2>Blog Categories</h2>
           <p>Suggested Blog Topics</p>
-          <div className={styles.topics}>
+          <div className={cx(styles.topics)}>
             {blogTopics.map((topic) => (
-              <article className={styles.topic} key={topic.category}>
+              <article className={cx(styles.topic)} key={topic.category}>
                 <p>{topic.category}</p>
                 <h3>{topic.title}</h3>
               </article>

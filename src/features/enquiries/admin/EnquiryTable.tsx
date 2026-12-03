@@ -1,6 +1,7 @@
+import { cx } from "@/lib/class-names";
 import { Button } from "@/components/ui/Button";
 import type { AdminLead } from "./types";
-import styles from "@/features/admin/admin.module.css";
+import styles from "@/features/admin/admin.styles";
 export default function EnquiryTable({
   leads,
   onSelect,
@@ -9,8 +10,8 @@ export default function EnquiryTable({
   onSelect: (lead: AdminLead) => void;
 }) {
   return (
-    <div className={styles.tableWrap}>
-      <table className={styles.table}>
+    <div className={cx(styles.tableWrap)}>
+      <table className={cx(styles.table)}>
         <thead>
           <tr>
             <th>Enquiry</th>
@@ -49,7 +50,7 @@ export default function EnquiryTable({
                 <small>{l.assignedTo || "Unassigned"}</small>
               </td>
               <td>
-                <span className={styles.badge}>{l.status}</span>
+                <span className={cx(styles.badge)}>{l.status}</span>
               </td>
               <td>
                 <Button variant="secondary" onClick={() => onSelect(l)}>

@@ -1,3 +1,4 @@
+import { cx } from "@/lib/class-names";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import AdminProvider from "@/features/admin/AdminProvider";
@@ -15,7 +16,7 @@ export default function AdminLayout({
   return (
     <Suspense
       fallback={
-        <main className="container" style={{ paddingBlock: 100 }}>
+        <main className={cx("container", "py-[100px]")}>
           <p role="status">Loading workspace…</p>
         </main>
       }

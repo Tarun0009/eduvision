@@ -1,4 +1,6 @@
 "use client";
+
+import { cx } from "@/lib/class-names";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -17,7 +19,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { useAdmin } from "@/features/admin/AdminProvider";
 import AdminHeading from "@/features/admin/components/AdminHeading";
 import type { BlogContent } from "../types";
-import styles from "@/features/admin/admin.module.css";
+import styles from "@/features/admin/admin.styles";
 type Row = { id: string; title: string; category: string; published: boolean };
 export default function BlogList() {
   const { demo } = useAdmin(),
@@ -104,8 +106,8 @@ export default function BlogList() {
         description="Manage articles and their public versions."
         actions={<ButtonLink href="/admin/blog/new">New article</ButtonLink>}
       />
-      <section className={styles.card}>
-        <div className={styles.field}>
+      <section className={cx(styles.card)}>
+        <div className={cx(styles.field)}>
           <label htmlFor="article-search">Search loaded articles</label>
           <input
             id="article-search"
@@ -116,14 +118,14 @@ export default function BlogList() {
           />
         </div>
         {error && (
-          <p role="alert" className={styles.error}>
+          <p role="alert" className={cx(styles.error)}>
             {error}
           </p>
         )}
         {loading ? (
           <p role="status">Loading articles…</p>
         ) : !visible.length ? (
-          <div className={styles.empty}>
+          <div className={cx(styles.empty)}>
             <h2>
               {rows.length
                 ? "No matching articles"
@@ -132,15 +134,15 @@ export default function BlogList() {
             <p>Create a draft and preview it before publishing.</p>
           </div>
         ) : (
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
+          <div className={cx(styles.tableWrap)}>
+            <table className={cx(styles.table)}>
               <thead>
                 <tr>
                   <th>Article</th>
                   <th>Category</th>
                   <th>Publication</th>
                   <th>
-                    <span className="sr-only">Action</span>
+                    <span className={cx("sr-only")}>Action</span>
                   </th>
                 </tr>
               </thead>
@@ -153,7 +155,7 @@ export default function BlogList() {
                     </td>
                     <td>{row.category}</td>
                     <td>
-                      <span className={styles.badge}>
+                      <span className={cx(styles.badge)}>
                         {row.published ? "Published" : "Draft"}
                       </span>
                     </td>

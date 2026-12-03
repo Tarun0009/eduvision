@@ -1,4 +1,6 @@
 "use client";
+
+import { cx } from "@/lib/class-names";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -18,7 +20,7 @@ import {
 import { validateBlog } from "../validation";
 import ArticleView from "../components/ArticleView";
 import BlockEditor from "./BlockEditor";
-import styles from "@/features/admin/admin.module.css";
+import styles from "@/features/admin/admin.styles";
 export default function BlogEditor({ slug }: { slug?: string }) {
   const { demo, setDirty, confirmLeave } = useAdmin(),
     router = useRouter();
@@ -165,12 +167,12 @@ export default function BlogEditor({ slug }: { slug?: string }) {
         }
       />
       {error && (
-        <p role="alert" className={styles.error}>
+        <p role="alert" className={cx(styles.error)}>
           {error}
         </p>
       )}
       {notice && (
-        <p role="status" className={styles.success}>
+        <p role="status" className={cx(styles.success)}>
           {notice}
         </p>
       )}
@@ -178,15 +180,15 @@ export default function BlogEditor({ slug }: { slug?: string }) {
         !error && <p role="status">Loading editor…</p>
       ) : (
         <fieldset
-          className={styles.editorFieldset}
+          className={cx(styles.editorFieldset)}
           disabled={busy || uploading}
         >
-          <div className={styles.stickyActions}>
-            <span className={styles.badge}>
+          <div className={cx(styles.stickyActions)}>
+            <span className={cx(styles.badge)}>
               {pair.published ? "Published" : "Draft"}
               {dirty ? " · Unsaved changes" : ""}
             </span>
-            <div className={styles.actions}>
+            <div className={cx(styles.actions)}>
               <Button variant="secondary" onClick={() => setPreview(!preview)}>
                 {preview ? "Return to editor" : "Preview article"}
               </Button>
@@ -207,13 +209,13 @@ export default function BlogEditor({ slug }: { slug?: string }) {
             </div>
           </div>
           {preview ? (
-            <div className={styles.card}>
+            <div className={cx(styles.card)}>
               <ArticleView post={post} preview />
             </div>
           ) : (
-            <div className={styles.editorGrid}>
+            <div className={cx(styles.editorGrid)}>
               <div>
-                <section className={styles.card}>
+                <section className={cx(styles.card)}>
                   <h2>Article details</h2>
                   <AdminField
                     label="Title"
@@ -252,8 +254,8 @@ export default function BlogEditor({ slug }: { slug?: string }) {
                     multiline
                     maxLength={500}
                   />
-                  <div className={styles.grid}>
-                    <div className={styles.field}>
+                  <div className={cx(styles.grid)}>
+                    <div className={cx(styles.field)}>
                       <label htmlFor="blog-category">Category</label>
                       <select
                         id="blog-category"
@@ -279,7 +281,7 @@ export default function BlogEditor({ slug }: { slug?: string }) {
                 />
               </div>
               <aside>
-                <section className={styles.card}>
+                <section className={cx(styles.card)}>
                   <h2>Cover image</h2>
                   <ImageField
                     value={post.coverImage}
@@ -292,7 +294,7 @@ export default function BlogEditor({ slug }: { slug?: string }) {
                     onChange={(value) => change("coverAlt", value)}
                   />
                 </section>
-                <section className={styles.card}>
+                <section className={cx(styles.card)}>
                   <h2>Search appearance</h2>
                   <AdminField
                     label="SEO title"
@@ -311,9 +313,9 @@ export default function BlogEditor({ slug }: { slug?: string }) {
                   />
                 </section>
                 {slug && (
-                  <section className={styles.card}>
+                  <section className={cx(styles.card)}>
                     <h2>Publication</h2>
-                    <p className={styles.help}>
+                    <p className={cx(styles.help)}>
                       Draft revision {pair.draft?.revision ?? 0}.{" "}
                       {pair.published
                         ? `Published revision ${pair.published.revision}.`

@@ -7,7 +7,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node notification.test.mjs"
+    "test": "node --test notification.test.mjs scripts/admin-access.test.mjs",
+    "admin:access": "node scripts/admin-access.mjs"
   },
   "dependencies": {
     "firebase-admin": "^14.5.1",

@@ -1,8 +1,9 @@
+import { cx } from "@/lib/class-names";
 import type { SiteContent } from "@/lib/site-content";
 import { Button } from "@/components/ui/Button";
 import AdminField from "../components/AdminField";
 import ImageField from "../components/ImageField";
-import styles from "../admin.module.css";
+import styles from "../admin.styles";
 export default function ContactSettings({
   content,
   onChange,
@@ -17,9 +18,9 @@ export default function ContactSettings({
     onChange({ ...content, brand: { ...brand, [key]: value } });
   return (
     <>
-      <section className={styles.card}>
+      <section className={cx(styles.card)}>
         <h2>Contact information</h2>
-        <div className={styles.grid}>
+        <div className={cx(styles.grid)}>
           {(
             [
               ["email", "Email address"],
@@ -35,7 +36,7 @@ export default function ContactSettings({
               maxLength={key === "email" ? 254 : 30}
             />
           ))}
-          <div className={styles.wide}>
+          <div className={cx(styles.wide)}>
             <AdminField
               label="Office address"
               value={brand.address}
@@ -44,7 +45,7 @@ export default function ContactSettings({
               maxLength={1000}
             />
           </div>
-          <div className={styles.wide}>
+          <div className={cx(styles.wide)}>
             <AdminField
               label="Map URL"
               value={content.about.mapUrl}
@@ -57,22 +58,22 @@ export default function ContactSettings({
           </div>
         </div>
       </section>
-      <section className={styles.card}>
+      <section className={cx(styles.card)}>
         <h2>Business logo</h2>
         <ImageField
           value={brand.logoUrl}
           onChange={(value) => update("logoUrl", value)}
           onBusy={onBusy}
         />
-        <p className={styles.help}>
+        <p className={cx(styles.help)}>
           Leave empty to use the supplied Eduvision logo.
         </p>
       </section>
-      <section className={styles.card}>
+      <section className={cx(styles.card)}>
         <h2>Social links</h2>
         {brand.socialLinks.map((link, i) => (
-          <div className={styles.record} key={i}>
-            <div className={styles.grid}>
+          <div className={cx(styles.record)} key={i}>
+            <div className={cx(styles.grid)}>
               <AdminField
                 label={`Social platform ${i + 1}`}
                 value={link.label}
@@ -100,8 +101,8 @@ export default function ContactSettings({
                 maxLength={2000}
               />
             </div>
-            <div className={styles.recordHeader}>
-              <label className={styles.check}>
+            <div className={cx(styles.recordHeader)}>
+              <label className={cx(styles.check)}>
                 <input
                   type="checkbox"
                   checked={link.visible}
@@ -118,7 +119,7 @@ export default function ContactSettings({
               </label>
               <button
                 type="button"
-                className={styles.linkButton}
+                className={cx(styles.linkButton)}
                 onClick={() =>
                   update(
                     "socialLinks",

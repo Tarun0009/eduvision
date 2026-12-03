@@ -1,10 +1,12 @@
 "use client";
+
+import { cx } from "@/lib/class-names";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import AdminField from "@/features/admin/components/AdminField";
 import { useUnsavedChanges } from "@/features/admin/hooks/useUnsavedChanges";
 import { statuses, type AdminLead, type FollowUp } from "./types";
-import styles from "@/features/admin/admin.module.css";
+import styles from "@/features/admin/admin.styles";
 export default function EnquiryDetails({
   lead,
   busy,
@@ -46,8 +48,8 @@ export default function EnquiryDetails({
     }
   }
   return (
-    <section className={styles.card}>
-      <div className={styles.recordHeader}>
+    <section className={cx(styles.card)}>
+      <div className={cx(styles.recordHeader)}>
         <h2>{lead.name}</h2>
         <Button
           variant="secondary"
@@ -63,11 +65,11 @@ export default function EnquiryDetails({
         <a href={"mailto:" + lead.email}>{lead.email}</a> ·{" "}
         <a href={"tel:" + lead.phone.replace(/[^+\d]/g, "")}>{lead.phone}</a>
       </p>
-      <p className={styles.help}>
+      <p className={cx(styles.help)}>
         Reference: {lead.id} · Source: {lead.sourcePath || "Website"} · Email
         alert: {lead.notificationStatus || "Not recorded"}
       </p>
-      <dl className={styles.grid} style={{ marginBlock: 24 }}>
+      <dl className={cx(styles.grid, "my-[24px]")}>
         {[
           ["Service", lead.goal],
           ["Country", lead.country],
@@ -76,26 +78,28 @@ export default function EnquiryDetails({
           .filter(([, value]) => value)
           .map(([label, value]) => (
             <div key={label}>
-              <dt className={styles.help}>{label}</dt>
-              <dd style={{ margin: 0 }}>{value}</dd>
+              <dt className={cx(styles.help)}>{label}</dt>
+              <dd className="m-0">{value}</dd>
             </div>
           ))}
       </dl>
       <h3>Visitor’s message</h3>
-      <p className={styles.message}>{lead.message || "No message supplied."}</p>
+      <p className={cx(styles.message)}>
+        {lead.message || "No message supplied."}
+      </p>
       {error && (
-        <p role="alert" className={styles.error}>
+        <p role="alert" className={cx(styles.error)}>
           {error}
         </p>
       )}
       {notice && (
-        <p role="status" className={styles.success}>
+        <p role="status" className={cx(styles.success)}>
           {notice}
         </p>
       )}
       <form onSubmit={submit}>
-        <div className={styles.grid}>
-          <div className={styles.field}>
+        <div className={cx(styles.grid)}>
+          <div className={cx(styles.field)}>
             <label htmlFor="enquiry-status">Status</label>
             <select
               id="enquiry-status"
@@ -119,7 +123,7 @@ export default function EnquiryDetails({
             value={draft.followUpDate}
             onChange={(v) => change("followUpDate", v)}
           />
-          <div className={styles.wide}>
+          <div className={cx(styles.wide)}>
             <AdminField
               label="Internal notes"
               value={draft.notes}
@@ -130,13 +134,13 @@ export default function EnquiryDetails({
             />
           </div>
         </div>
-        <div className={styles.actions} style={{ marginTop: 24 }}>
+        <div className={cx(styles.actions, "mt-[24px]")}>
           <Button type="submit" disabled={busy || !dirty}>
             {busy ? "Saving…" : "Save follow-up"}
           </Button>
           <button
             type="button"
-            className={styles.danger}
+            className={cx(styles.danger)}
             disabled={busy}
             onClick={async () => {
               if (

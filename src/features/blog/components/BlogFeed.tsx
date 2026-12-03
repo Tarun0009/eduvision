@@ -1,9 +1,11 @@
 "use client";
+
+import { cx } from "@/lib/class-names";
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { BLOG_CATEGORIES, readingMinutes, type BlogPage } from "../types";
-import styles from "../blog.module.css";
+import styles from "../blog.styles";
 export default function BlogFeed({ initial }: { initial: BlogPage }) {
   const [page, setPage] = useState(initial),
     [busy, setBusy] = useState(false),
@@ -43,8 +45,8 @@ export default function BlogFeed({ initial }: { initial: BlogPage }) {
   );
   if (!page.posts.length && !error && !page.cursor) return null;
   return (
-    <section className={styles.section}>
-      <div className={styles.controls}>
+    <section className={cx(styles.section)}>
+      <div className={cx(styles.controls)}>
         <h2>Latest articles</h2>
         <label>
           Filter loaded articles
@@ -60,16 +62,16 @@ export default function BlogFeed({ initial }: { initial: BlogPage }) {
         </label>
       </div>
       {error && (
-        <p className={styles.notice} role="alert">
+        <p className={cx(styles.notice)} role="alert">
           {error}{" "}
           <Button variant="secondary" disabled={busy} onClick={more}>
             Retry
           </Button>
         </p>
       )}
-      <div className={styles.feed}>
+      <div className={cx(styles.feed)}>
         {posts.map(({ content: p }) => (
-          <article key={p.slug} className={styles.card}>
+          <article key={p.slug} className={cx(styles.card)}>
             <Link href={"/blog/" + p.slug}>
               {p.coverImage && (
                 <img
@@ -80,11 +82,11 @@ export default function BlogFeed({ initial }: { initial: BlogPage }) {
                   loading="lazy"
                 />
               )}
-              <div className={styles.cardBody}>
-                <span className={styles.category}>{p.category}</span>
+              <div className={cx(styles.cardBody)}>
+                <span className={cx(styles.category)}>{p.category}</span>
                 <h3>{p.title}</h3>
                 <p>{p.excerpt}</p>
-                <div className={styles.meta}>
+                <div className={cx(styles.meta)}>
                   <time dateTime={p.publishedAt}>
                     {new Date(p.publishedAt).toLocaleDateString("en-IN", {
                       day: "numeric",

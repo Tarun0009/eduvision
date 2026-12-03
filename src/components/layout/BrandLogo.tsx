@@ -1,5 +1,6 @@
 "use client";
 
+import { cx } from "@/lib/class-names";
 import SiteImage from "@/components/media/SiteImage";
 import { useSiteContent } from "@/components/providers/ContentProvider";
 import { safeImage } from "@/lib/site-content";
@@ -9,7 +10,7 @@ export default function BrandLogo() {
 
   return (
     <SiteImage
-      className="brand-logo"
+      className={cx("brand-logo")}
       src={safeImage(brand.logoUrl) || "/brand/eduvision-logo.webp"}
       fallbackSrc="/brand/eduvision-logo.webp"
       alt={`${brand.name} logo`}

@@ -1,8 +1,9 @@
+import { cx } from "@/lib/class-names";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { readingMinutes, type BlogContent } from "../types";
 import ArticleContent from "./ArticleContent";
-import styles from "../blog.module.css";
+import styles from "../blog.styles";
 export default function ArticleView({
   post: p,
   preview = false,
@@ -17,18 +18,18 @@ export default function ArticleView({
         : null;
   return (
     <article
-      className={preview ? styles.preview : `container ${styles.article}`}
+      className={cx(preview ? styles.preview : `container ${styles.article}`)}
     >
-      <header className={styles.articleHeader}>
+      <header className={cx(styles.articleHeader)}>
         {!preview && (
-          <Link className={styles.back} href="/blog">
+          <Link className={cx(styles.back)} href="/blog">
             Back to blog
           </Link>
         )}
-        <div className={styles.category}>{p.category}</div>
+        <div className={cx(styles.category)}>{p.category}</div>
         <h1>{p.title || "Untitled article"}</h1>
         <p>{p.excerpt}</p>
-        <div className={styles.meta}>
+        <div className={cx(styles.meta)}>
           <span>{p.author}</span>
           {date && (
             <time dateTime={date}>
@@ -45,7 +46,7 @@ export default function ArticleView({
       </header>
       {p.coverImage && (
         <img
-          className={styles.cover}
+          className={cx(styles.cover)}
           src={p.coverImage}
           alt={p.coverAlt}
           width={1280}
@@ -54,11 +55,13 @@ export default function ArticleView({
         />
       )}
       <div
-        className={`${styles.readingLayout}${!headings.length ? ` ${styles.withoutContents}` : ""}`}
+        className={cx(
+          `${styles.readingLayout}${!headings.length ? ` ${styles.withoutContents}` : ""}`,
+        )}
       >
         <ArticleContent post={p} />
         {headings.length > 0 && (
-          <nav className={styles.toc} aria-label="Article contents">
+          <nav className={cx(styles.toc)} aria-label="Article contents">
             <strong>In this article</strong>
             {headings.map((h) => (
               <a key={h.id} href={"#" + h.id}>
@@ -69,8 +72,8 @@ export default function ArticleView({
         )}
       </div>
       {!preview && (
-        <div className={styles.cta}>
-          <Link className={styles.back} href="/blog">
+        <div className={cx(styles.cta)}>
+          <Link className={cx(styles.back)} href="/blog">
             Explore more articles
           </Link>
           <ButtonLink href="/free-consultation">

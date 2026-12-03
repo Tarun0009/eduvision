@@ -3,7 +3,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
-      return request.auth != null && request.auth.token.admin == true;
+      return request.auth != null && request.auth.token.get('admin', false) == true;
     }
 
     match /siteContent/{documentId} {
@@ -70,6 +70,90 @@ service cloud.firestore {
       allow delete: if isAdmin();
       allow create: if isAdmin() && blogRecord(slug, true) && request.resource.data.revision == 1;
       allow update: if isAdmin() && blogRecord(slug, true) && request.resource.data.revision == resource.data.revision + 1;
+    }
+
+    function textWithin(value, minimum, maximum) {
+      return value is string && value.size() >= minimum && value.size() <= maximum;
+    }
+    function jobRecord(slug, published) {
+      let d = request.resource.data;
+      let p = d.content;
+      return d.keys().hasOnly(['content','revision','schemaVersion','updatedAt','updatedBy'])
+        && d.keys().hasAll(['content','revision','schemaVersion','updatedAt','updatedBy'])
+        && d.schemaVersion == 1 && d.revision is int && d.revision > 0
+        && d.updatedAt == request.time && d.updatedBy == request.auth.uid
+        && p is map
+        && p.keys().hasOnly(['slug','title','employer','country','city','employmentType','experience','salary','summary','description','requirements','benefits','closingDate','closingAt','featured','confirmed'])
+        && p.keys().hasAll(['slug','title','employer','country','city','employmentType','experience','salary','summary','description','requirements','benefits','closingDate','closingAt','featured','confirmed'])
+        && p.slug == slug && textWithin(slug,3,100) && slug.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
+        && !(slug in ['apply','track','country','new','preview'])
+        && textWithin(p.title,3,140) && textWithin(p.employer,0,140)
+        && p.country in ['united-arab-emirates','germany','united-kingdom','canada','australia','ireland']
+        && textWithin(p.city,0,100) && p.employmentType in ['Full-time','Part-time','Contract','Temporary']
+        && textWithin(p.experience,0,120) && textWithin(p.salary,0,120)
+        && textWithin(p.summary,0,400) && textWithin(p.description,0,10000)
+        && textWithin(p.requirements,0,6000) && textWithin(p.benefits,0,4000)
+        && p.closingDate is string && (p.closingDate == '' || p.closingDate.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'))
+        && p.closingAt is int && p.closingAt >= 0 && (p.closingDate == '' ? p.closingAt == 0 : p.closingAt > 0)
+        && p.featured is bool && p.confirmed is bool
+        && (!published || (p.confirmed == true && p.employer.size() > 0 && p.city.size() > 0 && p.experience.size() > 0 && p.summary.size() > 0 && p.description.size() > 0 && p.requirements.size() > 0));
+    }
+    match /jobDrafts/{slug} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() && jobRecord(slug,false) && request.resource.data.revision == 1;
+      allow update: if isAdmin() && jobRecord(slug,false) && request.resource.data.revision == resource.data.revision + 1;
+    }
+    match /jobs/{slug} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create: if isAdmin() && jobRecord(slug,true) && request.resource.data.revision == 1;
+      allow update: if isAdmin() && jobRecord(slug,true) && request.resource.data.revision == resource.data.revision + 1;
+    }
+    function validApplication(id) {
+      let a = request.resource.data;
+      let job = get(/databases/$(database)/documents/jobs/$(a.jobId)).data.content;
+      return a.keys().hasOnly(['name','email','phone','city','qualification','currentRole','experience','skills','availability','message','consent','applicantId','jobId','jobTitle','employer','country','resumePath','resumeName','resumeSize','status','statusMessage','createdAt','updatedAt','updatedBy','sourcePath'])
+        && a.keys().hasAll(['name','email','phone','city','qualification','currentRole','experience','skills','availability','message','consent','applicantId','jobId','jobTitle','employer','country','resumePath','resumeName','resumeSize','status','statusMessage','createdAt','updatedAt','updatedBy','sourcePath'])
+        && a.applicantId == request.auth.uid && a.updatedBy == request.auth.uid
+        && id.matches('^[a-f0-9]{32}$')
+        && textWithin(a.name,2,100) && textWithin(a.email,3,254) && a.email.matches('^[^@ ]+@[^@ ]+\\.[^@ ]+$')
+        && textWithin(a.phone,7,20) && a.phone.matches('^[+0-9 ()-]+$')
+        && textWithin(a.city,1,120) && textWithin(a.qualification,1,200) && textWithin(a.currentRole,1,140)
+        && a.experience is string && a.experience.matches('^([0-5]?[0-9]|60)$')
+        && textWithin(a.skills,1,1000) && textWithin(a.message,0,2000)
+        && a.availability in ['Immediately','Within 15 days','Within 30 days','Within 60 days','Within 90 days','To be discussed']
+        && a.consent == true && a.status == 'submitted' && a.statusMessage == ''
+        && a.createdAt == request.time && a.updatedAt == request.time
+        && textWithin(a.resumeName,1,180) && a.resumeSize is int && a.resumeSize >= 5 && a.resumeSize <= 5242880
+        && a.resumePath is string && a.resumePath.matches('^resumes/' + request.auth.uid + '/' + id + '/[a-f0-9-]{36}\\.pdf$')
+        && a.sourcePath == '/jobs/' + a.jobId
+        && a.jobId == job.slug && a.jobTitle == job.title && a.employer == job.employer && a.country == job.country
+        && job.confirmed == true && (job.closingAt == 0 || job.closingAt > request.time.toMillis());
+    }
+    match /jobApplications/{id} {
+      // Authenticated get of a missing record supports idempotent submission.
+      allow get: if isAdmin() || (request.auth != null && (!exists(/databases/$(database)/documents/jobApplications/$(id)) || resource.data.applicantId == request.auth.uid));
+      allow list: if isAdmin() || (request.auth != null && resource.data.applicantId == request.auth.uid);
+      allow create: if request.auth != null && validApplication(id);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','statusMessage','updatedAt','updatedBy'])
+        && request.resource.data.status in ['submitted','reviewing','shortlisted','interview','offered','unsuccessful']
+        && textWithin(request.resource.data.statusMessage,0,2000)
+        && request.resource.data.updatedAt == request.time && request.resource.data.updatedBy == request.auth.uid;
+      allow delete: if isAdmin();
+    }
+    function reviewRecord() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['assignedTo','notes','revision','updatedAt','updatedBy'])
+        && d.keys().hasAll(['assignedTo','notes','revision','updatedAt','updatedBy'])
+        && textWithin(d.assignedTo,0,100) && textWithin(d.notes,0,5000)
+        && d.revision is int && d.revision > 0
+        && d.updatedAt == request.time && d.updatedBy == request.auth.uid;
+    }
+    match /jobApplicationNotes/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() && reviewRecord() && request.resource.data.revision == 1;
+      allow update: if isAdmin() && reviewRecord() && request.resource.data.revision == resource.data.revision + 1;
     }
 
     match /leads/{leadId} {

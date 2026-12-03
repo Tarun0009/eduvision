@@ -1,10 +1,12 @@
 "use client";
+
+import { cx } from "@/lib/class-names";
 import { useId, useState } from "react";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage } from "@/lib/firebase";
 import { useAdmin } from "../AdminProvider";
 import AdminField from "./AdminField";
-import styles from "../admin.module.css";
+import styles from "../admin.styles";
 async function optimise(file: File) {
   if (
     !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
@@ -50,7 +52,7 @@ export default function ImageField({
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   return (
-    <div className={styles.field}>
+    <div className={cx(styles.field)}>
       <AdminField
         label="Image URL"
         value={value}
@@ -96,7 +98,7 @@ export default function ImageField({
           }
         }}
       />
-      <p className={styles.help}>
+      <p className={cx(styles.help)}>
         {busy
           ? "Optimising and uploading…"
           : demo
@@ -104,7 +106,7 @@ export default function ImageField({
             : "JPEG, PNG or WebP, up to 5 MB. Uploads are optimised to WebP."}
       </p>
       {error && (
-        <p role="alert" className={styles.error}>
+        <p role="alert" className={cx(styles.error)}>
           {error}
         </p>
       )}

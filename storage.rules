@@ -1,6 +1,15 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+    match /resumes/{uid}/{applicationId}/{fileName} {
+      allow get: if request.auth != null && (request.auth.uid == uid || request.auth.token.get('admin', false) == true);
+      allow list, update: if false;
+      allow create: if resource == null && request.auth != null && request.auth.uid == uid
+        && applicationId.matches('^[a-f0-9]{32}$') && fileName.matches('^[a-f0-9-]{36}\\.pdf$')
+        && request.resource.size >= 5 && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType == 'application/pdf';
+      allow delete: if request.auth != null && (request.auth.uid == uid || request.auth.token.get('admin', false) == true);
+    }
     match /site-media/{fileName} {
       allow read: if true;
       allow create: if request.auth != null
