@@ -3,10 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import PublicPage from "@/components/layout/PublicPage";
 import PageHero from "@/components/sections/PageHero";
-import {
-  getPublicJob,
-  publicJobsConfigured,
-} from "@/features/jobs/api/public-jobs";
+import { getPublicJob } from "@/features/jobs/api/public-jobs";
 import { jobCountry } from "@/features/jobs/countries";
 import { isJobOpen } from "@/features/jobs/types";
 import JobDetails from "@/features/jobs/components/JobDetails";
@@ -22,9 +19,7 @@ export async function generateMetadata({ params }: Props) {
     ? {
         title: `${job.title} in ${jobCountry(job.country)?.name} | Eduvision`,
         description: job.summary,
-        robots: !publicJobsConfigured
-          ? { index: false, follow: false }
-          : undefined,
+        robots: !job.confirmed ? { index: false, follow: false } : undefined,
         alternates: { canonical: "/jobs/" + job.slug },
       }
     : { title: "Vacancy not found", robots: { index: false } };
@@ -55,7 +50,7 @@ export default async function Page({ params }: Props) {
       >
         <JobDetails job={job} />
         {isJobOpen(job) && (
-          <ApplicationForm job={job} preview={!publicJobsConfigured} />
+          <ApplicationForm job={job} preview={!job.confirmed} />
         )}
       </div>
     </PublicPage>

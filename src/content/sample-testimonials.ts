@@ -3,8 +3,8 @@ import type { SiteContent } from "@/lib/site-content";
 type TestimonialItem = SiteContent["testimonials"]["items"][number];
 
 /**
- * Local development samples, shown only when Firebase is unconfigured and no
- * testimonials are published. Add real reviews via /admin/settings -> Testimonials.
+ * Temporary public testimonials used until reviews are published through the CMS.
+ * Add replacement reviews via /admin/settings -> Testimonials.
  */
 export const sampleTestimonials: TestimonialItem[] = [
   {

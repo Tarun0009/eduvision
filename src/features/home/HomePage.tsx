@@ -15,8 +15,6 @@ import JobsSection from "@/features/jobs/components/JobsSection";
 import GlobalPartnersSection from "./components/GlobalPartnersSection";
 import MarketingPartnersSection from "./components/MarketingPartnersSection";
 export default function HomePage({ preview = false }: { preview?: boolean }) {
-  // Partner records are illustrative until verified business details are supplied.
-  const showPartnerPreviews = process.env.NODE_ENV === "development";
   return (
     <div
       className={cx(
@@ -31,11 +29,11 @@ export default function HomePage({ preview = false }: { preview?: boolean }) {
         <HeroSection />
         <AboutSection />
         <ServicesSection />
-        {showPartnerPreviews && <GlobalPartnersSection />}
+        <GlobalPartnersSection />
         <JobsSection />
         <WhyChooseSection />
         <JourneySection />
-        {showPartnerPreviews && <MarketingPartnersSection />}
+        <MarketingPartnersSection />
         <OutreachSection />
         <FinalSection />
       </main>

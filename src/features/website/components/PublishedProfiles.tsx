@@ -8,24 +8,12 @@ export default function PublishedProfiles({
 }: {
   kind: "team" | "stories";
 }) {
-  const { about, testimonials } = useSiteContent();
-  const hasRecords =
-    kind === "team"
-      ? about.team.some(
-          (item) =>
-            item.visible &&
-            item.name.trim() &&
-            item.role.trim() &&
-            item.bio.trim(),
-        )
-      : testimonials.items.some(
-          (item) =>
-            item.visible &&
-            item.consentConfirmed &&
-            item.name.trim() &&
-            item.quote.trim() &&
-            item.detail.trim(),
-        );
+  const { about } = useSiteContent();
+  if (kind === "stories") return <Testimonials allowSampleFallback />;
+  const hasRecords = about.team.some(
+    (item) =>
+      item.visible && item.name.trim() && item.role.trim() && item.bio.trim(),
+  );
   if (!hasRecords)
     return (
       <div
@@ -51,16 +39,8 @@ export default function PublishedProfiles({
           "max-[600px]:[&.u-features-website-website-emptyState]:[border-radius:14px]",
         )}
       >
-        <p>
-          {kind === "team"
-            ? "Team profiles are not currently published."
-            : "There are no published success stories yet."}
-        </p>
+        <p>Team profiles are not currently published.</p>
       </div>
     );
-  return kind === "team" ? (
-    <TeamSection title="Our Team" members={about.team} />
-  ) : (
-    <Testimonials />
-  );
+  return <TeamSection title="Our Team" members={about.team} />;
 }

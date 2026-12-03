@@ -2,11 +2,11 @@
 
 ## Sample content
 
-Without Firebase configuration, six preview vacancies illustrate the UAE, Germany, United Kingdom, Canada, Australia and Ireland. Edit `src/features/jobs/sample-jobs.ts` to change these samples. Public cards intentionally omit sample badges, placeholder employer names and empty fields. They are never seeded into Firebase; their detail pages are excluded from indexing and the sitemap.
+Six temporary vacancies illustrate the UAE, Germany, United Kingdom, Canada, Australia and Ireland. They are available in development and production whenever no published backend jobs are available for the requested country and featured filter, including while Firebase is loading or unavailable. Published records replace the samples as soon as they load. Edit `src/features/jobs/sample-jobs.ts` to change the fallback data. Public cards intentionally omit sample badges, placeholder employer names and empty fields. They are never seeded into Firebase; sample detail pages are excluded from indexing and the sitemap.
 
 A sample application stores form text and file metadata in this tab's session storage. The PDF itself is neither saved nor uploaded. Use fictional applicant details. In local development (`npm run dev`), open `/admin`, select **Preview admin panel**, and visit **Job applications** in the same tab to review a sample submission and try status updates. Admin preview is disabled in production builds. Closing the tab clears the sample records.
 
-Admin preview vacancy changes are isolated from the public samples. With Firebase connected, public pages read only published Firebase records; an empty database displays an empty state, never fake live jobs.
+Admin preview vacancy changes are isolated from public samples. Live records always take priority over fallback cards. A real published record at a sample URL also takes priority over its local fallback. Sample application forms stay in preview mode even when Firebase is connected; applications for confirmed published vacancies use the live backend.
 
 ## Connect Firebase
 

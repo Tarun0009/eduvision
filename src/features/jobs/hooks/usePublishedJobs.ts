@@ -11,18 +11,23 @@ import {
 import { db } from "@/lib/firebase";
 import { validateJob } from "../validation";
 import { isJobOpen, type Job } from "../types";
-import { sampleJobs } from "../sample-jobs";
+import { selectPublicJobs } from "../public-job-content";
+
+type JobsResult = {
+  key: string;
+  jobs: Job[];
+  hasMore: boolean;
+  error: string;
+};
+
 export function usePublishedJobs(country = "", featured = false) {
-  const [jobs, setJobs] = useState<Job[]>([]),
-    [loading, setLoading] = useState(Boolean(db)),
-    [error, setError] = useState(""),
+  const [result, setResult] = useState<JobsResult | null>(null),
     [count, setCount] = useState(featured ? 6 : 12),
-    [hasMore, setHasMore] = useState(false),
     [attempt, setAttempt] = useState(0);
+  const queryKey = `${country}:${featured}`;
+
   useEffect(() => {
     if (!db) return;
-    setLoading(true);
-    setError("");
     const filters = [];
     if (country) filters.push(where("content.country", "==", country));
     if (featured) filters.push(where("content.featured", "==", true));
@@ -34,33 +39,39 @@ export function usePublishedJobs(country = "", featured = false) {
         limit(count),
       ),
       (snapshot) => {
-        setJobs(
-          snapshot.docs
+        setResult({
+          key: queryKey,
+          jobs: snapshot.docs
             .map((d) => d.data().content)
             .filter((p): p is Job => validateJob(p, true).length === 0),
-        );
-        setHasMore(snapshot.size === count);
-        setLoading(false);
+          hasMore: snapshot.size === count,
+          error: "",
+        });
       },
       () => {
-        setError("We couldn’t load vacancies. Please try again.");
-        setLoading(false);
+        setResult((previous) => ({
+          key: queryKey,
+          jobs: previous?.key === queryKey ? previous.jobs : [],
+          hasMore: false,
+          error: "We couldn’t load vacancies. Please try again.",
+        }));
       },
     );
-  }, [country, featured, count, attempt]);
-  const visibleJobs = db
-    ? jobs
-    : sampleJobs.filter(
-        (job) =>
-          (!country || job.country === country) && (!featured || job.featured),
-      );
+  }, [country, featured, count, attempt, queryKey]);
+  const current = result?.key === queryKey ? result : null;
+  const { jobs: visibleJobs, sampleMode } = selectPublicJobs(
+    current?.jobs ?? [],
+    country,
+    featured,
+  );
+
   return {
     jobs: visibleJobs,
     openJobs: visibleJobs.filter((job) => isJobOpen(job)),
-    sampleMode: !db,
-    loading,
-    error,
-    hasMore,
+    sampleMode,
+    loading: Boolean(db && !current && visibleJobs.length === 0),
+    error: visibleJobs.length ? "" : (current?.error ?? ""),
+    hasMore: !sampleMode && Boolean(current?.hasMore),
     loadMore: () => setCount((n) => n + 12),
     retry: () => setAttempt((n) => n + 1),
   };

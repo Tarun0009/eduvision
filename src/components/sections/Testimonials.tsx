@@ -1,7 +1,6 @@
 "use client";
 import { cx } from "@/lib/class-names";
 import { useSiteContent } from "@/components/providers/ContentProvider";
-import { firebaseConfigured } from "@/lib/firebase";
 import { safeImage, socialHref } from "@/lib/site-content";
 import { sampleTestimonials } from "@/content/sample-testimonials";
 import SiteImage from "@/components/media/SiteImage";
@@ -40,9 +39,7 @@ export default function Testimonials({
   const items =
     published.length > 0
       ? published
-      : process.env.NODE_ENV === "development" &&
-          allowSampleFallback &&
-          !firebaseConfigured
+      : allowSampleFallback
         ? sampleTestimonials
         : [];
   if (!items.length) return null;
