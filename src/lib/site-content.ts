@@ -12,23 +12,23 @@ export const defaultContent = {
     socialLinks: [
       {
         label: "Instagram",
-        href: "https://www.instagram.com/uniselecteduvisionpvtltd/",
+        href: "https://www.instagram.com/eduvision_enterprise/",
         visible: true,
       },
       {
         label: "Facebook",
-        href: "https://www.facebook.com/profile.php?id=61590549114652",
+        href: "https://www.facebook.com/UniselectEduvision",
         visible: true,
       },
       {
         label: "LinkedIn",
-        href: "https://www.linkedin.com/company/uniselect-eduvision/",
+        href: "https://www.linkedin.com/company/eduvisionpvtltd/",
         visible: true,
       },
       { label: "YouTube", href: "", visible: true },
     ],
     address:
-      "D-182, 2nd Floor, Pratap Nagar, Mayur Vihar Ph-1\nNear Mayur Vihar-1 Metro Station, Opp. Pillar No. 7\nDelhi – 110091, India",
+      "Eduvision Enterprises Pvt. Ltd.\nD-182, Pratap Nagar, Opp. Metro Stn. Gate No 4, Mayur Vihar Ph-1,\nDelhi-110091 (India)",
     footerText:
       "New horizons for people. New possibilities for brands. Personal guidance and practical support for what comes next.",
     copyright: "© 2026 Uniselect Eduvision Pvt Ltd. All rights reserved.",
